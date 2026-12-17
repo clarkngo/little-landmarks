@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Landmarks</title>
+<meta name="description" content="Cozy, scroll-driven 3D days out at famous landmarks. Follow three kids and a corgi from the ground to the best view in town.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1f2a33;--gold:#eea33a;--teal:#2f8f86;--sky:#cfeaf7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.hero{position:relative;background:linear-gradient(#4b9be0,#cfeaf7 75%);overflow:hidden;padding:20px max(16px,5vw) 0}
+.top{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto;font:700 22px/1 Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(40,70,100,.3)}
+.top svg{width:30px;height:30px}
+.intro{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(40px,8vw,96px) 0 clamp(150px,22vw,260px)}
+h1{font:700 clamp(44px,8vw,52px)/1.05 Fredoka,sans-serif;color:#fff;margin:0 0 14px;text-shadow:0 3px 0 rgba(40,70,100,.35),0 10px 30px rgba(20,40,60,.3)}
+.intro p{font:600 clamp(18px,2.4vw,22px)/1.35 Fredoka,sans-serif;color:#fff;max-width:34ch;margin:0 0 24px;text-shadow:0 2px 10px rgba(20,40,60,.4)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--gold);color:#2a1d08;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(20,40,60,.2)}
+.btn:focus-visible,.card:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.land{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:auto;display:block}
+.band{padding:clamp(40px,6vw,80px) max(16px,5vw)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font:700 clamp(32px,5vw,44px)/1.05 Fredoka,sans-serif;margin:0 0 8px}
+.lead{margin:0 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;min-height:260px;transition:transform .2s}
+a.card:hover{transform:translateY(-4px)}
+.card .pic{height:170px;display:block}
+.card .pic svg{width:100%;height:100%;display:block}
+.card .txt{padding:16px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font:700 26px/1.1 Fredoka,sans-serif;margin:0}
+.card span{font-weight:700;opacity:.92}
+.card em{margin-top:auto;padding-top:12px;font-style:normal;font-weight:800;font-size:14px}
+.card.soon .pic{display:grid;place-items:center;font:700 64px Fredoka,sans-serif;color:rgba(255,255,255,.35)}
+.how{background:var(--sky)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:20px}
+.steps div{background:#fff;border-radius:20px;padding:18px 20px}
+.steps b{display:block;font:700 20px Fredoka,sans-serif;margin-bottom:4px}
+footer{background:var(--ink);color:#dfe8ee;padding:28px max(16px,5vw);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{font:700 18px Fredoka,sans-serif;color:#fff}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><ellipse cx="16" cy="11" rx="12" ry="3.2" fill="#eea33a"/><path d="M6 13h20l-3 3H9z" fill="#fff"/><path d="M14 16l-4 14M18 16l4 14M16 16v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Little Landmarks</div>
+  <div class="intro">
+    <h1>Little Landmarks</h1>
+    <p>Cozy 3D days out at famous places. Scroll along with three kids and a corgi, from the ground to the best view in town.</p>
+    <a class="btn" href="space-needle/">Start at the Space Needle →</a>
+  </div>
+  <svg class="land" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 C200 90 380 120 560 140 S920 80 1100 110 1360 150 1440 130 V260 H0Z" fill="#8fbf6a"/>
+    <path d="M0 190 C240 150 420 170 640 185 S1040 150 1240 165 1400 190 1440 180 V260 H0Z" fill="#7dbb55"/>
+    <g fill="#fff"><circle cx="180" cy="215" r="5"/><circle cx="420" cy="228" r="4"/><circle cx="760" cy="210" r="5"/><circle cx="1010" cy="232" r="4"/><circle cx="1290" cy="214" r="5"/></g>
+    <g fill="#f59ac4"><circle cx="230" cy="232" r="5"/><circle cx="600" cy="236" r="4"/><circle cx="880" cy="224" r="5"/><circle cx="1180" cy="238" r="4"/></g>
+    <path d="M0 230 C300 210 600 228 900 222 S1300 216 1440 226 V260 H0Z" fill="#fff"/>
+  </svg>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Pick a landmark</h2>
+    <p class="lead">Each one is a short story in five scenes. Scroll at your own pace, or press play and watch.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band how">
+  <div class="wrap">
+    <h2>How a day out works</h2>
+    <div class="steps">
+      <div><b>Arrive</b>Start on the ground with the kids, wherever they are that day.</div>
+      <div><b>Travel</b>Ride something local: a monorail, a ferry, a cable car.</div>
+      <div><b>Climb</b>Head up, inside or out, toward the top.</div>
+      <div><b>Look out</b>End at the view, usually around sunset.</div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><b>Little Landmarks</b><span>Characters are made up. Scenes are illustrations, not to scale.</span></div></footer>
+
+<script>
+{
+// Add a landmark: one line here, plus a folder with its own index.html.
+const LANDMARKS=[
+  {slug:'space-needle',name:'Space Needle',place:'Seattle, Washington',color:'#2f8f86',live:true},
+  {name:'Pike Place Market',place:'Seattle, Washington',color:'#c8352e'},
+  {name:'Snoqualmie Falls',place:'Snoqualmie, Washington',color:'#2f7fa8'},
+  {name:'Fremont Troll',place:'Seattle, Washington',color:'#5f6f62'},
+  {name:'Leavenworth',place:'Washington',color:'#8a5a3c'},
+  {name:'Bellevue Downtown Park',place:'Bellevue, Washington',color:'#3d8b5a'}
+];
+const ART={'space-needle':`<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa6e8"/><stop offset="1" stop-color="#ffc796"/></linearGradient></defs><rect width="320" height="170" fill="url(#g1)"/><path d="M190 140 L250 60 L310 140Z" fill="#a9b9d6"/><path d="M236 78 L250 60 L264 78 L256 74 L250 80 L244 74Z" fill="#f3f6fc"/><path d="M0 140 C80 120 160 130 320 125 V170 H0Z" fill="#7dbb55"/><g stroke="#f4f2ed" stroke-width="5" fill="none" stroke-linecap="round"><path d="M130 150 C140 110 152 90 152 80 C152 66 146 56 136 50"/><path d="M190 150 C180 110 168 90 168 80 C168 66 174 56 184 50"/><path d="M160 150 V50"/></g><path d="M124 50 H196 L188 42 H132Z" fill="#f4f2ed"/><rect x="134" y="36" width="52" height="6" fill="#2f5470"/><path d="M128 36 Q160 22 192 36Z" fill="#eea33a"/><path d="M160 26 V8" stroke="#f4f2ed" stroke-width="3" stroke-linecap="round"/><rect x="104" y="140" width="112" height="8" rx="4" fill="#f4f2ed"/></svg>`};
+document.getElementById('grid').innerHTML=LANDMARKS.map(l=>l.live
+  ?`<a class="card" href="${l.slug}/" style="background:${l.color}"><div class="pic">${ART[l.slug]||''}</div><div class="txt"><h3>${l.name}</h3><span>${l.place}</span><em>Play this day out →</em></div></a>`
+  :`<div class="card soon" style="background:${l.color}"><div class="pic">${l.name[0]}</div><div class="txt"><h3>${l.name}</h3><span>${l.place}</span><em>Coming soon</em></div></div>`).join('');
+}
+</script>
+</body>
+</html>
