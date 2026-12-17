@@ -58,6 +58,7 @@ h1,h2{font:700 clamp(38px,6vw,52px)/1.05 Fredoka,sans-serif;margin:0 0 14px}
 .dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
 .dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#c7d3dc;transition:background .2s,transform .2s}
 .dots button.cur::before{background:var(--teal);transform:scale(1.35)}
+@media(max-width:380px){#bar{gap:4px;padding:5px 6px 5px 5px}#play{padding:0 12px 0 10px;gap:6px}.dots button{width:20px}}
 
 .band{position:relative;z-index:4;padding:clamp(48px,7vw,96px) max(16px,5vw)}
 .wrap{max-width:1240px;margin:0 auto}
