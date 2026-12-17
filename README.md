@@ -22,7 +22,12 @@ Live site: https://clarkngo.github.io/little-landmarks/
 
 ## Music
 
-Background music: Music by [Alexandr Kazantsev](https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528). The file is `audio/morning-stroll.mp3`, shared by every landmark page. It plays only after a visitor presses the music button or Play the day.
+Each landmark page has its own track in `audio/`. It plays only after a visitor presses the music button or Play the day.
+
+| Page | File | Credit |
+| --- | --- | --- |
+| Space Needle | `audio/morning-stroll.mp3` | Music by [Alexandr Kazantsev](https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) |
+| Pike Place Market | `audio/village-market.mp3` | Music by [Omar Faruque](https://pixabay.com/users/desifreemusic-28163210/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) from [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) |
 
 ## Run locally
 

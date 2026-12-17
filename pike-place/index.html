@@ -155,7 +155,7 @@ footer a{color:#fff}
 </section>
 
 <footer>
-  <div class="wrap"><b><a href="../" style="text-decoration:none">Little Landmarks</a></b><span>Characters are made up; scenes are illustrations, not to scale. Music by <a href="https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=604528">Alexandr Kazantsev</a> from <a href="https://pixabay.com//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=604528">Pixabay</a>.</span></div>
+  <div class="wrap"><b><a href="../" style="text-decoration:none">Little Landmarks</a></b><span>Characters are made up; scenes are illustrations, not to scale. Music by <a href="https://pixabay.com/users/desifreemusic-28163210/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=608552">Omar Faruque</a> from <a href="https://pixabay.com/music//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=608552">Pixabay</a>.</span></div>
 </footer>
 
 <div id="bar">
@@ -181,7 +181,7 @@ $('#dots').innerHTML=CH.map((n,i)=>`<button data-k="${i}" aria-label="Go to ${n}
 document.querySelectorAll('.pop').forEach(h=>{const t=h.textContent;let i=0;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ')});
 
 /* music: starts only on a click */
-const mb=$('#music'),au=new Audio('../audio/morning-stroll.mp3');au.loop=true;au.volume=.45;au.preload='none';
+const mb=$('#music'),au=new Audio('../audio/village-market.mp3');au.loop=true;au.volume=.45;au.preload='none';
 const pref=()=>{try{return localStorage.getItem('ll-music')}catch(e){return null}};
 function music(on){if(on)au.play().then(()=>mb.setAttribute('aria-pressed','true'),()=>mb.setAttribute('aria-pressed','false'));else{au.pause();mb.setAttribute('aria-pressed','false')}try{localStorage.setItem('ll-music',on?'on':'off')}catch(e){}}
 mb.onclick=()=>music(au.paused);
