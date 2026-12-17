@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A day at the Space Needle · Little Landmarks</title>
-<meta name="claude:search" content="An illustrated, scroll-driven 3D story of a day out at Seattle's Space Needle. Scroll or press play to follow three kids and a corgi across the Seattle Center lawn, onto the monorail, up the elevator and out to the observation deck at sunset. Cozy toy-world look with speech bubbles, chunky rounded titles and a facts section about the tower.">
+<meta name="claude:search" content="An illustrated, scroll-driven 3D story of a day out at Seattle's Space Needle. Scroll or press play to follow three kids and a Rottweiler puppy across the Seattle Center lawn, onto the monorail, up the elevator and out to the observation deck at sunset. Cozy toy-world look with speech bubbles, chunky rounded titles and a facts section about the tower.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@ footer a{color:#fff}
     <div class="copy">
       <h1 class="pop">A day at the Needle</h1>
       <div class="sub">A monorail, an elevator, and the best view in Seattle</div>
-      <p>A sunny Saturday at Seattle Center. Mika, Jun, Rosa and Pepper the corgi have one plan: get to the top. Scroll, or press play.</p>
+      <p>A sunny Saturday at Seattle Center. Mika, Jun, Rosa and Bonsai the Rottweiler pup have one plan: get to the top. Scroll, or press play.</p>
     </div>
   </section>
   <section class="sec" id="monorail">
@@ -377,19 +377,29 @@ function dog(x,z,face,sc=1,parent=S){const g=new THREE.Group(),or='#e08b3e',wh='
  const tail=P(sph,wh,0,.55,-.5,g,.09);
  const an=new THREE.Object3D();an.position.y=1.5;g.add(an);
  g.userData={h,an,tail,dog:1,i:people.length};g.position.set(x,0,z);g.rotation.y=face;g.scale.setScalar(sc);parent.add(g);people.push(g);return g}
+function bonsai(x,z,face,sc=1,parent=S){const g=new THREE.Group(),bk='#1f1a1c',tn='#b8743a';
+ P(sph,bk,0,.58,0,g,.32,.31,.52);
+ for(const s of[-1,1])P(sph,tn,s*.1,.66,.4,g,.1,.13,.07);
+ for(const [a,b] of[[-.17,.3],[.17,.3],[-.17,-.3],[.17,-.3]]){P(legG,bk,a,.3,b,g,.85,.9,.85);P(legG,tn,a,.1,b,g,.88,.45,.88);P(sph,tn,a,.04,b+.05,g,.1,.06,.13)}
+ const h=new THREE.Group();h.position.set(0,1,.42);g.add(h);
+ P(sph,bk,0,0,0,h,.34,.31,.31);P(sph,tn,0,-.1,.22,h,.18,.13,.17);P(sph,'#141012',0,-.05,.38,h,.075,.055,.05);
+ for(const s of[-1,1]){P(sph,tn,s*.11,.11,.26,h,.045,.035,.03);P(sph,'#3a2418',s*.11,.03,.27,h,.05,.055,.035);P(sph,'#ffffff',s*.11+.015,.05,.3,h,.014);P(sph,tn,s*.16,-.12,.19,h,.08,.07,.06);P(sph,bk,s*.31,-.07,.02,h,.08,.21,.15).rotation.set(0,0,s*.28)}
+ const tail=P(new THREE.CylinderGeometry(.04,.06,.4,8),bk,0,.68,-.56,g);tail.rotation.x=-.9;
+ const an=new THREE.Object3D();an.position.y=1.75;g.add(an);
+ g.userData={h,an,tail,dog:1,i:people.length};g.position.set(x,0,z);g.rotation.y=face;g.scale.setScalar(sc);parent.add(g);people.push(g);return g}
 const faceTo=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z);
 
-const hero={Mika:kid('Mika',-15.2,72,faceTo(-15.2,72,-18,86)),Jun:kid('Jun',-12.6,69.2,faceTo(-12.6,69.2,-6,44)),Rosa:kid('Rosa',-16.8,68,faceTo(-16.8,68,-24,47)),Pepper:dog(-13.6,73.6,faceTo(-13.6,73.6,-17,84))};
+const hero={Mika:kid('Mika',-15.2,72,faceTo(-15.2,72,-18,86)),Jun:kid('Jun',-12.6,69.2,faceTo(-12.6,69.2,-6,44)),Rosa:kid('Rosa',-16.8,68,faceTo(-16.8,68,-24,47)),Bonsai:bonsai(-13.6,73.6,faceTo(-13.6,73.6,-17,84))};
 hero.Jun.userData.arms[1].rotation.z=2.5;hero.Rosa.userData.arms[1].rotation.z=2.3;
 const kites=[[kite('#ff8fb1','#ffd65c'),V(-6,26,44),hero.Jun],[kite('#7cc7f2','#ffffff'),V(-24,23,47),hero.Rosa],[kite('#ffb35c','#b9a0f2'),V(10,31,30),null]];
 const strM=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.7});
 const strings=kites.map(()=>{const g=new THREE.BufferGeometry().setFromPoints([V(),V()]);const l=new THREE.Line(g,strM);S.add(l);return l});
 
-const base={Mika:kid('Mika',-10.2,18.5,faceTo(-10.2,18.5,0,0)),Jun:kid('Jun',-8.3,19.9,faceTo(-8.3,19.9,0,0)),Rosa:kid('Rosa',-11.9,20.8,faceTo(-11.9,20.8,-14,25)),Pepper:dog(-9.3,17.1,faceTo(-9.3,17.1,-14,25))};
+const base={Mika:kid('Mika',-10.2,18.5,faceTo(-10.2,18.5,0,0)),Jun:kid('Jun',-8.3,19.9,faceTo(-8.3,19.9,0,0)),Rosa:kid('Rosa',-11.9,20.8,faceTo(-11.9,20.8,-14,25)),Bonsai:bonsai(-9.3,17.1,faceTo(-9.3,17.1,-14,25))};
 base.Mika.userData.h.rotation.x=-.35;base.Jun.userData.h.rotation.x=-.4;
 
-const ride={Jun:kid('Jun',-.3,-2.25,-Math.PI/2,.55,train),Rosa:kid('Rosa',-.3,-.75,-Math.PI/2,.55,train),Mika:kid('Mika',-.3,.75,-Math.PI/2,.55,train),Pepper:dog(-.3,2.25,-Math.PI/2,.7,train)};
-for(const k in ride)ride[k].position.y=k=='Pepper'?1.05:.75;
+const ride={Jun:kid('Jun',-.3,-2.25,-Math.PI/2,.55,train),Rosa:kid('Rosa',-.3,-.75,-Math.PI/2,.55,train),Mika:kid('Mika',-.3,.75,-Math.PI/2,.55,train),Bonsai:bonsai(-.3,2.25,-Math.PI/2,.62,train)};
+for(const k in ride)ride[k].position.y=k=='Bonsai'?.95:.75;
 
 const EA=Math.PI*5/6;
 const elev=new THREE.Group();elev.rotation.y=Math.PI/2-EA;S.add(elev);
@@ -400,15 +410,16 @@ add(new THREE.BoxGeometry(1.5,1.7,.06),M('#b9893a'),0,.85,-.52,elev);
 add(new THREE.BoxGeometry(1.4,1.55,.04),glassT,0,.85,.53,elev,false);
 const lift={Mika:kid('Mika',-.4,.1,0,.3,elev),Jun:kid('Jun',0,.15,0,.3,elev),Rosa:kid('Rosa',.4,.1,0,.3,elev)};
 for(const k in lift)lift[k].position.y=.07;
+lift.Bonsai=bonsai(.45,-.3,0,.28,elev);lift.Bonsai.position.y=.07;
 
 const deck={};const DK=[['Mika',-.085],['Rosa',0],['Jun',.085]];
 for(const [n,o] of DK){const a=TH+o;deck[n]=kid(n,Math.cos(a)*9.8,Math.sin(a)*9.8,Math.PI/2-a,.5);deck[n].position.y=50.45}
-{const a=TH+.035;deck.Pepper=dog(Math.cos(a)*10.1,Math.sin(a)*10.1,Math.PI/2-a,.5);deck.Pepper.position.y=50.45}
+{const a=TH+.035;deck.Bonsai=bonsai(Math.cos(a)*10.1,Math.sin(a)*10.1,Math.PI/2-a,.5);deck.Bonsai.position.y=50.45}
 
 /* bubbles */
 const B=[[0,0,'Mika',hero.Mika,'Race you to the Needle!',.5],[0,.45,'Jun',hero.Jun,'Hold on, my kite!'],
  [1,.1,'Rosa',ride.Rosa,'Next stop, Seattle Center!',.5],[1,.52,'Jun',ride.Jun,'Front window is mine'],
- [2,.1,'Mika',base.Mika,"It's so tall!",.5],[2,.45,'Pepper',base.Pepper,'Woof!'],
+ [2,.1,'Mika',base.Mika,"It's so tall!",.5],[2,.45,'Bonsai',base.Bonsai,'Woof!'],
  [3,.1,'Jun',lift.Jun,'My ears just popped',.5],[3,.52,'Rosa',lift.Rosa,"Don't look down!"],
  [4,0,'Rosa',deck.Rosa,'Look, Mount Rainier!',.2],[4,.2,'Mika',deck.Mika,'Same time tomorrow?',.42]];
 const layer=$('#bubs');

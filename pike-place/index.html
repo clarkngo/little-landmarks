@@ -102,7 +102,7 @@ footer a{color:#fff}
     <div class="copy">
       <h1 class="pop">A day at Pike Place</h1>
       <div class="sub">A red sign, a bronze pig, flying fish and a sunset over the bay</div>
-      <p>Mika, Jun, Rosa and Pepper the corgi walk down Pike Street toward the big red sign. Pike Place Market has been open since 1907. Scroll, or press play.</p>
+      <p>Mika, Jun, Rosa and Bonsai the Rottweiler pup walk down Pike Street toward the big red sign. Pike Place Market has been open since 1907. Scroll, or press play.</p>
     </div>
   </section>
   <section class="sec" id="rachel">
@@ -410,6 +410,16 @@ function dog(x,z,face,parent=S){const g=new THREE.Group(),or='#e08b3e',wh='#fbf4
  const tail=P(sph,wh,0,.55,-.5,g,.09);
  const an=new THREE.Object3D();an.position.y=1.5;g.add(an);
  g.userData={h,an,tail,dog:1,i:people.length};g.position.set(x,0,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
+function bonsai(x,z,face,sc=1,parent=S){const g=new THREE.Group(),bk='#1f1a1c',tn='#b8743a';
+ P(sph,bk,0,.58,0,g,.32,.31,.52);
+ for(const s of[-1,1])P(sph,tn,s*.1,.66,.4,g,.1,.13,.07);
+ for(const [a,b] of[[-.17,.3],[.17,.3],[-.17,-.3],[.17,-.3]]){P(legG,bk,a,.3,b,g,.85,.9,.85);P(legG,tn,a,.1,b,g,.88,.45,.88);P(sph,tn,a,.04,b+.05,g,.1,.06,.13)}
+ const h=new THREE.Group();h.position.set(0,1,.42);g.add(h);
+ P(sph,bk,0,0,0,h,.34,.31,.31);P(sph,tn,0,-.1,.22,h,.18,.13,.17);P(sph,'#141012',0,-.05,.38,h,.075,.055,.05);
+ for(const s of[-1,1]){P(sph,tn,s*.11,.11,.26,h,.045,.035,.03);P(sph,'#3a2418',s*.11,.03,.27,h,.05,.055,.035);P(sph,'#ffffff',s*.11+.015,.05,.3,h,.014);P(sph,tn,s*.16,-.12,.19,h,.08,.07,.06);P(sph,bk,s*.31,-.07,.02,h,.08,.21,.15).rotation.set(0,0,s*.28)}
+ const tail=P(new THREE.CylinderGeometry(.04,.06,.4,8),bk,0,.68,-.56,g);tail.rotation.x=-.9;
+ const an=new THREE.Object3D();an.position.y=1.75;g.add(an);
+ g.userData={h,an,tail,dog:1,i:people.length};g.position.set(x,0,z);g.rotation.y=face;g.scale.setScalar(sc);parent.add(g);people.push(g);return g}
 const aLegG=new THREE.CylinderGeometry(.11,.12,.9,10),aBodyG=new THREE.CylinderGeometry(.3,.34,.85,16),aArmG=new THREE.CylinderGeometry(.08,.09,.7,8);
 function adult(o,x,z,face,parent=S){const g=new THREE.Group();
  for(const s of[-1,1]){P(aLegG,o.pants,s*.14,.47,0,g);P(sph,'#2b2b30',s*.14,.06,.06,g,.13,.08,.2)}
@@ -424,12 +434,13 @@ function adult(o,x,z,face,parent=S){const g=new THREE.Group();
  g.userData={h,arms,an,i:people.length,adult:1};g.position.set(x,0,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
 
 const groups=[0,1,2,3].map(()=>{const g=new THREE.Group();S.add(g);return g});
-const street={Mika:kid('Mika',12.2,-10.4,faceTo(12.2,-10.4,24,-8.5),groups[0]),Jun:kid('Jun',10.6,-8.2,-Math.PI/2,groups[0]),Rosa:kid('Rosa',11.6,-6.8,-Math.PI/2,groups[0]),Pepper:dog(13.3,-8.6,-Math.PI/2,groups[0])};
-const mk={Rosa:kid('Rosa',-5.05,-8.15,faceTo(-5.05,-8.15,-6.3,-9.4),groups[1]),Pepper:dog(-5.0,-10.75,faceTo(-5,-10.75,-6.1,-9.7),groups[1]),Mika:kid('Mika',-4.3,-11.7,faceTo(-4.3,-11.7,-8.4,-8.5),groups[1]),Jun:kid('Jun',-2.9,-11.9,faceTo(-2.9,-11.9,-8.4,-8.5),groups[1])};
+const street={Mika:kid('Mika',12.2,-10.4,faceTo(12.2,-10.4,24,-8.5),groups[0]),Jun:kid('Jun',10.6,-8.2,-Math.PI/2,groups[0]),Rosa:kid('Rosa',11.6,-6.8,-Math.PI/2,groups[0]),Bonsai:bonsai(13.3,-8.6,-Math.PI/2,1,groups[0])};
+const mk={Rosa:kid('Rosa',-5.05,-8.15,faceTo(-5.05,-8.15,-6.3,-9.4),groups[1]),Bonsai:bonsai(-5.0,-10.75,faceTo(-5,-10.75,-6.1,-9.7),1,groups[1]),Mika:kid('Mika',-4.3,-11.7,faceTo(-4.3,-11.7,-8.4,-8.5),groups[1]),Jun:kid('Jun',-2.9,-11.9,faceTo(-2.9,-11.9,-8.4,-8.5),groups[1])};
 mk.Rosa.userData.arms[1].rotation.z=1.1;
-const gw={Mika:kid('Mika',-12.6,-27.2,-Math.PI/2,groups[2]),Jun:kid('Jun',-12.2,-29.3,faceTo(-12.2,-29.3,-9.6,-19),groups[2]),Rosa:kid('Rosa',-12.9,-31.2,-Math.PI/2,groups[2]),Pepper:dog(-11.9,-28.1,-Math.PI/2,groups[2])};
-gw.Mika.userData.arms[1].rotation.z=2.2;gw.Rosa.userData.arms[0].rotation.z=-2.1;
-const bay={Jun:kid('Jun',-22.9,-15.4,-Math.PI/2,groups[3]),Rosa:kid('Rosa',-22.9,-13.9,-Math.PI/2,groups[3]),Mika:kid('Mika',-22.9,-12.4,-Math.PI/2,groups[3]),Pepper:dog(-22.5,-11.2,-Math.PI/2,groups[3])};
+const gw={Mika:kid('Mika',-12.6,-27.2,-Math.PI/2,groups[2]),Jun:kid('Jun',-12.2,-29.3,faceTo(-12.2,-29.3,-9.6,-19),groups[2]),Rosa:kid('Rosa',-12.9,-31.2,-Math.PI/2,groups[2]),Bonsai:bonsai(-11.9,-28.1,-Math.PI/2,1,groups[2])};
+gw.Mika.userData.arms[1].rotation.z=2.2;
+gw.Bonsai.userData.h.rotation.x=.35;gw.Rosa.userData.arms[0].rotation.z=-2.1;
+const bay={Jun:kid('Jun',-22.9,-15.4,-Math.PI/2,groups[3]),Rosa:kid('Rosa',-22.9,-13.9,-Math.PI/2,groups[3]),Mika:kid('Mika',-22.9,-12.4,-Math.PI/2,groups[3]),Bonsai:bonsai(-22.5,-11.2,-Math.PI/2,1,groups[3])};
 bay.Rosa.userData.arms[1].rotation.z=2.6;
 const MONG={shirt:'#f4f1ea',pants:'#f07a2a',skin:'#e7b994',hair:'#3a2a22',bib:1,cap:'#2f4a5a'};
 const thrower=adult(MONG,-5.6,-4.7,faceTo(-5.6,-4.7,-10.4,-8.6));
@@ -447,9 +458,9 @@ const tA=V(),tB=V();
 
 /* bubbles */
 const B=[[0,0,'Mika',street.Mika,'There it is, the big red sign!',.5],[0,.45,'Jun',street.Jun,'Is that clock the real time?'],
- [1,.08,'Rosa',mk.Rosa,'Her name is Rachel',.5],[1,.45,'Pepper',mk.Pepper,'Woof?'],
+ [1,.08,'Rosa',mk.Rosa,'Her name is Rachel',.5],[1,.45,'Bonsai',mk.Bonsai,'Woof?'],
  [2,.08,'Mika',mk.Mika,'Catch it!',.5],[2,.5,'Jun',mk.Jun,'It flew right over us!'],
- [3,.08,'Mika',gw.Mika,'Is it all gum?',.5],[3,.5,'Jun',gw.Jun,"Pepper, don't lick it!"],
+ [3,.08,'Mika',gw.Mika,'Is it all gum?',.5],[3,.5,'Jun',gw.Jun,"Bonsai, don't lick it!"],
  [4,0,'Rosa',bay.Rosa,"There's a ferry!",.22],[4,.2,'Mika',bay.Mika,'Same time tomorrow?',.42]];
 const layer=$('#bubs');
 const bubs=B.map(([ch,from,name,obj,text,to=.96])=>{const d=document.createElement('div');d.className='bub';d.innerHTML='<b></b><i></i>';d.firstChild.textContent=text;d.lastChild.textContent=name;layer.appendChild(d);return{ch,from,to,obj,d,on:false}});
