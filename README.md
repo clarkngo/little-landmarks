@@ -9,7 +9,7 @@ Live site: https://clarkngo.github.io/little-landmarks/
 | Landmark | Folder | Status |
 | --- | --- | --- |
 | Space Needle, Seattle | [`space-needle/`](space-needle/) | Live |
-| Pike Place Market, Seattle | | Planned |
+| Pike Place Market, Seattle | [`pike-place/`](pike-place/) | Live |
 | Snoqualmie Falls | | Planned |
 | Fremont Troll, Seattle | | Planned |
 | Leavenworth | | Planned |
@@ -19,6 +19,10 @@ Live site: https://clarkngo.github.io/little-landmarks/
 
 1. Copy `space-needle/` to a new folder, such as `golden-gate/`, and change the scene and chapter text.
 2. Add one entry to the `LANDMARKS` array in the root `index.html`, with `slug` matching the folder name and `live: true`.
+
+## Music
+
+Background music: Music by [Alexandr Kazantsev](https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528). The file is `audio/morning-stroll.mp3`, shared by every landmark page. It plays only after a visitor presses the music button or Play the day.
 
 ## Run locally
 
