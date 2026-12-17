@@ -171,8 +171,8 @@ const $=s=>document.querySelector(s);
 const STOPS=[
   ['Space Needle','Seattle, Washington','Visit','#2f8f86',0,'../space-needle/'],
   ['Pike Place Market','Seattle, Washington','You are here','#c8352e',1],
+  ['City University of Seattle','Seattle, Washington','Visit','#002d5c',0,'../cityu-seattle/'],
   ['Snoqualmie Falls','Snoqualmie, Washington','Coming soon','#2f7fa8'],
-  ['Fremont Troll','Seattle, Washington','Coming soon','#5f6f62'],
   ['All landmarks','See the whole collection','Back to home','#1f2a33',0,'../']
 ];
 $('#cards').innerHTML=STOPS.map(([n,p,t,c,h,href])=>`<${href?`a href="${href}"`:'div'} class="card${h?' here':''}" style="background:${c}"><h3>${n}</h3><p>${p}</p><em>${t}</em></${href?'a':'div'}>`).join('');
