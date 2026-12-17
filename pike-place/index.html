@@ -474,7 +474,8 @@ const C=[
  v=>{const w=sm(v),a=(1-w)**2,b=2*w*(1-w),c=w*w;return{p:V(-17.4*a-22*b+34*c,2.9*a+34*b+20*c,-9.6*a-10*b-9*c),t:V(-60,-9,-21).lerp(V(-40,2,-16),w)}}
 ];
 const HOP=[0,0,0,0,2.5];
-function pose(s){const n=C.length,x=Math.min(s*n,n-1e-6),k=Math.floor(x),u=x-k;if(k>0&&u<.25){const a=C[k-1](1),b=C[k](0),w=sm(u/.25);const p=a.p.lerp(b.p,w);p.y+=Math.sin(w*Math.PI)*HOP[k];return{p,t:a.t.lerp(b.t,w),k,v:-1}}const v=k?(u-.25)/.75:u,r=C[k](v);r.k=k;r.v=v;return r}
+const TC=[0,0,0,0,V(-22,1.2,-17.5)]; /* look past the kids, not into the gum building, on the way to the bay */
+function pose(s){const n=C.length,x=Math.min(s*n,n-1e-6),k=Math.floor(x),u=x-k;if(k>0&&u<.25){const a=C[k-1](1),b=C[k](0),w=sm(u/.25);const p=a.p.lerp(b.p,w);p.y+=Math.sin(w*Math.PI)*HOP[k];const c=TC[k],t=c?a.t.multiplyScalar((1-w)**2).addScaledVector(c,2*w*(1-w)).addScaledVector(b.t,w*w):a.t.lerp(b.t,w);return{p,t,k,v:-1}}const v=k?(u-.25)/.75:u,r=C[k](v);r.k=k;r.v=v;return r}
 
 /* day to sunset */
 const SKY={t0:new THREE.Color('#4b9be0'),t1:new THREE.Color('#5a6fb8'),b0:new THREE.Color('#d8eef7'),b1:new THREE.Color('#ffb987'),s0:lin('#fff3dd'),s1:lin('#ffa266'),h0:lin('#e3f2ff'),h1:lin('#ffd2b0'),m1:lin('#ffc2aa'),c0:lin('#e6eef6'),c1:lin('#ffad8f')};
@@ -501,11 +502,15 @@ let mult=1,W=1,H=1;
 function size(){W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.fov=cam.aspect<.9?56:45;mult=cam.aspect<.9?1+(.9-cam.aspect)*.8:1;if(cam.aspect<.9){const d=H*.14;cam.setViewOffset(W,H+2*d,0,0,W,H)}else{const d=Math.min(W*.12,220);cam.setViewOffset(W+2*d,H,0,0,W,H)}cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 
+/* keep the pulled-back portrait camera out of buildings */
+const blockers=[];S.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry.type=='BoxGeometry'){o.geometry.computeBoundingBox();const z=o.geometry.boundingBox.getSize(V());if(Math.max(z.x,z.y,z.z)>2.5)blockers.push(o)}});
+const ray=new THREE.Raycaster(),rd=V();
+function unblock(from,to){rd.copy(to).sub(from);const L=rd.length();if(L<.01)return;rd.divideScalar(L);ray.set(from,rd);ray.far=L+.6;const h=ray.intersectObjects(blockers,false)[0];if(h)to.copy(from).addScaledVector(rd,Math.max(0,h.distance-.6))}
 const cp=V(),ct=V(),tmp=V(),tp=V(),tt=V();let first=true,last=performance.now(),time=0,curK=-1;
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)time+=dt;
  if(auto){ay+=span()/42*dt;scrollTo({top:ay,behavior:'instant'});if(prog()>=.999)stop()}
  const s=prog(),pz=pose(s);
- tp.copy(pz.p).sub(pz.t).multiplyScalar(mult).add(pz.t);tt.copy(pz.t);
+ tp.copy(pz.p).sub(pz.t).multiplyScalar(mult).add(pz.t);tt.copy(pz.t);if(mult>1)unblock(pz.p,tp);
  if(first||reduce){cp.copy(tp);ct.copy(tt);first=false}else{const f=1-Math.exp(-dt*7);cp.lerp(tp,f);ct.lerp(tt,f)}
  cam.position.copy(cp);cam.lookAt(ct);sky.position.copy(cp);
  const vis=(chs)=>chs.includes(pz.k)||(pz.v<0&&chs.includes(pz.k-1));
