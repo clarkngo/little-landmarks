@@ -11,7 +11,7 @@ Live site: https://clarkngo.github.io/little-landmarks/
 | Space Needle, Seattle | [`space-needle/`](space-needle/) | Live |
 | Pike Place Market, Seattle | [`pike-place/`](pike-place/) | Live |
 | City University of Seattle | [`cityu-seattle/`](cityu-seattle/) | Live |
-| Snoqualmie Falls | | Planned |
+| Snoqualmie Falls, Washington | [`snoqualmie-falls/`](snoqualmie-falls/) | Live |
 | Fremont Troll, Seattle | | Planned |
 | Leavenworth | | Planned |
 | Bellevue Downtown Park | | Planned |
@@ -30,6 +30,7 @@ Each landmark page has its own track in `audio/`. It plays only after a visitor 
 | Space Needle | `audio/morning-stroll.mp3` | Music by [Alexandr Kazantsev](https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) |
 | Pike Place Market | `audio/village-market.mp3` | Music by [Omar Faruque](https://pixabay.com/users/desifreemusic-28163210/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) from [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) |
 | City University of Seattle | `audio/back-to-school.mp3` | Music by [Andrii Poradovskyi](https://pixabay.com/users/lnplusmusic-47631836/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=502575) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=502575) |
+| Snoqualmie Falls | `audio/morning-stroll.mp3` (shared with Space Needle for now) | Music by [Alexandr Kazantsev](https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) |
 
 ## Run locally
 
