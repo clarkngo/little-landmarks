@@ -173,6 +173,7 @@ const STOPS=[
   ['Pike Place Market','Seattle, Washington','You are here','#c8352e',1],
   ['City University of Seattle','Seattle, Washington','Visit','#002d5c',0,'../cityu-seattle/'],
   ['Snoqualmie Falls','Snoqualmie, Washington','Visit','#2f7fa8',0,'../snoqualmie-falls/'],
+  ['McCormick Park','Duvall, Washington','Visit','#b8632f',0,'../mccormick-park/'],
   ['All landmarks','See the whole collection','Back to home','#1f2a33',0,'../']
 ];
 $('#cards').innerHTML=STOPS.map(([n,p,t,c,h,href])=>`<${href?`a href="${href}"`:'div'} class="card${h?' here':''}" style="background:${c}"><h3>${n}</h3><p>${p}</p><em>${t}</em></${href?'a':'div'}>`).join('');
