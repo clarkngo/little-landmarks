@@ -13,6 +13,7 @@ Live site: https://clarkngo.github.io/little-landmarks/
 | City University of Seattle | [`cityu-seattle/`](cityu-seattle/) | Live |
 | Snoqualmie Falls, Washington | [`snoqualmie-falls/`](snoqualmie-falls/) | Live |
 | McCormick Park, Duvall | [`mccormick-park/`](mccormick-park/) | Live |
+| Bonifacio Monument, Caloocan | [`bonifacio-monument/`](bonifacio-monument/) | Live |
 | Fremont Troll, Seattle | | Planned |
 | Leavenworth | | Planned |
 | Bellevue Downtown Park | | Planned |
@@ -32,6 +33,7 @@ Each landmark page has its own track in `audio/`. It plays only after a visitor 
 | Pike Place Market | `audio/village-market.mp3` | Music by [Omar Faruque](https://pixabay.com/users/desifreemusic-28163210/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) from [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) |
 | City University of Seattle | `audio/back-to-school.mp3` | Music by [Andrii Poradovskyi](https://pixabay.com/users/lnplusmusic-47631836/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=502575) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=502575) |
 | McCormick Park | `audio/morning-stroll.mp3` (shared with Space Needle for now) | Music by [Alexandr Kazantsev](https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) |
+| Bonifacio Monument | `audio/village-market.mp3` (shared with Pike Place for now) | Music by [Omar Faruque](https://pixabay.com/users/desifreemusic-28163210/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) from [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) |
 | Snoqualmie Falls | `audio/weekend-at-the-beach.mp3` | Music by [EVGENY](https://pixabay.com/users/crab_audio-47493304/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=278154) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=278154) |
 
 ## Run locally
