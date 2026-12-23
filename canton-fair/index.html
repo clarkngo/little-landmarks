@@ -434,7 +434,16 @@ function bonsai(x,y,z,face,parent=S){const g=new THREE.Group(),bk='#1f1a1c',tn='
 Object.assign(KD,{Clark:{skin:'#dcae88',hair:'#1f1c26',shirt:'#2f5d7c',pants:'#3a3f46',style:''},Priya:{skin:'#b97f5c',hair:'#1f1c26',shirt:'#e0a33a',pants:'#3a3f46',style:'pony'},Marco:{skin:'#e9bf98',hair:'#6b3f22',shirt:'#3d7a4a',pants:'#45598a',style:'spiky'},
  Lin:{skin:'#f0cfb0',hair:'#1f1c26',shirt:'#1f6fd0',pants:'#2a2f36',style:'bun'},Wu:{skin:'#e0b090',hair:'#4a4a4a',shirt:'#f4f0ea',pants:'#3a3f46',style:''},Zhao:{skin:'#e9bf98',hair:'#2a1c16',shirt:'#e8409a',pants:'#2a2f36',style:'pony'}});
 const groups=[0,1,2,3,4].map(()=>{const g=new THREE.Group();S.add(g);return g});
-const big=(n,x,z,f,p)=>{const g=kid(n,x,0,z,f,p);g.scale.setScalar(1.3);return g};
+/* Clark: short, messy black hair and a round face; a mustard jacket with a cream lining over a yellow tee, or a navy shirt over a white tee */
+function clarkLook(g,fit){const h=g.userData.h,hair=M('#16141a'),tu=new THREE.Group();h.add(tu);g.userData.tufts=tu;h.children[0].scale.set(.53,.49,.49);
+ for(let r=0;r<2;r++)for(let i=0;i<7;i++){const a=(i-3)*.26,c=P(new THREE.ConeGeometry(.12,.34,7),hair,Math.sin(a)*.38,.5-Math.abs(a)*.16,(r?-.22:.06),tu);c.rotation.set(r?-.7:-.2,0,-a*1.2)}
+ for(let i=0;i<4;i++){const c=P(new THREE.ConeGeometry(.09,.26,7),hair,-.24+i*.15,.33,.42,tu);c.rotation.set(2.1,0,.45)}
+ const pal=fit=='mustard'?{coat:'#b8892e',edge:'#efe6d4',tee:'#f2c230'}:{coat:'#2f4a72',edge:'#2f4a72',tee:'#f4f4f2'},coat=M(pal.coat);
+ g.children.forEach(o=>{if(o.isMesh&&o.geometry===bodyG)o.material=coat});for(const a of g.userData.arms)a.children[0].material=coat;
+ const tee=P(new THREE.PlaneGeometry(.17,.5),M(pal.tee),0,.69,.322,g);tee.rotation.x=-.15;
+ for(const s of[-1,1]){const e=P(new THREE.PlaneGeometry(fit=='mustard'?.06:.03,.52),M(pal.edge),s*.11,.69,.324,g);e.rotation.x=-.15}
+ P(new THREE.TorusGeometry(.29,fit=='mustard'?.07:.04,6,24),M(pal.edge),0,.98,0,g).rotation.x=Math.PI/2}
+const big=(n,x,z,f,p)=>{const g=kid(n,x,0,z,f,p);if(n=='Clark')clarkLook(g,'navy');g.scale.setScalar(1.3);return g};
 function hold(k,i,obj,lift=1.1){const a=k.userData.arms[i];a.rotation.x=-lift;a.rotation.z=i?.12:-.12;obj.position.set(0,-.5,.02);obj.rotation.x=lift;a.add(obj);return obj}
 const both=(k,lift)=>{const a=k.userData.arms[0];a.rotation.x=-lift;a.rotation.z=-.12};
 const face=(k,x,z,d=0)=>{k.rotation.y=faceTo(k.position.x,k.position.z,x,z)+d};
