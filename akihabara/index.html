@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A day in Akihabara · Little Landmarks</title>
+<meta name="description" content="A cozy, scroll-driven 3D day in Akihabara, Tokyo's Electric Town: claw machines, capsule toys, the parts shops under the tracks and Kanda Myojin at sunset, with three kids and Bonsai the pup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#dfeaf0;--ink:#1f2a33;--deep:#3d1d0a;--moss:#4e7a3a;--teal:#3bb3a6;--gold:#eea33a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#bubs{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:1;font:700 20px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(20,40,60,.4);background:linear-gradient(#7fb0e0,#dfeaf0)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:16px;padding:12px max(16px,4vw)}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px/1 Fredoka,sans-serif;color:#fff;text-decoration:none;text-shadow:0 2px 0 rgba(40,70,100,.35),0 4px 14px rgba(20,40,60,.3)}
+.brand svg{width:28px;height:28px;filter:drop-shadow(0 2px 3px rgba(20,40,60,.35))}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 13px;border-radius:999px;background:rgba(20,45,70,.32);white-space:nowrap}
+nav a:hover,nav a.cur{background:#fff;color:var(--ink)}
+nav a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:900px){nav{display:none}}
+
+#story{position:relative;z-index:3}
+.sec{height:170vh}
+.copy{position:sticky;top:86px;margin:0 max(16px,5vw);max-width:460px;transition:opacity .45s}
+.sec:not(.on) .copy{opacity:0}
+h1,h2{font:700 clamp(38px,6vw,52px)/1.05 Fredoka,sans-serif;margin:0 0 14px}
+.copy h1,.copy h2{color:#fff;text-shadow:0 3px 0 rgba(40,70,100,.35),0 10px 30px rgba(20,40,60,.35)}
+.copy p{background:rgba(255,255,255,.94);border-radius:18px;padding:14px 18px;margin:0;font-size:16.5px;box-shadow:0 10px 30px rgba(20,40,60,.18)}
+.sub{font:600 clamp(18px,2.4vw,22px)/1.3 Fredoka,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(20,40,60,.45);margin:-4px 0 16px}
+.w{display:inline-block;white-space:nowrap}
+.w span{display:inline-block}
+.on .pop .w span{animation:pop .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes pop{from{transform:translateY(.45em) scale(.3);opacity:0}}
+
+.bub{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;transition:opacity .35s}
+.bub.on{opacity:1}
+.bub b{position:relative;background:#fff;color:var(--ink);font:800 15px/1.2 Nunito,sans-serif;padding:9px 15px;border-radius:999px;box-shadow:0 6px 18px rgba(20,40,60,.22);white-space:nowrap}
+.bub b::after{content:"";position:absolute;left:50%;bottom:-5px;width:12px;height:12px;background:#fff;border-radius:2px;transform:translateX(-50%) rotate(45deg)}
+.bub i{font:800 13px Nunito,sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 8px 26px rgba(20,40,60,.25);transition:opacity .3s,transform .3s}
+#bar.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+#play{white-space:nowrap;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--gold);color:#2a1d08;font:800 15px Nunito,sans-serif;cursor:pointer}
+#play svg{width:16px;height:16px}
+#music{width:44px;height:44px;border:0;border-radius:50%;background:#e8eef2;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#music svg{width:20px;height:20px}
+#music[aria-pressed=true]{background:var(--teal);color:#fff}
+#music[aria-pressed=false] .on,#music[aria-pressed=true] .off{display:none}
+.dots{display:flex;gap:2px}
+.dots button{width:28px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#c7d3dc;transition:background .2s,transform .2s}
+.dots button.cur::before{background:var(--teal);transform:scale(1.35)}
+@media(max-width:380px){#bar{gap:4px;padding:5px 6px 5px 5px}#play{padding:0 12px 0 10px;gap:6px}.dots button{width:20px}}
+
+.band{position:relative;z-index:4;padding:clamp(48px,7vw,96px) max(16px,5vw)}
+.wrap{max-width:1240px;margin:0 auto}
+.facts{background:var(--deep);color:#fff}
+.facts h2,.next h2{font-size:clamp(34px,5vw,48px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 32px;margin:28px 0 40px}
+.figs strong{display:block;font:700 clamp(48px,7vw,72px)/1 Fredoka,sans-serif;color:#fff}
+.figs strong::after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--gold);margin-top:12px}
+.figs span{display:block;margin-top:10px;font-weight:700;max-width:30ch}
+.route{display:flex;flex-wrap:wrap;gap:10px;align-items:center;list-style:none;margin:0 0 28px;padding:0}
+.route li{background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800}
+.route li.leg{background:none;color:#bfe6e0;padding:0 4px;font-weight:800}
+.note{max-width:72ch;margin:0 0 14px;font-size:16px}
+.note a{color:#fff}
+.next{background:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:24px}
+.card{text-decoration:none;border-radius:22px;padding:22px 20px 20px;min-height:200px;display:flex;flex-direction:column;color:#fff}
+.card h3{font:700 26px/1.1 Fredoka,sans-serif;margin:0 0 8px}
+.card p{margin:0 0 16px;font-size:16px}
+.card em{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.22)}
+.card.here{outline:4px solid var(--gold);outline-offset:-4px}
+.card.here em{background:var(--gold);color:#2a1d08}
+footer{position:relative;z-index:4;background:#1f2a33;color:#dfe8ee;padding:28px max(16px,5vw) 96px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{font:700 18px Fredoka,sans-serif;color:#fff}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.on .pop .w span{animation:none}.bub,.copy{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D illustration of Akihabara, Tokyo: a street of tall buildings covered in signs, train bridges, an arcade, capsule toy machines, parts shops under the tracks, and Kanda Myojin shrine at sunset"></canvas>
+<div id="load">Charging up the signs…</div>
+<div id="bubs" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><ellipse cx="16" cy="11" rx="12" ry="3.2" fill="#eea33a"/><path d="M6 13h20l-3 3H9z" fill="#fff"/><path d="M14 16l-4 14M18 16l4 14M16 16v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Little Landmarks</a>
+  <nav aria-label="Chapters">
+    <a href="#town" data-k="0">Electric Town</a><a href="#claw" data-k="1">Claw machines</a><a href="#capsule" data-k="2">Capsule toys</a><a href="#parts" data-k="3">Parts alleys</a><a href="#shrine" data-k="4">Kanda Myojin</a><a href="#facts">Facts</a>
+  </nav>
+</header>
+
+<main id="story">
+  <section class="sec on" id="town">
+    <div class="copy">
+      <h1 class="pop">A day in Akihabara</h1>
+      <div class="sub">Three kids, one puppy, and a town full of electric things</div>
+      <p>Tokyo, Japan. Akihabara, or Akiba for short, is Tokyo's Electric Town. Its name comes from Akiba, a fire-protecting god whose shrine was built here after a big fire in 1869. On Sunday afternoons the main street closes to cars, and everyone walks down the middle. Mika, Jun, Rosa and Bonsai step out of the station's Electric Town exit as a train rumbles overhead. Scroll, or press play.</p>
+    </div>
+  </section>
+  <section class="sec" id="claw">
+    <div class="copy">
+      <h2 class="pop">Claw machines</h2>
+      <p>The arcade is bright and noisy, with rows and rows of claw machines full of plush toys. Jun lines up the claw, presses the button, and the claw grabs... and slips. One more try?</p>
+    </div>
+  </section>
+  <section class="sec" id="capsule">
+    <div class="copy">
+      <h2 class="pop">Capsule toys</h2>
+      <p>Across the street, a whole wall of capsule toy machines. Put in coins, turn the handle, and a plastic capsule rolls out with a surprise inside. Mika gets a tiny puppy.</p>
+    </div>
+  </section>
+  <section class="sec" id="parts">
+    <div class="copy">
+      <h2 class="pop">The parts alleys</h2>
+      <p>After World War II, stalls selling radio parts crowded the streets near the station. When the street stalls had to go, many moved into the spaces under the train tracks. Tiny shops are still there, packed with wires, lights, switches and plugs. Jun wants to build something.</p>
+    </div>
+  </section>
+  <section class="sec" id="shrine">
+    <div class="copy">
+      <h2 class="pop">Kanda Myojin at sunset</h2>
+      <p>A short walk away, up on a hill, stands Kanda Myojin. The shrine was founded in 730 and has stood on this hill since 1616. With Electric Town for a neighbor, it even offers charms to protect computers and phones. Rosa picks one out as the sun goes down and the signs of Akihabara light up.</p>
+    </div>
+  </section>
+</main>
+
+<section class="band facts" id="facts">
+  <div class="wrap">
+    <h2>Akihabara in numbers</h2>
+    <div class="figs">
+      <div><strong>730</strong><span>the year Kanda Myojin was founded; it has stood on its hill since 1616</span></div>
+      <div><strong>1869</strong><span>the year of the big fire; the fire-protecting shrine built afterwards gave Akihabara its name</span></div>
+      <div><strong>570 m</strong><span>of the main street, Chuo-dori, that closes to cars on Sunday afternoons</span></div>
+      <div><strong>5</strong><span>stops in this story: the station, the arcade, capsule toys, the parts alleys, the shrine</span></div>
+    </div>
+    <ol class="route" aria-label="The route in this story">
+      <li>Electric Town exit</li><li class="leg">→</li><li>Claw machines</li><li class="leg">→</li><li>Capsule toys</li><li class="leg">→</li><li>Parts alleys</li><li class="leg">→</li><li>Kanda Myojin</li>
+    </ol>
+    <p class="note">On Sundays, Chuo-dori is closed to cars from 1 to 6 PM (until 5 PM from October to March), weather permitting. Kanda Myojin's main hall was rebuilt in concrete in 1934 and lacquered vermilion, which helped it survive the war.</p>
+    <p class="note">Facts are from Wikipedia, the Tokyo tourism site GO TOKYO and Akihabara's own town site. The kids are made up, the shop signs are invented, and the scene is an illustration, not a map and not to scale.</p>
+  </div>
+</section>
+
+<section class="band next" id="next">
+  <div class="wrap">
+    <h2>More little landmarks</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b><a href="../" style="text-decoration:none">Little Landmarks</a></b><span>Characters are made up; scenes are illustrations, not to scale. Music by <a href="https://pixabay.com/users/lnplusmusic-47631836/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=502575">Andrii Poradovskyi</a> from <a href="https://pixabay.com//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=502575">Pixabay</a>.</span></div>
+</footer>
+
+<div id="bar">
+  <button id="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="pi" d="M4 2l10 6-10 6z" fill="currentColor"/></svg><span>Play the day</span></button>
+  <button id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const STOPS=[
+  ['Space Needle','Seattle, Washington','Visit','#2f8f86',0,'../space-needle/'],
+  ['Pike Place Market','Seattle, Washington','Visit','#c8352e',0,'../pike-place/'],
+  ['City University of Seattle','Seattle, Washington','Visit','#002d5c',0,'../cityu-seattle/'],
+  ['Snoqualmie Falls','Snoqualmie, Washington','Visit','#2f7fa8',0,'../snoqualmie-falls/'],
+  ['McCormick Park','Duvall, Washington','Visit','#b8632f',0,'../mccormick-park/'],
+  ['Bonifacio Monument','Caloocan, Philippines','Visit','#0038a8',0,'../bonifacio-monument/'],
+  ['Mount Sinai','South Sinai, Egypt','Visit','#6a4c93',0,'../mount-sinai/'],
+  ['Raohe Night Market','Taipei, Taiwan','Visit','#c2417a',0,'../raohe-night-market/'],
+  ['Akihabara','Tokyo, Japan','You are here','#c4470a',1],
+  ['All landmarks','See the whole collection','Back to home','#1f2a33',0,'../']
+];
+$('#cards').innerHTML=STOPS.map(([n,p,t,c,h,href])=>`<${href?`a href="${href}"`:'div'} class="card${h?' here':''}" style="background:${c}"><h3>${n}</h3><p>${p}</p><em>${t}</em></${href?'a':'div'}>`).join('');
+const CH=['Electric Town','Claw machines','Capsule toys','Parts alleys','Kanda Myojin'];
+$('#dots').innerHTML=CH.map((n,i)=>`<button data-k="${i}" aria-label="Go to ${n}"></button>`).join('');
+document.querySelectorAll('.pop').forEach(h=>{const t=h.textContent;let i=0;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ')});
+
+/* music: starts only on a click */
+const mb=$('#music'),au=new Audio('../audio/back-to-school.mp3');au.loop=true;au.volume=.45;au.preload='none';
+const pref=()=>{try{return localStorage.getItem('ll-music')}catch(e){return null}};
+function music(on){if(on)au.play().then(()=>mb.setAttribute('aria-pressed','true'),()=>mb.setAttribute('aria-pressed','false'));else{au.pause();mb.setAttribute('aria-pressed','false')}try{localStorage.setItem('ll-music',on?'on':'off')}catch(e){}}
+mb.onclick=()=>music(au.paused);
+window.startMusic=()=>{if(au.paused&&pref()!=='off')music(true)};
+
+if(!window.THREE){$('#load').textContent='The 3D scene could not load. The story text still works.'}
+else try{init()}catch(err){$('#load').textContent='The 3D scene hit a problem: '+err.message}
+
+
+function init(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+const sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));
+let seed=88;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rr=(a,b)=>a+rnd()*(b-a),pick=a=>a[Math.floor(rnd()*a.length)];
+const faceTo=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z);
+
+const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();
+S.fog=new THREE.Fog(lin('#dfeaf0'),140,900);
+const cam=new THREE.PerspectiveCamera(45,1,.2,5000);
+
+const mc={};
+const M=(h,o)=>{const k=h+(o?JSON.stringify(o):'');return mc[k]||(mc[k]=new THREE.MeshStandardMaterial(Object.assign({color:lin(h),roughness:.85},o||{})))};
+function add(g,m,x=0,y=0,z=0,p=S,sh=true){const o=new THREE.Mesh(g,typeof m=='string'?M(m):m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o}
+const box=(w,h,d,m,x,y,z,p,sh)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p,sh);
+const wb=(x0,x1,y0,y1,z0,z1,m,sh,p)=>box(x1-x0,y1-y0,z1-z0,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,p,sh);
+const sph=new THREE.SphereGeometry(1,20,14);
+const DS=THREE.DoubleSide;
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+const plane=(w,h,m,x,y,z,ry=0,p=S)=>{const o=add(new THREE.PlaneGeometry(w,h),m,x,y,z,p,false);o.rotation.y=ry;return o};
+function rod(a,b,r,m,p=S){const d=b.clone().sub(a),len=d.length();const c=add(new THREE.CylinderGeometry(r,r,len,10),m,0,0,0,p);c.position.copy(a).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return c}
+
+/* sky and light */
+const skyU={top:{value:new THREE.Color('#7fb0e0')},bot:{value:new THREE.Color('#dfeaf0')},sun:{value:V(-.5,.75,-.45)},glow:{value:1}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2200,32,16),new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top,bot,sun;uniform float glow;varying vec3 vP;void main(){float h=clamp(vP.y,0.,1.);vec3 c=mix(bot,top,pow(h,.55));float s=max(dot(vP,normalize(sun)),0.);c+=vec3(1.,.8,.55)*(pow(s,10.)*.45+pow(s,500.)*1.3)*glow;gl_FragColor=vec4(c,1.);}'}));
+S.add(sky);
+const hemi=new THREE.HemisphereLight(lin('#e8f1ff'),lin('#6f7a5c'),.7);S.add(hemi);
+const sun=new THREE.DirectionalLight(lin('#fff1dc'),.95);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:600});sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;
+S.add(sun,sun.target);
+
+/* Akihabara: Chuo-dori runs north from the station under the Sobu Line bridge, signs on every building, the Yamanote Line on its viaduct to the east, Kanda Myojin on its hill to the west */
+const HX0=-150,HX1=-72,HZ0=-186,HZ1=-104,HY=4;
+const H=(x,z)=>x>HX0&&x<HX1&&z>HZ0&&z<HZ1?HY:0;
+const RZ0=40,RZ1=-420,SZ0=6,SZ1=14,SY=12,YX0=36,YX1=46,YY=6.4;
+const ARCZ=-51,GZ=-88,PZ=-112,XZ0=-104,XZ1=-92,WZ0=-147,WZ1=-133;
+const flat=(w,d,m,x,y,z)=>{const o=add(new THREE.PlaneGeometry(w,d),m,x,y,z,S,false);o.rotation.x=-Math.PI/2;return o};
+const asphalt=M('#56575d'),paint=M('#ecebe6');
+flat(4000,4000,M('#8a877f'),0,-.02,0);
+flat(18,RZ0-RZ1,asphalt,0,.01,(RZ0+RZ1)/2);
+for(const s of[-1,1]){flat(4,RZ0-RZ1,M('#bdb6aa'),s*11,.014,(RZ0+RZ1)/2);wb(s>0?9:-9.25,s>0?9.25:-9,0,.15,RZ1,RZ0,M('#9a958c'),false)}
+flat(.16,RZ0-RZ1,M('#e8c04a'),0,.018,(RZ0+RZ1)/2);
+for(let z=RZ0-3;z>RZ1;z-=10)for(const x of[-4.5,4.5])flat(.14,5,paint,x,.018,z);
+for(const zc of[24,(XZ0+XZ1)/2,(WZ0+WZ1)/2,-226])for(let x=-8.4;x<=8.5;x+=1.2)flat(.6,4,paint,x,.02,zc);
+flat(23,36,M('#cfc8bb'),24.5,.016,-6);
+flat(6,226,M('#a8a296'),33,.016,-137);
+flat(17,XZ1-XZ0,asphalt,21.5,.012,(XZ0+XZ1)/2);
+flat(-13-HX1,WZ1-WZ0,asphalt,(HX1-13)/2,.012,(WZ0+WZ1)/2);
+
+/* signs with real words, in Japanese */
+const FONT='"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif';
+const glowMs=[];
+function glowMat(t,g){const m=new THREE.MeshStandardMaterial({map:t,emissive:lin('#ffffff'),emissiveMap:t,emissiveIntensity:g,side:DS,roughness:.6});m.userData.g=g;glowMs.push(m);return m}
+function signTex(text,vert,bg,fg){const n=[...text].length,w=vert?72:56*n+28,h=vert?64*n+24:84;return canvasTex(w,h,(x,W,Hh)=>{x.fillStyle=bg;x.fillRect(0,0,W,Hh);x.strokeStyle=fg;x.lineWidth=4;x.strokeRect(5,5,W-10,Hh-10);x.fillStyle=fg;x.font='800 48px '+FONT;x.textAlign='center';x.textBaseline='middle';[...text].forEach((c,i)=>vert?x.fillText(c,W/2,12+32+i*64):x.fillText(c,14+28+i*56,Hh/2+2))})}
+function sign(text,vert,bg,fg,w,h,x,y,z,ry=0,p=S,glow=1){const o=add(new THREE.PlaneGeometry(w,h),glowMat(signTex(text,vert,bg,fg),glow),x,y,z,p,false);o.rotation.y=ry;return o}
+function bbTex(text,bg,fg,ac,w,h){const W=320,Hh=Math.max(48,Math.round(W*h/w));return canvasTex(W,Hh,(x)=>{x.fillStyle=bg;x.fillRect(0,0,W,Hh);x.fillStyle=ac;const k=Math.floor(rnd()*3);
+ if(k==0){x.globalAlpha=.45;for(let i=0;i<7;i++){x.beginPath();x.arc(rnd()*W,rnd()*Hh,10+rnd()*Math.min(W,Hh)*.3,0,7);x.fill()}}
+ if(k==1){x.globalAlpha=.3;for(let i=-Hh;i<W;i+=44){x.beginPath();x.moveTo(i,Hh);x.lineTo(i+Hh,0);x.lineTo(i+Hh+20,0);x.lineTo(i+20,Hh);x.fill()}}
+ if(k==2){x.globalAlpha=.4;for(let i=0;i<16;i++){const a=i/16*6.283;x.beginPath();x.moveTo(W/2,Hh/2);x.lineTo(W/2+Math.cos(a)*W,Hh/2+Math.sin(a)*W);x.lineTo(W/2+Math.cos(a+.2)*W,Hh/2+Math.sin(a+.2)*W);x.fill()}}
+ x.globalAlpha=1;x.fillStyle=fg;x.strokeStyle=bg;x.lineWidth=10;x.lineJoin='round';x.textAlign='center';x.textBaseline='middle';
+ const n=[...text].length,vert=Hh>W*1.3;
+ if(vert){const fs=Math.min(W*.72,Hh*.9/n);x.font=`900 ${fs}px ${FONT}`;[...text].forEach((c,i)=>{const y=Hh/2+(i-(n-1)/2)*fs;x.strokeText(c,W/2,y);x.fillText(c,W/2,y)})}
+ else{const fs=Math.min(Hh*.62,W*.9/n);x.font=`900 ${fs}px ${FONT}`;x.strokeText(text,W/2,Hh/2+2);x.fillText(text,W/2,Hh/2+2)}})}
+/* words safe to stack top to bottom, and words for wide signs */
+const VW=['電気','家電','中古','免税','模型','パソコン','フィギュア','アニメ','カメラ','ラジオ','スマホ','漫画','無線','時計','玩具','音楽','書店','電子部品','秋葉原','電気街'];
+const HW=VW.concat(['ゲーム','カード','ホビー','レトロゲーム','オーディオ','ラーメン','カレー','プラモデル','カフェ','ゲームセンター','ドラッグストア']);
+const NEON=[['#e8303a','#ffffff'],['#ffd21f','#1f1a1c'],['#1f6fd0','#ffffff'],['#18a058','#ffffff'],['#ffffff','#d0103a'],['#e8409a','#ffffff'],['#1f1a1c','#ffd21f'],['#ff7a1a','#ffffff'],['#7a3fd0','#ffffff'],['#00a8c8','#ffffff']];
+const ACC=['#ffffff','#ffd21f','#1f1a1c','#ff7ab0','#7ad8ff'];
+
+/* buildings: windows by day, lit windows by night */
+const winT=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.fillStyle='#4a5866';for(let r=0;r<2;r++)for(let c=0;c<2;c++)x.fillRect(c*64+8,r*64+12,48,38);x.fillStyle='#cfc8bc';x.fillRect(0,56,w,8);x.fillRect(0,120,w,8)});
+const winE=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);for(let r=0;r<2;r++)for(let c=0;c<2;c++)if(rnd()<.6){x.fillStyle=pick(['#ffd9a0','#ffe8c8','#bfe0ff','#ffffff']);x.fillRect(c*64+8,r*64+12,48,38)}});
+const bMats=['#d8d2c6','#c9c2b4','#b9c3c8','#e2d8c4','#c4beb4','#d8ccbe','#a9b3b4','#8e98a2','#e8e4dc'].map(c=>new THREE.MeshStandardMaterial({color:lin(c),map:winT,emissive:lin('#ffffff'),emissiveMap:winE,emissiveIntensity:.05,roughness:.85}));
+function bld(x0,x1,z0,z1,h,y0=0){const w=x1-x0,d=z1-z0,hh=h-y0,g=new THREE.BoxGeometry(w,hh,d),uv=g.attributes.uv,D=[[d,hh],[d,hh],[w,d],[w,d],[w,hh],[w,hh]];for(let f=0;f<6;f++)for(let k=0;k<4;k++){const i=f*4+k;uv.setXY(i,uv.getX(i)*D[f][0]/4.2,uv.getY(i)*D[f][1]/4.2)}return add(g,pick(bMats),(x0+x1)/2,(y0+h)/2,(z0+z1)/2)}
+const shopMats=['#ffe0b0','#fff4dc','#ffd0b8','#dcf2ff','#fff0a8','#ffd8f0'].map(c=>new THREE.MeshStandardMaterial({color:lin('#ffffff'),emissive:lin(c),emissiveIntensity:.85}));
+const AW=['#c8352e','#2f6f8f','#3d7a4a','#e0a33a','#d94f8a','#1f1a1c','#1f6fd0'];
+
+/* one building on the main street: a lit shop downstairs, big signs up the front, a sign sticking out over the sidewalk */
+function lot(s,zN,zS,h,open){const w=zS-zN,zc=(zN+zS)/2,fx=s*12.93,ry=-s*Math.PI/2;
+ if(!open){bld(s>0?13:-30,s>0?30:-13,zN+.12,zS-.12,h);plane(w-.6,3.4,pick(shopMats),s*12.94,1.9,zc,ry);box(.9,.14,w-.3,M(pick(AW)),s*12.5,3.8,zc,S,false)}
+ let y=open?7.5:5.2;while(y<h-5&&rnd()<.88){const bh=rr(2.6,7),bw=Math.min(w-1.2,rr(3.5,w-1)),[bg,fg]=pick(NEON),vert=bh>bw*1.3;plane(bw,bh,glowMat(bbTex(pick(vert?VW:HW),bg,fg,pick(ACC),bw,bh),.9),fx,y+bh/2,zc+rr(-1,1)*Math.max(0,w-1.2-bw)/2,ry);y+=bh+rr(.8,2.6)}
+ if(rnd()<.85){const n=pick(VW),[bg,fg]=pick(NEON),hh=[...n].length*1.2+.5,ty=Math.min(rr(5.4+hh/2,h-1),h-hh/2-.4);sign(n,true,bg,fg,1.3,hh,s*12.3,ty,rnd()<.5?zN+.9:zS-.9,0,S,1)}
+ if(rnd()<.35){const bw=Math.min(w-2,rr(5,9)),bh=rr(2.6,4.2),[bg,fg]=pick(NEON);box(.3,.8,bw,M('#5a5e64'),s*14.6,h+.4,zc,S,false);plane(bw,bh,glowMat(bbTex(pick(HW),bg,fg,pick(ACC),bw,bh),.9),s*14.4,h+.8+bh/2,zc,ry)}}
+function fill(s,zS,zN,cap=42){let z=zS;while(z-zN>4){let w=rr(7,11);if(z-w-zN<5)w=z-zN;lot(s,z-w,z,Math.min(cap,rr(16,42)));z-=w}}
+fill(1,40,16);fill(-1,40,16);
+fill(1,-24,ARCZ+7);fill(1,ARCZ-7,XZ1);fill(1,XZ0,RZ1);
+fill(-1,4,GZ+7);fill(-1,GZ-7,WZ1,32);fill(-1,WZ0,RZ1);
+
+/* the arcade: an open, bright ground floor full of claw machines */
+const glassM=new THREE.MeshStandardMaterial({color:lin('#e4f6ff'),transparent:true,opacity:.16,roughness:.05,metalness:.1,depthWrite:false});
+const PLUSH=['#f7a8c0','#ffe08a','#a8dcff','#c8a8ff','#ffffff','#a8e8b8','#ffb38a'];
+function clawMachine(x,z,ry,col){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;S.add(g);
+ const cm=new THREE.MeshStandardMaterial({color:lin(col),emissive:lin(col),emissiveIntensity:.5});
+ box(1.2,.9,1.2,M('#f4f0ea'),0,.45,0,g,false);box(1.22,.16,1.22,cm,0,.95,0,g,false);box(1.16,1.3,1.16,glassM,0,1.68,0,g,false);
+ for(const a of[-.57,.57])for(const b of[-.57,.57])box(.07,1.3,.07,cm,a,1.68,b,g,false);
+ box(1.24,.42,1.24,cm,0,2.54,0,g,false);
+ for(let i=0;i<7;i++)add(sph,M(pick(PLUSH)),rr(-.4,.4),1.17+rr(0,.1),rr(-.4,.2),g,false).scale.setScalar(rr(.14,.2));
+ box(.9,.14,.3,M('#2a2a34'),0,1.0,.66,g,false);add(sph,M('#e8303a'),-.22,1.13,.7,g,false).scale.setScalar(.06);add(new THREE.CylinderGeometry(.06,.06,.04,12),M('#ffd21f'),.2,1.09,.7,g,false);
+ const c=new THREE.Group();c.position.set(0,2.2,0);g.add(c);rod(V(0,0,0),V(0,.3,0),.012,M('#c0c4c8'),c);add(sph,M('#c0c4c8',{metalness:.7,roughness:.3}),0,0,0,c,false).scale.setScalar(.06);
+ for(let i=0;i<3;i++){const a=i*2.094,p=box(.03,.24,.03,M('#c0c4c8',{metalness:.7,roughness:.3}),Math.sin(a)*.07,-.12,Math.cos(a)*.07,c,false);p.rotation.set(Math.cos(a)*.35,0,-Math.sin(a)*.35)}
+ return{g,c}}
+let featured,prize;
+{const zN=ARCZ-7,zS=ARCZ+7,h=30;bld(13,30,zN+.12,zS-.12,h,4.8);lot(1,zN,zS,h,true);
+ const wall=M('#2e2a3e');wb(13,30,0,4.8,zN+.12,zN+.42,wall);wb(13,30,0,4.8,zS-.42,zS-.12,wall);wb(24,24.3,0,4.8,zN+.4,zS-.4,M('#3a2a5a'));
+ flat(11,13.2,M('#5a3a7a'),18.5,.02,ARCZ);
+ {const o=add(new THREE.PlaneGeometry(11,13.2),new THREE.MeshStandardMaterial({color:lin('#ffffff'),emissive:lin('#fff2e0'),emissiveIntensity:.9}),18.5,4.75,ARCZ,S,false);o.rotation.x=Math.PI/2}
+ plane(12.6,1.4,glowMat(bbTex('クレーンゲーム','#e8409a','#ffffff','#ffd21f',12.6,1.4),1.1),12.92,5.6,ARCZ,-Math.PI/2);
+ plane(12,4.4,glowMat(bbTex('ゲームセンター','#1f1a1c','#ffd21f','#e8409a',12,4.4),1.1),12.92,12,ARCZ,-Math.PI/2);
+ const cols=['#e8409a','#1f6fd0','#18a058','#ffd21f','#ff7a1a','#7a3fd0'];let i=0;
+ for(const x of[14.3,17.5,20.7])for(let z=zN+1.5;z<=zS-1.4;z+=1.45){const m=clawMachine(x,z,-Math.PI/2,cols[i++%cols.length]);if(x==14.3&&Math.abs(z-ARCZ)<.73)featured=m}
+ prize=add(sph,M('#f7a8c0'),.15,1.27,.1,featured.g,false);prize.scale.setScalar(.2)}
+
+/* capsule toys: a whole wall of machines on the sidewalk */
+const capC=['#e8303a','#1f6fd0','#18a058','#ffd21f','#e8409a','#7a3fd0','#ff7a1a','#ffffff'];
+const gMats={};
+function gachaMats(c){if(gMats[c])return gMats[c];const t=canvasTex(64,96,(x,W,Hh)=>{x.fillStyle=c;x.fillRect(0,0,W,Hh);x.fillStyle='#eef6fa';x.fillRect(6,6,W-12,50);for(let i=0;i<9;i++){x.fillStyle=pick(capC);x.beginPath();x.arc(15+(i%3)*17+rr(-2,2),18+Math.floor(i/3)*14+rr(-2,2),7,0,7);x.fill()}x.fillStyle='rgba(255,255,255,.4)';x.fillRect(10,8,7,44);x.fillStyle='#ffffff';x.fillRect(8,61,W-16,10);x.fillStyle='#d8d8dc';x.beginPath();x.arc(W/2,82,8,0,7);x.fill();x.fillStyle='#1f1a1c';x.fillRect(W/2-12,91,24,4)});
+ const f=new THREE.MeshStandardMaterial({map:t,emissive:lin('#ffffff'),emissiveMap:t,emissiveIntensity:.25,roughness:.5}),o=M(c),top=M('#e8e8ea');return gMats[c]=[f,o,top,o,o,o]}
+const gachaG=new THREE.BoxGeometry(.45,.7,.55),knobG=new THREE.CylinderGeometry(.07,.07,.08,12);
+{const zN=GZ-7,zS=GZ+7;
+ for(let t=0;t<3;t++)for(let z=zN+.6;z<=zS-.5;z+=.58){const o=add(gachaG,gachaMats(pick(capC)),-12.75,.4+t*.7,z,S,false);const k=add(knobG,M('#d8d8dc',{metalness:.5,roughness:.4}),-12.49,.4+t*.7-.12,z,S,false);k.rotation.z=Math.PI/2}
+ box(.5,.12,14,M('#d0d0d4'),-12.75,2.5,GZ,S,false);
+ plane(12.8,1.3,glowMat(bbTex('カプセルトイ','#ffd21f','#e8303a','#ffffff',12.8,1.3),1.1),-12.93,3.3,GZ,Math.PI/2)}
+const capsule=new THREE.Group();S.add(capsule);
+add(new THREE.SphereGeometry(.09,14,8,0,Math.PI*2,0,Math.PI/2),M('#ffffff',{transparent:true,opacity:.7}),0,0,0,capsule,false);
+add(new THREE.SphereGeometry(.09,14,8,0,Math.PI*2,Math.PI/2,Math.PI/2),M('#e8409a'),0,0,0,capsule,false);
+
+/* the Sobu Line bridge across the street, high above, and the Yamanote Line viaduct to the east */
+const conc=M('#b3ada3'),steelG=M('#3f7f62',{roughness:.6,metalness:.3}),ballast=M('#6a625a');
+wb(-400,400,SY,SY+1.4,SZ0,SZ1,conc);wb(-13,13,SY-1.2,SY+1.7,SZ0-.3,SZ1+.3,steelG);
+for(let x=-13;x<=13;x+=2.6)box(.18,2.9,.1,M('#2f6a50'),x,SY+.25,SZ0-.36,S,false);
+for(let x=-398;x<=398;x+=14){if(Math.abs(x)<16||(x>28&&x<50))continue;wb(x-.8,x+.8,0,SY,SZ0+1,SZ1-1,conc)}
+for(const zz of[8.2,11.8])box(800,.15,1.6,ballast,0,SY+1.48,zz,S,false);
+wb(YX0,YX1,YY,YY+1.2,-330,40,conc);
+for(let z=36;z>-330;z-=8)for(const x of[YX0+.5,YX1-.5])wb(x-.5,x+.5,0,YY,z-.5,z+.5,conc);
+for(const xx of[39,43])box(1.6,.15,370,ballast,xx,YY+1.28,-145,S,false);
+/* the station: the Electric Town exit opens onto the square */
+bld(46,72,-26,2,15);
+wb(YX0+.4,YX1-.4,0,YY,-14,0,M('#d8d4cc'));
+plane(12,3.6,new THREE.MeshStandardMaterial({color:lin('#ffffff'),emissive:lin('#e8f4ff'),emissiveIntensity:.8}),YX0+.35,2,-7,-Math.PI/2);
+sign('電気街口',false,'#1f3a6a','#ffffff',4.6,1.15,YX0+.33,4.6,-7,-Math.PI/2,S,1.1);
+sign('秋葉原駅',false,'#ffffff','#1f2a33',7,1.8,45.9,10.6,-12,-Math.PI/2,S,.9);
+sign('電気街',false,'#1f1a1c','#ffd21f',6,1.2,YX0-.05,YY+.6,-60,-Math.PI/2,S,1);
+
+/* the parts alleys: tiny shops under the tracks, packed with wires, lights and switches */
+const PW=['電子部品','LED','コネクタ','スイッチ','無線','ケーブル','真空管','抵抗器'];
+const ledMs=[];
+const drawerT=canvasTex(256,128,(x,W,Hh)=>{x.fillStyle='#5a5e64';x.fillRect(0,0,W,Hh);for(let r=0;r<8;r++)for(let c=0;c<12;c++){x.fillStyle=pick(['#e8e4dc','#f4f0ea','#d8e8f4','#ffe8b0','#e8f4d8']);x.fillRect(c*21+3,r*16+2,18,13);x.fillStyle=pick(['#e8303a','#1f6fd0','#18a058','#ffd21f','#1f1a1c','#c87a2a']);x.fillRect(c*21+7,r*16+6,10,5)}});drawerT.wrapS=drawerT.wrapT=THREE.ClampToEdgeWrapping;
+const drawerM=new THREE.MeshStandardMaterial({map:drawerT,emissive:lin('#ffffff'),emissiveMap:drawerT,emissiveIntensity:.25,roughness:.6});
+{const parts=[],shelfM=M('#b8b0a0');let wi=0;
+ for(const zc of[-96,-104,PZ,-120,-128]){
+  plane(7.6,5.8,new THREE.MeshStandardMaterial({color:lin('#f4ead6'),emissive:lin('#ffe2b0'),emissiveIntensity:.8}),43.4,2.9,zc,-Math.PI/2);
+  {const o=add(new THREE.BoxGeometry(.8,3.4,6.8),[drawerM,M('#6a6e74'),M('#6a6e74'),M('#6a6e74'),M('#6a6e74'),M('#6a6e74')],39.6,1.7,zc);o.userData.nb=1}
+  for(const y of[.9,1.7,2.5,3.3]){box(.9,.05,7.2,shelfM,42.9,y,zc,S,false);for(let i=0;i<26;i++)parts.push([rr(42.6,43.2),y+.08,zc+rr(-3.4,3.4)])}
+  box(1,1,6.6,M('#8a8f94',{metalness:.4}),37.9,.5,zc);box(1,.3,6.6,glassM,37.9,1.15,zc,S,false);
+  for(let i=0;i<30;i++)parts.push([rr(37.5,38.3),1.06,zc+rr(-3.1,3.1)]);
+  for(let i=0;i<5;i++){const o=add(new THREE.TorusGeometry(rr(.18,.3),.04,6,16),M(pick(['#1f1a1c','#e8303a','#1f6fd0','#f4f0ea','#18a058'])),rr(39.5,42.5),rr(3.8,4.8),zc+rr(-3,3),S,false);o.rotation.y=Math.PI/2}
+  for(let i=0;i<4;i++){const m=new THREE.MeshStandardMaterial({color:lin(pick(['#ff3a3a','#3aff6a','#3a8aff','#ffd21f','#ff6ad0'])),emissiveIntensity:1.5});m.emissive=m.color.clone();ledMs.push(m);for(let j=0;j<10;j++)add(sph,m,37+j*.6,5.6-Math.sin(j/9*Math.PI)*.4,zc-3+i*2,S,false).scale.setScalar(.05)}
+  const n=PW[wi++%PW.length],[bg,fg]=pick(NEON);sign(n,false,bg,fg,Math.min(3.8,[...n].length*.8+.6),.85,YX0+.2,5.3,zc,-Math.PI/2,S,1)}
+ const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({roughness:.6}),parts.length),d=new THREE.Object3D(),c=new THREE.Color();
+ parts.forEach(([x,y,z],i)=>{d.position.set(x,y,z);d.scale.set(rr(.06,.16),rr(.05,.12),rr(.06,.18));d.updateMatrix();im.setMatrixAt(i,d.matrix);im.setColorAt(i,c.set(pick(['#e8303a','#1f6fd0','#18a058','#ffd21f','#1f1a1c','#f4f0ea','#c87a2a','#8a8f94'])).convertSRGBToLinear())});S.add(im)}
+
+/* air conditioners on the backs of the buildings along the lane */
+for(let z=-30;z>-240;z-=rr(2,5)){const y=rr(.4,14);box(.6,.6,.9,M('#e8e8e4'),29.7,y,z,S,false)}
+/* trains */
+function train(n,body,band){const g=new THREE.Group();for(let i=0;i<n;i++){const c=new THREE.Group();c.position.x=(i-(n-1)/2)*20.1;g.add(c);
+ box(19.5,3.4,2.9,M(body,{metalness:.3,roughness:.45}),0,1.9,0,c);box(19.52,.85,2.94,M('#2a3440',{roughness:.25}),0,2.55,0,c,false);box(19.54,.32,2.96,M(band),0,1.6,0,c,false);box(19,.22,2.6,M('#8a8f94'),0,3.7,0,c,false)}
+ S.add(g);return g}
+const sobuA=train(6,'#f5c400','#3a3a3a'),sobuB=train(6,'#f5c400','#3a3a3a');sobuA.position.set(0,SY+1.55,8.2);sobuB.position.set(0,SY+1.55,11.8);
+const yamA=train(6,'#c8ccd0','#7ac143'),kehB=train(6,'#c8ccd0','#00b2e5');yamA.rotation.y=kehB.rotation.y=Math.PI/2;yamA.position.set(39,YY+1.35,0);kehB.position.set(43,YY+1.35,0);
+
+/* street lamps */
+const lampM=new THREE.MeshStandardMaterial({color:lin('#fff4dc'),emissive:lin('#ffe0a8'),emissiveIntensity:.2});
+for(let z=RZ0-8;z>RZ1;z-=20)for(const s of[-1,1]){if(Math.abs(z-ARCZ)<12||Math.abs(z-GZ)<12)continue;rod(V(s*9.6,0,z),V(s*9.6,6.5,z),.09,M('#5a5e64'));add(sph,lampM,s*9.1,6.5,z,S,false).scale.set(.35,.2,.35)}
+
+/* the city around it */
+const KO=[[-31,31,RZ1-4,RZ0+4],[28,76,-336,44],[HX0-6,HX1+6,HZ0-6,HZ1+6],[-80,-10,WZ0-3,WZ1+3],[-1e4,1e4,SZ0-3,SZ1+3]];
+for(let gx=-420;gx<=420;gx+=16)for(let gz=-640;gz<=420;gz+=16){const x=gx+rr(-2,2),z=gz+rr(-2,2),x0=x-rr(5,7),x1=x+rr(5,7),z0=z-rr(5,7),z1=z+rr(5,7);
+ if(KO.some(([a,b,c,d])=>x1>a&&x0<b&&z1>c&&z0<d))continue;const r=Math.hypot(x,z+80);bld(x0,x1,z0,z1,r>280?rr(20,60):r>170?rr(14,44):rr(10,30))}
+
+/* Kanda Myojin: a vermilion shrine on its hill, through the two-story gate */
+const verm=M('#d4432a'),green=M('#4f9a86',{roughness:.7}),gold=M('#d9b25a',{metalness:.5,roughness:.4}),stone=M('#a19c92'),whiteW=M('#f2eee6');
+const roofG=new THREE.ConeGeometry(Math.SQRT1_2,1,4);roofG.rotateY(Math.PI/4);
+function hroof(x,y,z,w,d,h,m){const o=add(roofG,m,x,y+h/2,z);o.scale.set(w,h,d);return o}
+wb(HX0,HX1,0,HY,HZ0,HZ1,M('#8f897d'));flat(HX1-HX0-.1,HZ1-HZ0-.1,M('#9aa07a'),(HX0+HX1)/2,HY+.01,(HZ0+HZ1)/2);
+flat(58,48,M('#ddd6c6'),-113,HY+.02,-140);flat(6,6,M('#ddd6c6'),-75,HY+.02,-140);
+for(let i=0;i<8;i++)wb(-66-.75*i,-72,0,.5*(i+1),-144,-136,stone);
+const lanternMs=[];
+{wb(-83,-77,HY,HY+6,-148,-142,verm);wb(-83,-77,HY,HY+6,-138,-132,verm);wb(-83,-77,HY+5,HY+6,-142,-138,verm);
+ hroof(-80,HY+6,-140,9.4,20.5,1.5,green);wb(-82.4,-77.6,HY+6.6,HY+9.2,-147,-133,verm);hroof(-80,HY+9.2,-140,10,21.5,3.2,green);wb(-80.2,-79.8,HY+12.1,HY+12.6,-146,-134,gold);
+ sign('神田明神',false,'#1f1a1c','#ffd27a',3,.8,-76.95,HY+5.5,-140,Math.PI/2,S,.8);
+ const lm=new THREE.MeshStandardMaterial({color:lin('#fff4e8'),emissive:lin('#ffd8a0'),emissiveIntensity:.3});lanternMs.push(lm);add(sph,lm,-80,HY+4,-140,S,false).scale.set(.7,.95,.7)}
+{wb(-143,-119,HY,HY+.8,-152,-128,M('#b0a998'));wb(-140,-122,HY+.8,HY+7,-149,-131,verm);
+ plane(15,4.6,new THREE.MeshStandardMaterial({color:lin('#ffffff'),emissive:lin('#ffcf80'),emissiveIntensity:.55}),-121.95,HY+3.5,-140,Math.PI/2);
+ for(let z=-147.5;z<=-132.4;z+=3)add(new THREE.CylinderGeometry(.32,.32,6.2,12),verm,-121.4,HY+3.9,z);
+ hroof(-131,HY+7,-140,26,25,4.6,green);wb(-138,-124,HY+11.3,HY+11.9,-140.3,-139.7,gold);
+ box(2.4,.9,1,M('#6a4a2a'),-119.4,HY+.45,-140);rod(V(-120.3,HY+6,-140),V(-120.3,HY+1.6,-140),.06,M('#e8303a'));
+ sign('神田明神',false,'#1f1a1c','#ffd27a',3.4,.9,-121.85,HY+6.25,-140,Math.PI/2,S,.8)}
+for(const x of[-112,-100,-90])for(const s of[-1,1]){const z=-140+s*5;add(new THREE.CylinderGeometry(.3,.4,1.4,8),stone,x,HY+.7,z);const lm=new THREE.MeshStandardMaterial({color:lin('#f4ecdc'),emissive:lin('#ffcf8a'),emissiveIntensity:.2});lanternMs.push(lm);box(.7,.6,.7,lm,x,HY+1.7,z,S,false);hroof(x,HY+2,z,1.2,1.2,.5,stone)}
+/* Daikoku, the god of good luck, in stone */
+{const g=new THREE.Group();g.position.set(-112,HY,-127.5);g.rotation.y=-.5;S.add(g);
+ add(sph,stone,0,.6,0,g).scale.set(2.2,.9,1.8);add(sph,stone,0,2.2,0,g).scale.set(1.1,1.25,1);add(sph,stone,0,3.75,.1,g).scale.setScalar(.6);add(sph,stone,0,4.25,.05,g).scale.set(.68,.3,.68);
+ add(sph,stone,-.95,2.9,-.5,g).scale.set(.8,.8,.7);add(new THREE.CylinderGeometry(.2,.2,.6,10),stone,.95,2.5,.6,g).rotation.z=1.2;rod(V(.6,2.1,.5),V(.9,2.5,.6),.08,stone,g)}
+/* the charm office */
+{wb(-112,-100,HY,HY+3.2,-164,-158,whiteW);hroof(-106,HY+3.2,-161,14.5,8.5,1.5,green);
+ plane(10,1.4,new THREE.MeshStandardMaterial({color:lin('#ffffff'),emissive:lin('#fff0d8'),emissiveIntensity:.7}),-106,HY+1.8,-157.95,0);
+ sign('お守り',false,'#ffffff','#c8352e',2.4,.7,-106,HY+2.9,-157.92,0,S,.9)}
+/* trees around the shrine */
+{const pts=[];for(let i=0;i<400&&pts.length<90;i++){const x=rr(HX0+2,HX1-2),z=rr(HZ0+2,HZ1-2);if(x>-145&&x<-84&&z>-166&&z<-115)continue;if(x>-86&&z>-150&&z<-130)continue;pts.push([x,z,rr(.8,1.3)])}
+ const tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.25,.35,3,8),M('#6a4a32'),pts.length),cn=new THREE.InstancedMesh(sph,M('#4f7a3a'),pts.length),d=new THREE.Object3D(),c=new THREE.Color();
+ pts.forEach(([x,z,s],i)=>{d.position.set(x,HY+1.5*s,z);d.scale.setScalar(s);d.updateMatrix();tr.setMatrixAt(i,d.matrix);d.position.set(x,HY+(3.2+rr(.5,1.5))*s,z);d.scale.set(2.6*s,2.4*s,2.6*s);d.updateMatrix();cn.setMatrixAt(i,d.matrix);cn.setColorAt(i,c.set(pick(['#4f7a3a','#5a8a40','#3f6a34','#6a9a48'])).convertSRGBToLinear())});
+ for(const im of[tr,cn]){im.castShadow=true;S.add(im)}}
+
+/* the crowd: Sunday shoppers walking down the middle of the street */
+{const pts=[],away=(x,z)=>!((x>5&&Math.abs(z-ARCZ)<10)||(x<-5&&Math.abs(z-GZ)<10)||(Math.abs(x)<3.5&&z>-30));
+ for(let i=0;i<1400&&pts.length<230;i++){const x=rr(-12.4,12.4),z=rr(-250,-14);if(away(x,z))pts.push([x,0,z])}
+ for(let i=0;i<300&&pts.length<262;i++){const x=rr(14,34),z=rr(-22,10);if(Math.hypot(x-20,z+8)<8||(x<27&&z<4)||(x>34))continue;pts.push([x,0,z])}
+ for(let i=0;i<200&&pts.length<274;i++){const x=rr(-136,-86),z=rr(-160,-120);if(Math.hypot(x+109,z+140)<7||(x>-122&&x<-100&&z>-147&&z<-133)||(x<-118&&z>-152&&z<-128)||Math.hypot(x+112,z+127.5)<3)continue;pts.push([x,HY,z])}
+ for(let i=0;i<60&&pts.length<282;i++)pts.push([rr(31,35),0,rr(-160,-130)]);
+ const n=pts.length,body=new THREE.InstancedMesh(new THREE.CylinderGeometry(.3,.38,1.5,10),new THREE.MeshStandardMaterial({roughness:.8}),n),head=new THREE.InstancedMesh(sph,M('#e0b090'),n),hair=new THREE.InstancedMesh(new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,1.6),M('#1f1a1c'),n),d=new THREE.Object3D(),c=new THREE.Color();
+ pts.forEach(([x,y,z],i)=>{const s=rr(.95,1.2);d.position.set(x,y+.75*s,z);d.scale.set(s,s,s);d.rotation.set(0,0,0);d.updateMatrix();body.setMatrixAt(i,d.matrix);body.setColorAt(i,c.set(pick(['#c8352e','#2f6f8f','#3d7a4a','#e0a33a','#f4ecdc','#3a3f46','#d94f8a','#8a6a9a','#1f1a1c','#ffffff'])).convertSRGBToLinear());
+  d.position.set(x,y+1.78*s,z);d.scale.setScalar(.32*s);d.updateMatrix();head.setMatrixAt(i,d.matrix);d.position.y+=.04;d.scale.setScalar(.34*s);d.updateMatrix();hair.setMatrixAt(i,d.matrix)});
+ for(const im of[body,head,hair]){im.castShadow=true;S.add(im)}}
+const pointL=[[18.5,3.8,ARCZ],[-10.5,3,GZ],[40,4.6,PZ],[-118,HY+3.4,-140]].map(([x,y,z])=>{const l=new THREE.PointLight(lin('#ffd8a8'),1.2,20,1.6);l.position.set(x,y,z);S.add(l);return l});
+
+/* characters */
+const KD={Mika:{skin:'#f3cfb3',hair:'#4a2f24',shirt:'#f08a3c',pants:'#45598a',style:'bun'},Jun:{skin:'#e9bf98',hair:'#1f1c26',shirt:'#5fb3a1',pants:'#37406a',style:'spiky',stripes:1},Rosa:{skin:'#d9a27c',hair:'#6b3f22',shirt:'#c98ae0',pants:'#5a4a7c',style:'pony',stripes:1},Lola:{skin:'#c99a74',hair:'#d8d4cc',shirt:'#3a78b8',pants:'#5a4a5c',style:'bun'},Vendor:{skin:'#b98a64',hair:'#1f1c26',shirt:'#f4ecdc',pants:'#3a3f46',style:'spiky'}};
+const legG=new THREE.CylinderGeometry(.1,.11,.38,10),bodyG=new THREE.CylinderGeometry(.27,.36,.6,18),armG=new THREE.CylinderGeometry(.075,.085,.4,8),hairG=new THREE.SphereGeometry(.545,26,16,0,Math.PI*2,0,1.95),coneG=new THREE.ConeGeometry(.12,.3,8);
+const ringA=new THREE.TorusGeometry(.336,.03,6,28),ringB=new THREE.TorusGeometry(.316,.03,6,28);
+const P=(geo,m,x,y,z,p,sx,sy,sz)=>{const k=add(geo,m,x,y,z,p);if(sx)k.scale.set(sx,sy??sx,sz??sx);return k};
+const people=[];
+function kid(n,x,y,z,face,parent=S){const o=KD[n],g=new THREE.Group();
+ for(const s of[-1,1]){P(legG,o.pants,s*.13,.2,0,g);P(sph,'#3b3340',s*.13,.05,.05,g,.12,.08,.17)}
+ P(bodyG,o.shirt,0,.68,0,g);
+ if(o.stripes){P(ringA,'#ffffff',0,.56,0,g).rotation.x=Math.PI/2;P(ringB,'#ffffff',0,.7,0,g).rotation.x=Math.PI/2}
+ const arms=[];for(const s of[-1,1]){const a=new THREE.Group();a.position.set(s*.3,.92,0);a.rotation.z=s*.32;g.add(a);P(armG,o.shirt,0,-.2,0,a);P(sph,o.skin,0,-.42,0,a,.095);arms.push(a)}
+ const h=new THREE.Group();h.position.y=1.36;g.add(h);
+ P(sph,o.skin,0,0,0,h,.5,.47,.47);P(hairG,o.hair,0,.03,-.02,h).rotation.x=-.55;
+ for(const s of[-1,1]){P(sph,'#2a2230',s*.17,-.03,.44,h,.07,.095,.05);P(sph,'#ffffff',s*.17+.025,.01,.47,h,.022);P(sph,'#f4a0a6',s*.27,-.15,.39,h,.085,.05,.03)}
+ P(sph,'#9b4a4a',0,-.17,.455,h,.035,.02,.02);
+ if(o.style=='bun')P(sph,o.hair,0,.5,-.14,h,.2);
+ if(o.style=='pony')P(sph,o.hair,0,.02,-.56,h,.16,.3,.16);
+ if(o.style=='spiky')for(let i=0;i<5;i++){const c=P(coneG,o.hair,(i-2)*.13,.5,-.05,h);c.rotation.set(-.3,0,(2-i)*.25)}
+ const an=new THREE.Object3D();an.position.y=2.25;g.add(an);
+ g.userData={h,arms,an,i:people.length};g.position.set(x,y,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
+function bonsai(x,y,z,face,parent=S){const g=new THREE.Group(),bk='#1f1a1c',tn='#b8743a';
+ P(sph,bk,0,.58,0,g,.32,.31,.52);
+ for(const s of[-1,1])P(sph,tn,s*.1,.66,.4,g,.1,.13,.07);
+ for(const [a,b] of[[-.17,.3],[.17,.3],[-.17,-.3],[.17,-.3]]){P(legG,bk,a,.3,b,g,.85,.9,.85);P(legG,tn,a,.1,b,g,.88,.45,.88);P(sph,tn,a,.04,b+.05,g,.1,.06,.13)}
+ const h=new THREE.Group();h.position.set(0,1,.42);g.add(h);
+ P(sph,bk,0,0,0,h,.34,.31,.31);P(sph,tn,0,-.1,.22,h,.18,.13,.17);P(sph,'#141012',0,-.05,.38,h,.075,.055,.05);
+ for(const s of[-1,1]){P(sph,tn,s*.11,.11,.26,h,.045,.035,.03);P(sph,'#3a2418',s*.11,.03,.27,h,.05,.055,.035);P(sph,'#ffffff',s*.11+.015,.05,.3,h,.014);P(sph,tn,s*.16,-.12,.19,h,.08,.07,.06);P(sph,bk,s*.31,-.07,.02,h,.08,.21,.15).rotation.set(0,0,s*.28)}
+ const tail=P(new THREE.CylinderGeometry(.04,.06,.4,8),bk,0,.68,-.56,g);tail.rotation.x=-.9;
+ const an=new THREE.Object3D();an.position.y=1.75;g.add(an);
+ g.userData={h,an,tail,dog:1,i:people.length};g.position.set(x,y,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
+
+const groups=[0,1,2,3,4].map(()=>{const g=new THREE.Group();S.add(g);return g});
+const N=Math.PI,E_=N/2,W_=-N/2;
+const vendor=(x,z,f,p,hat='#ffffff')=>{const g=kid('Vendor',x,0,z,f,p);g.scale.setScalar(1.3);add(new THREE.CylinderGeometry(.42,.38,.32,14),M(hat),0,.5,0,g.userData.h);return g};
+function hold(k,i,obj,lift=1.1){const a=k.userData.arms[i];a.rotation.x=-lift;a.rotation.z=i?.12:-.12;obj.position.set(0,-.5,.02);obj.rotation.x=lift;a.add(obj);return obj}
+const capToy=()=>{const g=new THREE.Group();add(new THREE.SphereGeometry(.12,14,8,0,Math.PI*2,Math.PI/2,Math.PI/2),M('#e8409a'),0,0,0,g,false);
+ add(sph,M('#1f1a1c'),0,.06,0,g,false).scale.set(.06,.05,.08);add(sph,M('#1f1a1c'),0,.13,.06,g,false).scale.setScalar(.05);add(sph,M('#b8743a'),0,.11,.11,g,false).scale.setScalar(.025);return g};
+const charm=()=>{const g=new THREE.Group();box(.16,.24,.03,M('#2f6fd0'),0,.06,0,g,false);box(.1,.1,.035,M('#d9b25a',{metalness:.6,roughness:.3}),0,.06,0,g,false);rod(V(0,.18,0),V(0,.32,0),.01,M('#e8303a'),g);return g};
+const board=()=>{const g=new THREE.Group();box(.32,.02,.22,M('#2f8a4a'),0,0,0,g,false);for(let i=0;i<5;i++){const m=new THREE.MeshStandardMaterial({color:lin(pick(['#ff3a3a','#3aff6a','#3a8aff','#ffd21f'])),emissiveIntensity:1.6});m.emissive=m.color.clone();add(sph,m,-.12+i*.06,.03,0,g,false).scale.setScalar(.028)}return g};
+const face=(k,x,z,d=0)=>{k.rotation.y=faceTo(k.position.x,k.position.z,x,z)+d};
+/* 1. out of the Electric Town exit */
+const k0={Mika:kid('Mika',19.4,0,-7.4,0,groups[0]),Jun:kid('Jun',21.4,0,-8.6,0,groups[0]),Rosa:kid('Rosa',23.4,0,-7.2,0,groups[0]),Bonsai:bonsai(21.2,0,-5.9,0,groups[0])};
+for(const k of Object.values(k0))face(k,15,-17);
+k0.Mika.userData.arms[0].rotation.z=-2.4;k0.Jun.userData.arms[1].rotation.z=2.5;
+/* 2. claw machines */
+const k1={Jun:kid('Jun',12.55,0,ARCZ+.1,E_,groups[1]),Rosa:kid('Rosa',12.1,0,ARCZ+1.8,0,groups[1]),Mika:kid('Mika',11.8,0,ARCZ-1.5,0,groups[1]),Bonsai:bonsai(11.2,0,ARCZ+.4,E_-.4,groups[1])};
+face(k1.Rosa,6,ARCZ+6,.5);face(k1.Mika,6,ARCZ+6,-.3);
+for(const a of k1.Jun.userData.arms){a.rotation.x=-1.15;a.rotation.z*=.4}
+k1.Rosa.userData.arms[0].rotation.z=-2.3;
+/* 3. capsule toys */
+const k2={Mika:kid('Mika',-12.05,0,GZ+.05,W_,groups[2]),Rosa:kid('Rosa',-11.2,0,GZ+1.7,0,groups[2]),Jun:kid('Jun',-11,0,GZ-1.7,0,groups[2]),Bonsai:bonsai(-10.6,0,GZ+.3,W_+.5,groups[2])};
+face(k2.Rosa,-4.5,GZ+6,-.4);face(k2.Jun,-4.5,GZ+6,.3);
+k2.Mika.userData.arms[1].rotation.x=-1.25;
+const toy=hold(k2.Mika,0,capToy(),2.3);
+/* 4. the parts alleys */
+const k3={Jun:kid('Jun',34,0,PZ+.2,E_,groups[3]),Rosa:kid('Rosa',32.6,0,PZ+2.2,0,groups[3]),Mika:kid('Mika',32.4,0,PZ-1.5,E_-.6,groups[3]),Bonsai:bonsai(33.6,0,PZ+2,E_+.4,groups[3])};
+face(k3.Rosa,32.6,PZ+10,.2);face(k3.Jun,32.6,PZ+10,-.9);
+hold(k3.Jun,1,board(),1.25);k3.Rosa.userData.arms[0].rotation.z=-2.3;
+vendor(40.3,PZ,W_,groups[3],'#3a78b8');
+/* 5. Kanda Myojin at sunset */
+const camS=V(-116.5,HY,-140);
+const k4={Rosa:kid('Rosa',-109.2,HY,-138.7,0,groups[4]),Mika:kid('Mika',-109.9,HY,-141.4,0,groups[4]),Jun:kid('Jun',-108.3,HY,-142.7,0,groups[4]),Bonsai:bonsai(-108.1,HY,-139.6,0,groups[4])};
+for(const k of Object.values(k4))face(k,camS.x,camS.z);
+hold(k4.Rosa,1,charm(),1.35);k4.Mika.userData.arms[1].rotation.z=2.5;
+
+/* bubbles */
+const B=[[0,0,'Mika',k0.Mika,'Look at all the signs!',.36],[0,.32,'Jun',k0.Jun,'A train, right over us!',.66],[0,.62,'Bonsai',k0.Bonsai,'Woof!'],
+ [1,0,'Jun',k1.Jun,'Almost... got it!',.36],[1,.32,'Rosa',k1.Rosa,'Aww, it slipped!',.66],[1,.62,'Bonsai',k1.Bonsai,'Woof woof!'],
+ [2,0,'Mika',k2.Mika,'Twist... pop!',.36],[2,.32,'Rosa',k2.Rosa,'What did you get?',.66],[2,.62,'Mika',k2.Mika,'A tiny puppy, like Bonsai!'],
+ [3,0,'Jun',k3.Jun,'So many tiny lights!',.36],[3,.32,'Rosa',k3.Rosa,'What is this one for?',.66],[3,.62,'Jun',k3.Jun,'I want to build a robot!'],
+ [4,0,'Rosa',k4.Rosa,'A charm for computers!',.18],[4,.14,'Mika',k4.Mika,'The sky is turning orange!',.32],[4,.28,'Bonsai',k4.Bonsai,'Awoo!',.42]];
+const layer=$('#bubs');
+const bubs=B.map(([ch,from,name,obj,text,to=.96])=>{const d=document.createElement('div');d.className='bub';d.innerHTML='<b></b><i></i>';d.firstChild.textContent=text;d.lastChild.textContent=name;layer.appendChild(d);return{ch,from,to,obj,d,on:false}});
+
+/* camera path */
+const C=[
+ v=>({p:V(14.2,3.1,-18.4).lerp(V(15.2,2.9,-16.6),sm(v)),t:mult>1?V(21.2,1.6,-7.4):V(24,4.4,-1)}),
+ v=>({p:V(5.6,3.1,ARCZ+6.6).lerp(V(6.6,2.9,ARCZ+5.1),v),t:mult>1?V(12.2,1.5,ARCZ+.4):V(13.6,2,ARCZ-.8)}),
+ v=>({p:V(-4.2,3.1,GZ+6.6).lerp(V(-5,2.9,GZ+5.1),v),t:mult>1?V(-11.4,1.4,GZ+.2):V(-12.3,1.6,GZ-.8)}),
+ v=>({p:V(32.4,3,PZ+10.4).lerp(V(32.6,2.8,PZ+8.8),v),t:mult>1?V(33.9,1.5,PZ+.5):V(37.4,1.9,PZ-.4)}),
+ v=>{const w=sm(cl((v-.3)/.7)),a=(1-w)**2,b=2*w*(1-w),c=w*w,p0=V(mult>1?-114.4:-116.2,HY+2.9,-140).lerp(V(mult>1?-115:-117.2,HY+3,-140),cl(v/.3)),p1=V(-100,70,-230),p2=V(-9,50,-258);return{p:p0.multiplyScalar(a).addScaledVector(p1,b).addScaledVector(p2,c),t:V(-106,HY+(mult>1?1.5:2.6),-140.4).lerp(V(2,4,-60),w)}}
+];
+const HOP=[0,1,1,1,4];
+const PV=[0,0,0,V(18,5,-100),V(5,70,-94)];
+/* turn by direction on the long flight to the shrine, so the camera never spins around */
+const DIRT=[0,0,0,0,1];
+function pose(s){const n=C.length,x=Math.min(s*n,n-1e-6),k=Math.floor(x),u=x-k;if(k>0&&u<.25){const a=C[k-1](1),b=C[k](0),w=sm(u/.25);const c=PV[k],p=c?a.p.clone().multiplyScalar((1-w)**2).addScaledVector(c,2*w*(1-w)).addScaledVector(b.p,w*w):a.p.clone().lerp(b.p,w);p.y+=Math.sin(w*Math.PI)*HOP[k];
+ let t;if(DIRT[k]){const da=a.t.clone().sub(a.p),db=b.t.clone().sub(b.p),L=da.length()*(1-w)+db.length()*w,d=da.normalize().lerp(db.normalize(),w);d.y-=Math.sin(w*Math.PI)*.45;t=p.clone().addScaledVector(d.normalize(),L)}else t=a.t.lerp(b.t,w);
+ return{p,t,k,v:-1}}const v=k?(u-.25)/.75:u,r=C[k](v);r.k=k;r.v=v;return r}
+
+/* the time of day: a sunny afternoon, sunset at the shrine, the signs glowing at dusk */
+const PAL=[
+ {top:'#5f9fd8',bot:'#e2ecf2',fog:'#d6e0e6',hs:'#eef4ff',hg:'#80796a',hi:.72,sc:'#fff1dc',si:1,sd:[-.55,.62,.55],gl:.6,sg:.55,win:.05},
+ {top:'#41609c',bot:'#ffb27a',fog:'#e8b496',hs:'#ffd8b4',hg:'#6a5048',hi:.6,sc:'#ffb070',si:.95,sd:[-.96,.2,.18],gl:1.4,sg:.95,win:.45},
+ {top:'#151b46',bot:'#7a5a8c',fog:'#4a3c62',hs:'#8e8ccc',hg:'#3a3040',hi:.52,sc:'#ff9a70',si:.25,sd:[-.97,.07,.2],gl:.55,sg:1.45,win:.95}].map(p=>({top:new THREE.Color(p.top),bot:new THREE.Color(p.bot),fog:lin(p.fog),hs:lin(p.hs),hg:lin(p.hg),hi:p.hi,sc:lin(p.sc),si:p.si,sd:V(...p.sd).normalize(),gl:p.gl,sg:p.sg,win:p.win}));
+const sunDir=V();S.fog.near=160;S.fog.far=1000;
+function timeOfDay(s){const a=sm(cl((s-.74)/.12)),b=sm(cl((s-.9)/.09)),[A,Bp,w]=b>0?[PAL[1],PAL[2],b]:[PAL[0],PAL[1],a],f=(x,y)=>x+(y-x)*w;
+ skyU.top.value.copy(A.top).lerp(Bp.top,w);skyU.bot.value.copy(A.bot).lerp(Bp.bot,w);S.fog.color.copy(A.fog).lerp(Bp.fog,w);
+ hemi.color.copy(A.hs).lerp(Bp.hs,w);hemi.groundColor.copy(A.hg).lerp(Bp.hg,w);hemi.intensity=f(A.hi,Bp.hi);
+ sun.color.copy(A.sc).lerp(Bp.sc,w);sun.intensity=f(A.si,Bp.si);sunDir.copy(A.sd).lerp(Bp.sd,w).normalize();skyU.sun.value.copy(sunDir);skyU.glow.value=f(A.gl,Bp.gl);
+ const sg=f(A.sg,Bp.sg);for(const m of glowMs)m.emissiveIntensity=m.userData.g*sg;for(const m of bMats)m.emissiveIntensity=f(A.win,Bp.win);
+ const night=Math.max(a*.35,b);lampM.emissiveIntensity=.2+1.8*night;for(const m of lanternMs)m.emissiveIntensity=.25+1.6*night;return b}
+{const g=new THREE.BufferGeometry(),sp=[];for(let i=0;i<260;i++){const a=rnd()*6.283,e=Math.asin(rr(.25,1));sp.push(Math.cos(a)*Math.cos(e)*1800,Math.sin(e)*1800,Math.sin(a)*Math.cos(e)*1800)}g.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));var stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));S.add(stars)}
+function light(tgt){sun.target.position.copy(tgt);sun.position.copy(tgt).addScaledVector(sunDir,200)}
+
+/* page wiring */
+const story=$('#story'),secs=[...document.querySelectorAll('.sec')],navA=[...document.querySelectorAll('nav a[data-k]')],dots=[...document.querySelectorAll('#dots button')],bar=$('#bar'),pb=$('#play');
+const span=()=>story.offsetHeight-innerHeight;
+const prog=()=>cl(-story.getBoundingClientRect().top/span());
+const goK=k=>scrollTo({top:story.offsetTop+span()*(k+.32)/5,behavior:reduce?'auto':'smooth'});
+dots.forEach(b=>b.onclick=()=>{stop();goK(+b.dataset.k)});
+navA.forEach(a=>a.onclick=e=>{e.preventDefault();stop();goK(+a.dataset.k);history.replaceState(null,'',a.getAttribute('href'))});
+let auto=false,ay=0;
+function stop(){if(!auto)return;auto=false;pb.setAttribute('aria-pressed','false');pb.lastChild.textContent='Play the day';$('#pi').setAttribute('d','M4 2l10 6-10 6z')}
+pb.onclick=()=>{if(auto)return stop();startMusic();if(prog()>.995)scrollTo({top:story.offsetTop,behavior:'instant'});auto=true;ay=scrollY;pb.setAttribute('aria-pressed','true');pb.lastChild.textContent='Pause';$('#pi').setAttribute('d','M3 2h3.5v12H3zM9.5 2H13v12H9.5z')};
+for(const ev of['wheel','touchstart','keydown'])addEventListener(ev,e=>{if(auto&&!$('#bar').contains(e.target))stop()},{passive:true});
+
+let mult=1,W=1,H_=1;
+function size(){W=innerWidth;H_=innerHeight;R.setSize(W,H_,false);cam.aspect=W/H_;cam.fov=cam.aspect<.9?56:45;mult=cam.aspect<.9?1+(.9-cam.aspect)*.8:1;if(cam.aspect<.9){const d=H_*.14;cam.setViewOffset(W,H_+2*d,0,0,W,H_)}else{const d=Math.min(W*.12,220);cam.setViewOffset(W+2*d,H_,0,0,W,H_)}cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+/* keep the pulled-back portrait camera out of buildings and out of the ground */
+const blockers=[];S.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry.type=='BoxGeometry'){o.geometry.computeBoundingBox();const z=o.geometry.boundingBox.getSize(V());if(Math.max(z.x,z.y,z.z)>2.5&&[z.x,z.y,z.z].filter(n=>n>1).length>1)blockers.push(o)}});
+const ray=new THREE.Raycaster(),rd=V();
+function unblock(from,to){rd.copy(to).sub(from);const L=rd.length();if(L<.01)return;rd.divideScalar(L);ray.set(from,rd);ray.far=L+.6;const h=ray.intersectObjects(blockers,false)[0];if(h)to.copy(from).addScaledVector(rd,Math.max(0,h.distance-.6))}
+const cp=V(),ct=V(),tmp=V(),tp=V(),tt=V();let first=true,last=performance.now(),time=0,curK=-1;
+/* only fixed things block the camera */
+for(let i=blockers.length-1;i>=0;i--)if(blockers[i].parent!==S)blockers.splice(i,1);
+const capA=V(-12.47,.74,GZ),capB=V(-12.02,.84,GZ);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)time+=dt;
+ if(auto){ay+=span()/42*dt;scrollTo({top:ay,behavior:'instant'});if(prog()>=.999)stop()}
+ const s=prog(),pz=pose(s);
+ tp.copy(pz.p).sub(pz.t).multiplyScalar(mult).add(pz.t);tt.copy(pz.t);if(mult>1)unblock(pz.p,tp);
+ const floor=H(tp.x,tp.z)+1.3;if(tp.y<floor)tp.y=floor;
+ if(first||reduce){cp.copy(tp);ct.copy(tt);first=false}else{const f=1-Math.exp(-dt*7);cp.lerp(tp,f);ct.lerp(tt,f)}
+ cam.position.copy(cp);cam.lookAt(ct);sky.position.copy(cp);stars.position.copy(cp);
+ const vis=(chs)=>chs.includes(pz.k)||(pz.v<0&&chs.includes(pz.k-1));
+ groups.forEach((g,i)=>g.visible=vis([i]));
+ stars.material.opacity=.55*timeOfDay(s);light(ct);
+ sobuA.position.x=((time*14)%460)-230;sobuB.position.x=230-((time*14+230)%460);
+ yamA.position.z=60-((time*15)%420);kehB.position.z=-360+((time*15+210)%420);
+ /* the claw goes down, grabs, lifts... and the prize slips */
+ {const u=(time/5)%1,c=featured.c,tx=.15,tz=.1;let x=tx,z=tz,y=2.2;
+  if(u<.2){const w=sm(u/.2);x=tx*w;z=tz*w}else if(u<.4)y=2.2-.78*sm((u-.2)/.2);else if(u<.65)y=1.42+.78*sm((u-.4)/.25);else if(u>=.8){const w=sm((u-.8)/.2);x=tx*(1-w);z=tz*(1-w)}
+  c.position.set(x,y,z);
+  if(u>=.4&&u<.65)prize.position.set(x,y-.15,z);else if(u>=.65&&u<.8){const f=(u-.65)/.15;prize.position.set(tx,Math.max(1.27,2.05-f*f*5),tz)}else prize.position.set(tx,1.27,tz)}
+ /* a capsule rolls out */
+ {const u=(time*.45)%1,w=cl((u-.25)/.4);capsule.visible=u>.25&&vis([2]);capsule.position.lerpVectors(capA,capB,w);capsule.position.y+=Math.sin(w*Math.PI)*.12;capsule.rotation.z=w*5}
+ toy.visible=pz.k!==2||pz.v>.55;
+ ledMs.forEach((m,i)=>m.emissiveIntensity=.7+.8*Math.max(0,Math.sin(time*3+i*1.7)));
+ for(const [k,b] of[[k0,6],[k1,5],[k2,5],[k3,5]])k.Bonsai.position.y=Math.max(0,Math.sin(time*b))*.12;
+ k4.Bonsai.position.y=HY+Math.max(0,Math.sin(time*5))*.12;
+ for(const g of people){const u=g.userData;u.h.rotation.z=Math.sin(time*1.8+u.i)*.07;if(u.dog)u.tail.position.x=Math.sin(time*14)*.07}
+ R.render(S,cam);
+ for(const b of bubs){let show=pz.k===b.ch&&pz.v>=b.from&&pz.v<=b.to;if(show){b.obj.userData.an.getWorldPosition(tmp).project(cam);const x=(tmp.x+1)/2*W,y=(1-tmp.y)/2*H_;show=tmp.z<1&&x>30&&x<W-30&&y>60&&y<H_-20;if(show)b.d.style.transform=`translate(${x|0}px,${y|0}px) translate(-50%,-100%)`}if(show!==b.on){b.d.classList.toggle('on',show);b.on=show}}
+ const k=Math.min(Math.floor(s*5+.12),4);if(k!==curK){secs.forEach((e,i)=>e.classList.toggle('on',i===k));navA.forEach((a,i)=>a.classList.toggle('cur',i===k));dots.forEach((d,i)=>d.classList.toggle('cur',i===k));curK=k}
+ bar.classList.toggle('off',story.getBoundingClientRect().bottom<H_*.6);
+ requestAnimationFrame(frame)}
+window.__d={pose,get mult(){return mult},blockers,unblock,H};
+requestAnimationFrame(t=>{frame(t);$('#load').remove()});
+}
+}
+</script>
+</body>
+</html>
