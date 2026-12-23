@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A night at Raohe Street · Little Landmarks</title>
+<meta name="description" content="A cozy, scroll-driven 3D night at Raohe Street Night Market in Taipei: pepper buns, stinky tofu, oyster omelettes, bubble tea and mango shaved ice on the Rainbow Bridge, with three kids and Bonsai the pup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#dfeaf0;--ink:#1f2a33;--deep:#5a1f3a;--moss:#4e7a3a;--teal:#3bb3a6;--gold:#eea33a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#bubs{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:1;font:700 20px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(20,40,60,.4);background:linear-gradient(#7fb0e0,#dfeaf0)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:16px;padding:12px max(16px,4vw)}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px/1 Fredoka,sans-serif;color:#fff;text-decoration:none;text-shadow:0 2px 0 rgba(40,70,100,.35),0 4px 14px rgba(20,40,60,.3)}
+.brand svg{width:28px;height:28px;filter:drop-shadow(0 2px 3px rgba(20,40,60,.35))}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 13px;border-radius:999px;background:rgba(20,45,70,.32);white-space:nowrap}
+nav a:hover,nav a.cur{background:#fff;color:var(--ink)}
+nav a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:900px){nav{display:none}}
+
+#story{position:relative;z-index:3}
+.sec{height:170vh}
+.copy{position:sticky;top:86px;margin:0 max(16px,5vw);max-width:460px;transition:opacity .45s}
+.sec:not(.on) .copy{opacity:0}
+h1,h2{font:700 clamp(38px,6vw,52px)/1.05 Fredoka,sans-serif;margin:0 0 14px}
+.copy h1,.copy h2{color:#fff;text-shadow:0 3px 0 rgba(40,70,100,.35),0 10px 30px rgba(20,40,60,.35)}
+.copy p{background:rgba(255,255,255,.94);border-radius:18px;padding:14px 18px;margin:0;font-size:16.5px;box-shadow:0 10px 30px rgba(20,40,60,.18)}
+.sub{font:600 clamp(18px,2.4vw,22px)/1.3 Fredoka,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(20,40,60,.45);margin:-4px 0 16px}
+.w{display:inline-block;white-space:nowrap}
+.w span{display:inline-block}
+.on .pop .w span{animation:pop .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes pop{from{transform:translateY(.45em) scale(.3);opacity:0}}
+
+.bub{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;transition:opacity .35s}
+.bub.on{opacity:1}
+.bub b{position:relative;background:#fff;color:var(--ink);font:800 15px/1.2 Nunito,sans-serif;padding:9px 15px;border-radius:999px;box-shadow:0 6px 18px rgba(20,40,60,.22);white-space:nowrap}
+.bub b::after{content:"";position:absolute;left:50%;bottom:-5px;width:12px;height:12px;background:#fff;border-radius:2px;transform:translateX(-50%) rotate(45deg)}
+.bub i{font:800 13px Nunito,sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 8px 26px rgba(20,40,60,.25);transition:opacity .3s,transform .3s}
+#bar.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+#play{white-space:nowrap;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--gold);color:#2a1d08;font:800 15px Nunito,sans-serif;cursor:pointer}
+#play svg{width:16px;height:16px}
+#music{width:44px;height:44px;border:0;border-radius:50%;background:#e8eef2;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#music svg{width:20px;height:20px}
+#music[aria-pressed=true]{background:var(--teal);color:#fff}
+#music[aria-pressed=false] .on,#music[aria-pressed=true] .off{display:none}
+.dots{display:flex;gap:2px}
+.dots button{width:28px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#c7d3dc;transition:background .2s,transform .2s}
+.dots button.cur::before{background:var(--teal);transform:scale(1.35)}
+@media(max-width:380px){#bar{gap:4px;padding:5px 6px 5px 5px}#play{padding:0 12px 0 10px;gap:6px}.dots button{width:20px}}
+
+.band{position:relative;z-index:4;padding:clamp(48px,7vw,96px) max(16px,5vw)}
+.wrap{max-width:1240px;margin:0 auto}
+.facts{background:var(--deep);color:#fff}
+.facts h2,.next h2{font-size:clamp(34px,5vw,48px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 32px;margin:28px 0 40px}
+.figs strong{display:block;font:700 clamp(48px,7vw,72px)/1 Fredoka,sans-serif;color:#fff}
+.figs strong::after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--gold);margin-top:12px}
+.figs span{display:block;margin-top:10px;font-weight:700;max-width:30ch}
+.route{display:flex;flex-wrap:wrap;gap:10px;align-items:center;list-style:none;margin:0 0 28px;padding:0}
+.route li{background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800}
+.route li.leg{background:none;color:#bfe6e0;padding:0 4px;font-weight:800}
+.note{max-width:72ch;margin:0 0 14px;font-size:16px}
+.note a{color:#fff}
+.next{background:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:24px}
+.card{text-decoration:none;border-radius:22px;padding:22px 20px 20px;min-height:200px;display:flex;flex-direction:column;color:#fff}
+.card h3{font:700 26px/1.1 Fredoka,sans-serif;margin:0 0 8px}
+.card p{margin:0 0 16px;font-size:16px}
+.card em{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.22)}
+.card.here{outline:4px solid var(--gold);outline-offset:-4px}
+.card.here em{background:var(--gold);color:#2a1d08}
+footer{position:relative;z-index:4;background:#1f2a33;color:#dfe8ee;padding:28px max(16px,5vw) 96px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{font:700 18px Fredoka,sans-serif;color:#fff}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.on .pop .w span{animation:none}.bub,.copy{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D illustration of Raohe Street Night Market in Taipei at night, with Ciyou Temple, food stalls, lanterns and the Rainbow Bridge"></canvas>
+<div id="load">Lighting the lanterns…</div>
+<div id="bubs" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><ellipse cx="16" cy="11" rx="12" ry="3.2" fill="#eea33a"/><path d="M6 13h20l-3 3H9z" fill="#fff"/><path d="M14 16l-4 14M18 16l4 14M16 16v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Little Landmarks</a>
+  <nav aria-label="Chapters">
+    <a href="#gate" data-k="0">The gate</a><a href="#pepper" data-k="1">Pepper buns</a><a href="#tofu" data-k="2">Stinky tofu</a><a href="#tea" data-k="3">Bubble tea</a><a href="#bridge" data-k="4">Mango ice</a><a href="#facts">Facts</a>
+  </nav>
+</header>
+
+<main id="story">
+  <section class="sec on" id="gate">
+    <div class="copy">
+      <h1 class="pop">A night at Raohe Street</h1>
+      <div class="sub">Three kids, one puppy, and a street full of things to eat</div>
+      <p>Taipei, Taiwan. When the sun goes down, Raohe Street turns into a night market: about 600 meters of lights, stalls and snacks, with the glowing Ciyou Temple, founded in 1753, at one end. Mika, Jun, Rosa and Bonsai walk in through the big red gate. Scroll, or press play.</p>
+    </div>
+  </section>
+  <section class="sec" id="pepper">
+    <div class="copy">
+      <h2 class="pop">Pepper buns</h2>
+      <p>Right by the gate, bakers press rounds of dough onto the walls of a hot clay oven. Out come pepper buns: crisp outside, with peppery pork and green onions inside. The line is long, and it is worth it.</p>
+    </div>
+  </section>
+  <section class="sec" id="tofu">
+    <div class="copy">
+      <h2 class="pop">Stinky tofu and oyster omelettes</h2>
+      <p>You smell stinky tofu before you see it. It is fermented tofu, fried golden and served with pickled cabbage. It smells strong and tastes great. Across the aisle, oyster omelettes sizzle on a big griddle, topped with a sweet red sauce.</p>
+    </div>
+  </section>
+  <section class="sec" id="tea">
+    <div class="copy">
+      <h2 class="pop">Bubble tea and games</h2>
+      <p>Bubble tea comes from Taiwan, where it was invented in the 1980s: sweet milk tea with chewy tapioca pearls. Cups in hand, the kids try the ring toss. Jun is sure the next throw is the one.</p>
+    </div>
+  </section>
+  <section class="sec" id="bridge">
+    <div class="copy">
+      <h2 class="pop">Mango ice by the river</h2>
+      <p>To finish, a bowl of mango shaved ice to share on the Rainbow Bridge over the Keelung River. The bridge glows red, the market glows behind them, and far away Taipei 101 shines over the city.</p>
+    </div>
+  </section>
+</main>
+
+<section class="band facts" id="facts">
+  <div class="wrap">
+    <h2>Raohe Street in numbers</h2>
+    <div class="figs">
+      <div><strong>600 m</strong><span>about how long the market runs, from the gate by the temple to the far end</span></div>
+      <div><strong>1753</strong><span>the year Ciyou Temple, at the market's east end, was founded</span></div>
+      <div><strong>1980s</strong><span>when bubble tea was invented in Taiwan</span></div>
+      <div><strong>5</strong><span>foods in this story: pepper buns, stinky tofu, oyster omelettes, bubble tea, mango ice</span></div>
+    </div>
+    <ol class="route" aria-label="The route in this story">
+      <li>The gate</li><li class="leg">→</li><li>Pepper buns</li><li class="leg">→</li><li>Stinky tofu</li><li class="leg">→</li><li>Bubble tea</li><li class="leg">→</li><li>Rainbow Bridge</li>
+    </ol>
+    <p class="note">The pepper bun stall by the gate is listed by the Michelin Guide with a Bib Gourmand. Other favorites at Raohe include herbal pork rib soup, grilled squid, Taiwanese sausage and candied fruit on sticks.</p>
+    <p class="note">Facts are from Wikipedia, the Michelin Guide and travel guides to Raohe. The kids are made up, and the scene is an illustration, not a map and not to scale.</p>
+  </div>
+</section>
+
+<section class="band next" id="next">
+  <div class="wrap">
+    <h2>More little landmarks</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b><a href="../" style="text-decoration:none">Little Landmarks</a></b><span>Characters are made up; scenes are illustrations, not to scale. Music by <a href="https://pixabay.com/users/desifreemusic-28163210/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=608552">Omar Faruque</a> from <a href="https://pixabay.com/music//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=608552">Pixabay</a>.</span></div>
+</footer>
+
+<div id="bar">
+  <button id="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="pi" d="M4 2l10 6-10 6z" fill="currentColor"/></svg><span>Play the day</span></button>
+  <button id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const STOPS=[
+  ['Space Needle','Seattle, Washington','Visit','#2f8f86',0,'../space-needle/'],
+  ['Pike Place Market','Seattle, Washington','Visit','#c8352e',0,'../pike-place/'],
+  ['City University of Seattle','Seattle, Washington','Visit','#002d5c',0,'../cityu-seattle/'],
+  ['Snoqualmie Falls','Snoqualmie, Washington','Visit','#2f7fa8',0,'../snoqualmie-falls/'],
+  ['McCormick Park','Duvall, Washington','Visit','#b8632f',0,'../mccormick-park/'],
+  ['Bonifacio Monument','Caloocan, Philippines','Visit','#0038a8',0,'../bonifacio-monument/'],
+  ['Mount Sinai','South Sinai, Egypt','Visit','#6a4c93',0,'../mount-sinai/'],
+  ['Raohe Night Market','Taipei, Taiwan','You are here','#c2417a',1],
+  ['All landmarks','See the whole collection','Back to home','#1f2a33',0,'../']
+];
+$('#cards').innerHTML=STOPS.map(([n,p,t,c,h,href])=>`<${href?`a href="${href}"`:'div'} class="card${h?' here':''}" style="background:${c}"><h3>${n}</h3><p>${p}</p><em>${t}</em></${href?'a':'div'}>`).join('');
+const CH=['The gate','Pepper buns','Stinky tofu','Bubble tea','Mango ice'];
+$('#dots').innerHTML=CH.map((n,i)=>`<button data-k="${i}" aria-label="Go to ${n}"></button>`).join('');
+document.querySelectorAll('.pop').forEach(h=>{const t=h.textContent;let i=0;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ')});
+
+/* music: starts only on a click */
+const mb=$('#music'),au=new Audio('../audio/village-market.mp3');au.loop=true;au.volume=.45;au.preload='none';
+const pref=()=>{try{return localStorage.getItem('ll-music')}catch(e){return null}};
+function music(on){if(on)au.play().then(()=>mb.setAttribute('aria-pressed','true'),()=>mb.setAttribute('aria-pressed','false'));else{au.pause();mb.setAttribute('aria-pressed','false')}try{localStorage.setItem('ll-music',on?'on':'off')}catch(e){}}
+mb.onclick=()=>music(au.paused);
+window.startMusic=()=>{if(au.paused&&pref()!=='off')music(true)};
+
+if(!window.THREE){$('#load').textContent='The 3D scene could not load. The story text still works.'}
+else try{init()}catch(err){$('#load').textContent='The 3D scene hit a problem: '+err.message}
+
+
+function init(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+const sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));
+let seed=88;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rr=(a,b)=>a+rnd()*(b-a),pick=a=>a[Math.floor(rnd()*a.length)];
+const faceTo=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z);
+
+const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();
+S.fog=new THREE.Fog(lin('#dfeaf0'),140,900);
+const cam=new THREE.PerspectiveCamera(45,1,.2,5000);
+
+const mc={};
+const M=(h,o)=>{const k=h+(o?JSON.stringify(o):'');return mc[k]||(mc[k]=new THREE.MeshStandardMaterial(Object.assign({color:lin(h),roughness:.85},o||{})))};
+function add(g,m,x=0,y=0,z=0,p=S,sh=true){const o=new THREE.Mesh(g,typeof m=='string'?M(m):m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o}
+const box=(w,h,d,m,x,y,z,p,sh)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p,sh);
+const wb=(x0,x1,y0,y1,z0,z1,m,sh,p)=>box(x1-x0,y1-y0,z1-z0,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,p,sh);
+const sph=new THREE.SphereGeometry(1,20,14);
+const DS=THREE.DoubleSide;
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+const plane=(w,h,m,x,y,z,ry=0,p=S)=>{const o=add(new THREE.PlaneGeometry(w,h),m,x,y,z,p,false);o.rotation.y=ry;return o};
+function rod(a,b,r,m,p=S){const d=b.clone().sub(a),len=d.length();const c=add(new THREE.CylinderGeometry(r,r,len,10),m,0,0,0,p);c.position.copy(a).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return c}
+
+/* sky and light */
+const skyU={top:{value:new THREE.Color('#7fb0e0')},bot:{value:new THREE.Color('#dfeaf0')},sun:{value:V(-.5,.75,-.45)},glow:{value:1}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2200,32,16),new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top,bot,sun;uniform float glow;varying vec3 vP;void main(){float h=clamp(vP.y,0.,1.);vec3 c=mix(bot,top,pow(h,.55));float s=max(dot(vP,normalize(sun)),0.);c+=vec3(1.,.8,.55)*(pow(s,10.)*.45+pow(s,500.)*1.3)*glow;gl_FragColor=vec4(c,1.);}'}));
+S.add(sky);
+const hemi=new THREE.HemisphereLight(lin('#e8f1ff'),lin('#6f7a5c'),.7);S.add(hemi);
+const sun=new THREE.DirectionalLight(lin('#fff1dc'),.95);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:600});sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;
+S.add(sun,sun.target);
+
+/* Raohe Street: one long street of stalls running west from the gate, Ciyou Temple beside it, the Keelung River and the Rainbow Bridge to the north */
+const H=(x,z)=>0;
+const L0=-150,RZ0=40,RZ1=72;
+const flat=(w,d,m,x,y,z)=>{const o=add(new THREE.PlaneGeometry(w,d),m,x,y,z,S,false);o.rotation.x=-Math.PI/2;return o};
+flat(4000,2000,M('#2e2a30'),0,-.02,RZ0-1000);flat(4000,2000,M('#2b2e2a'),0,-.02,RZ1+1000);
+flat(15.2,168,M('#5c5652'),0,.01,-72);flat(80,26,M('#625c57'),8,.012,14);
+flat(4000,8,M('#2f4a2e'),0,.015,RZ0-5);
+/* the river: dark water between stone banks, with shimmering reflections */
+const water=flat(4000,RZ1-RZ0,new THREE.MeshStandardMaterial({color:lin('#0c1830'),roughness:.2,metalness:.4}),0,-1.4,(RZ0+RZ1)/2);
+wb(-600,600,-1.6,0,RZ0-.8,RZ0,M('#6b6660'),false);wb(-600,600,-1.6,0,RZ1,RZ1+.8,M('#6b6660'),false);
+const glints=[];for(let i=0;i<90;i++){const c=pick(['#ffcf7a','#ff6a8a','#ff4a3a','#7ad0ff','#ffffff']),o=flat(rr(.3,.8),rr(2,6),new THREE.MeshBasicMaterial({color:lin(c),transparent:true,opacity:.5,fog:true}),rr(-160,160),-1.35,rr(RZ0+2,RZ1-2));o.userData.ph=rnd()*6;glints.push(o)}
+
+/* signs with real words: what each stall sells */
+const FONT='"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif';
+function signTex(text,vert,bg,fg){const n=[...text].length,w=vert?72:64*n+24,h=vert?64*n+24:84;return canvasTex(w,h,(x,W,Hh)=>{x.fillStyle=bg;x.fillRect(0,0,W,Hh);x.strokeStyle=fg;x.lineWidth=4;x.strokeRect(5,5,W-10,Hh-10);x.fillStyle=fg;x.font='700 52px '+FONT;x.textAlign='center';x.textBaseline='middle';[...text].forEach((c,i)=>vert?x.fillText(c,W/2,12+32+i*64):x.fillText(c,12+32+i*64,Hh/2+2))})}
+function sign(text,vert,bg,fg,w,h,x,y,z,ry=0,p=S,glow=1){const t=signTex(text,vert,bg,fg),o=add(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,emissive:lin('#ffffff'),emissiveMap:t,emissiveIntensity:glow,side:DS,roughness:.6}),x,y,z,p,false);o.rotation.y=ry;return o}
+const WORDS=['小吃','茶','冰','麵','粥','雞排','滷味','烤魷魚','香腸','豆花','糖葫蘆','鹽酥雞','水煎包','牛肉麵','藥燉排骨','果汁','刈包','蔥抓餅','地瓜球','烤玉米'];
+const SC=[['#c8352e','#fff3d6'],['#f2c14e','#3a1f14'],['#1f5fa8','#ffffff'],['#2f7a4a','#fff3d6'],['#ffffff','#c8352e'],['#d94f8a','#ffffff'],['#1f1a1c','#ffd27a']];
+
+/* the gate: red pillars, a green-tiled roof and the market's name */
+{const red=M('#b8352e'),tile=M('#2f6f4f');for(const s of[-1,1]){box(1.1,9,1.1,red,s*7,4.5,0);box(1.6,.6,1.6,M('#d9b25a'),s*7,.3,0)}
+ box(15.4,1.7,1.3,red,0,9.6,0);box(16.8,.35,2.6,tile,0,10.6,0);box(15.6,.3,1.6,tile,0,11.1,0);
+ for(const s of[-1,1]){const c=add(new THREE.ConeGeometry(.3,1.4,6),M('#d9b25a'),s*8.6,11.2,0);c.rotation.z=-s*1.1}
+ for(const s of[-1,1])sign('饒河街觀光夜市',false,'#c8352e','#ffe08a',10,1.25,0,9.6,s*.67,s>0?0:Math.PI);
+ for(let i=0;i<8;i++){const x=-6+i*12/7;add(sph,new THREE.MeshStandardMaterial({color:lin('#d9322a'),emissive:lin('#ff3a20'),emissiveIntensity:1.2}),x,8.3,.2,S,false).scale.set(.32,.4,.32)}}
+
+/* Ciyou Temple: red halls, swooping tiled roofs, swallowtail ridges, lanterns, glowing at night */
+const templeGlow=[];
+function troof(g,w,d,y,col){for(const s of[-1,1]){const o=box(w+1.4,.3,d*.62,M(col),0,y+d*.17,s*d*.25,g);o.rotation.x=s*.42}
+ box(w+1.8,.45,.5,M('#d9b25a'),0,y+d*.35,0,g);for(const s of[-1,1]){const c=add(new THREE.ConeGeometry(.32,1.8,6),M('#d9b25a'),s*(w/2+1.3),y+d*.45,0,g);c.rotation.z=-s*.95}
+ for(const zz of[-1,1])for(const s of[-1,1]){const c=add(new THREE.ConeGeometry(.2,1,5),M('#d9b25a'),s*(w/2+.8),y-.05,zz*(d/2+.2),g);c.rotation.set(zz*.6,0,-s*1)}}
+{const g=new THREE.Group();g.position.set(19,0,9);g.rotation.y=-Math.PI/2;S.add(g);
+ const wall=new THREE.MeshStandardMaterial({color:lin('#b8352e'),emissive:lin('#ff6a3a'),emissiveIntensity:.25});templeGlow.push(wall);
+ wb(-9,9,0,.7,-7,7,M('#8a8178'),true,g);
+ for(const x of[-6,-3,0,3,6])add(new THREE.CylinderGeometry(.28,.3,5,10),wall,x,3.2,5.4,g);
+ wb(-7,7,.7,5.7,-4.5,4.6,wall,true,g);troof(g,14,10.5,5.7,'#e08a2e');wb(-5,5,8.3,10.8,-2.6,2.6,wall,true,g);troof(g,10,6.5,10.8,'#e08a2e');
+ wb(-5,5,.7,13,-12,-5,wall,true,g);troof(g,10,7.6,13,'#2f8f6a');wb(-3.5,3.5,16,19,-10.2,-6.8,wall,true,g);troof(g,7,4.8,19,'#2f8f6a');
+ sign('慈祐宮',false,'#1f1a1c','#ffd27a',4,1.3,0,4.9,4.7,0,g);
+ for(let i=0;i<7;i++){add(sph,new THREE.MeshStandardMaterial({color:lin('#d9322a'),emissive:lin('#ff3a20'),emissiveIntensity:1.2}),-6+i*2,5.1,5.9,g,false).scale.set(.38,.48,.38)}
+ add(new THREE.CylinderGeometry(1,.8,1.4,10),M('#6a5a3a',{metalness:.6,roughness:.4}),0,1.4,9,g);add(new THREE.CylinderGeometry(.9,1,.4,10),M('#6a5a3a',{metalness:.6}),0,.9,9,g)}
+
+/* the shophouses on both sides: lit shopfronts downstairs, windows and hanging signs above */
+const winT=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.fillStyle='#3e4a52';for(let r=0;r<2;r++)for(let c=0;c<2;c++)x.fillRect(c*64+12,r*64+14,40,36);x.fillStyle='#cfc8bc';x.fillRect(0,58,w,6);x.fillRect(0,122,w,6)});
+const winE=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);for(let r=0;r<2;r++)for(let c=0;c<2;c++)if(rnd()<.55){x.fillStyle=pick(['#ffd9a0','#ffe8c8','#bfe0ff']);x.fillRect(c*64+12,r*64+14,40,36)}});
+const bMats=['#d8cfc0','#c9bfae','#b9c3c8','#e0d2b8','#c2b8a8','#d6c6b6','#a9b3b0'].map(c=>new THREE.MeshStandardMaterial({color:lin(c),map:winT,emissive:lin('#ffffff'),emissiveMap:winE,emissiveIntensity:.8,roughness:.9}));
+function bld(x0,x1,z0,z1,h){const w=x1-x0,d=z1-z0,g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv,D=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let k=0;k<4;k++){const i=f*4+k;uv.setXY(i,uv.getX(i)*D[f][0]/5.5,uv.getY(i)*D[f][1]/5.5)}return add(g,pick(bMats),(x0+x1)/2,h/2,(z0+z1)/2)}
+const shopMats=['#ffd9a0','#fff1d6','#ffc0a0','#d6f0ff','#ffe8a0'].map(c=>new THREE.MeshStandardMaterial({color:lin('#ffffff'),emissive:lin(c),emissiveIntensity:.9}));
+const FEAT={bubble:-75,oyster:-46};
+for(const s of[-1,1])for(let z=1;z>L0;){const w=rr(6,9),z1=z,z0=z-w;z=z0;bld(s>0?7.6:-16.6,s>0?16.6:-7.6,z0+.1,z1-.1,rr(10,20));
+ plane(w-.8,3.2,pick(shopMats),s*7.55,1.8,(z0+z1)/2,-s*Math.PI/2);box(.9,.18,w-.4,M(pick(['#c8352e','#2f6f8f','#3d7a4a','#e0a33a'])),s*7.1,3.6,(z0+z1)/2,S,false);
+ const near=Object.values(FEAT).some(f=>Math.abs((z0+z1)/2-f)<5);
+ if(!near||rnd()<.5){const n=pick(WORDS),[bg,fg]=pick(SC),hh=[...n].length*1.1+.4,sg=sign(n,true,bg,fg,1.1,hh,s*6.7,5.4+hh/2+rr(0,2),z0+rr(1,w-1),Math.PI/2,S,.95);}
+ if(rnd()<.6){const n=pick(WORDS),[bg,fg]=pick(SC);sign(n,false,bg,fg,[...n].length*1.05+.4,1.2,s*7.48,4.4,(z0+z1)/2,-s*Math.PI/2,S,.9)}}
+/* the city around it */
+const cityB=[];for(let gx=-420;gx<=420;gx+=16)for(let gz=-640;gz<=420;gz+=16){const x=gx+rr(-2,2),z=gz+rr(-2,2);
+ if(Math.abs(x)<26&&z>L0-14&&z<30)continue;if(x>2&&x<38&&z>-10&&z<30)continue;if(z>RZ0-12&&z<RZ1+10)continue;if(Math.hypot(x,z)<40)continue;
+ const r=Math.hypot(x,z);bld(x-rr(5,7),x+rr(5,7),z-rr(5,7),z+rr(5,7),r>160?rr(14,60):rr(9,24))}
+/* Taipei 101, far off to the south */
+{const g=new THREE.Group();g.position.set(70,0,-430);g.scale.setScalar(1.15);S.add(g);const m=new THREE.MeshStandardMaterial({color:lin('#7a9a96'),emissive:lin('#5fe0c8'),emissiveIntensity:.35,roughness:.4,metalness:.3});
+ add(new THREE.BoxGeometry(22,24,22),m,0,12,0,g);for(let i=0;i<8;i++){const o=add(new THREE.CylinderGeometry(9.5,6.8,10,4,1),m,0,29+i*10,0,g);o.rotation.y=Math.PI/4}
+ add(new THREE.CylinderGeometry(4,5.5,10,4),m,0,113,0,g).rotation.y=Math.PI/4;add(new THREE.CylinderGeometry(.5,1,22,6),m,0,129,0,g)}
+
+/* lantern strings across the street */
+const lanternM=new THREE.MeshStandardMaterial({color:lin('#d9322a'),emissive:lin('#ff3a20'),emissiveIntensity:1.3});
+{const pts=[];for(let z=-6;z>L0;z-=10)for(let i=0;i<=8;i++){const t=i/8,x=-6.8+13.6*t;pts.push([x,9.2-Math.sin(Math.PI*t)*1.3,z])}
+ const im=new THREE.InstancedMesh(sph,lanternM,pts.length),d=new THREE.Object3D();pts.forEach(([x,y,z],i)=>{d.position.set(x,y-.5,z);d.scale.set(.34,.44,.34);d.updateMatrix();im.setMatrixAt(i,d.matrix)});S.add(im);
+ for(let z=-6;z>L0;z-=10){const g=new THREE.BufferGeometry().setFromPoints(Array.from({length:17},(_,i)=>{const t=i/16;return V(-6.8+13.6*t,9.2-Math.sin(Math.PI*t)*1.3,z)}));S.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0x222222})))}}
+
+/* the middle row of stalls: counters on both sides, glowing canopies, bulbs, food out front */
+const STALL={pepper:[-9.6,1],stinky:[-40.8,-1],game:[-79.8,1]};
+const bulbM=new THREE.MeshStandardMaterial({color:lin('#fff4d6'),emissive:lin('#ffd58a'),emissiveIntensity:2});
+const FOODC=['#e0b070','#c8352e','#f2c14e','#8a4a24','#e9e2d0','#d97a3a','#6f9e45'];
+for(let z=-4;z>L0+2;z-=3.9){const c=pick(['#c8352e','#2f6f8f','#3d7a4a','#e0a33a','#d94f8a','#f4ecdc']);
+ box(4,1,3.4,M('#c9c2b4'),0,.5,z-1.7);box(4.1,.08,3.5,M('#d0d0cc',{metalness:.6,roughness:.3}),0,1.04,z-1.7,S,false);
+ box(4.8,.16,3.7,new THREE.MeshStandardMaterial({color:lin(c),emissive:lin(c),emissiveIntensity:.35}),0,3.1,z-1.7,S,false);
+ for(const s of[-1,1])for(const zz of[-.2,-3.2])rod(V(s*2.2,1,z+zz),V(s*2.2,3.1,z+zz),.05,M('#8a8f94'));
+ for(const s of[-1,1]){const own=Object.entries(STALL).find(([k,[fz,fs]])=>Math.abs(fz-(z-1.7))<2&&fs==s);
+  if(!own){const n=pick(WORDS),[bg,fg]=pick(SC);sign(n,false,bg,fg,Math.min(3.6,[...n].length*.9+.4),.75,s*2.42,2.6,z-1.7,s*Math.PI/2,S,.95);
+   for(let i=0;i<6;i++)add(sph,M(pick(FOODC)),s*rr(1.4,1.85),1.15,z-1.7+rr(-1.4,1.4),S,false).scale.setScalar(rr(.1,.18))}
+  for(const zz of[-.9,-2.5])add(sph,bulbM,s*1.9,2.75,z+zz,S,false).scale.setScalar(.14)}}
+
+/* the stars of the story */
+const stallZ=k=>STALL[k][0];
+/* pepper buns: a clay oven, buns on the walls, a tray of hot buns */
+{const z=stallZ('pepper');sign('胡椒餅',false,'#1f1a1c','#ffd27a',3,.9,2.42,2.6,z,Math.PI/2,S,1.1);
+ add(new THREE.CylinderGeometry(.75,.9,1.5,16),M('#c99a6a'),.9,1.8,z+.6);add(new THREE.CylinderGeometry(.55,.55,.05,16),new THREE.MeshStandardMaterial({color:lin('#ff8a3a'),emissive:lin('#ff6a20'),emissiveIntensity:1.5}),.9,2.56,z+.6);
+ box(1.4,.08,2,M('#d0d0cc',{metalness:.5}),1.5,1.1,z-.7,S,false);for(let i=0;i<10;i++){const b=add(sph,M('#d9a560'),1.2+(i%3)*.3,1.22,z-1.4+Math.floor(i/3)*.45,S,false);b.scale.set(.15,.1,.15)}}
+/* stinky tofu: a fryer, golden cubes, pickled cabbage, and the smell */
+const puffs=[];
+{const z=stallZ('stinky');sign('臭豆腐',false,'#3d7a4a','#fff3d6',3,.9,-2.42,2.6,z,-Math.PI/2,S,1.1);
+ box(1.2,.5,1.3,M('#b8bcc0',{metalness:.7,roughness:.3}),-1.2,1.3,z+.6,S,false);add(new THREE.BoxGeometry(1,.05,1.1),new THREE.MeshStandardMaterial({color:lin('#d9a030'),emissive:lin('#a86010'),emissiveIntensity:.4}),-1.2,1.56,z+.6,S,false);
+ for(let i=0;i<8;i++)box(.2,.2,.2,M('#d99a3a'),-1.5+(i%2)*.25,1.18,z-.6-Math.floor(i/2)*.3,S,false);
+ const pm=new THREE.MeshBasicMaterial({color:lin('#9ad06a'),transparent:true,opacity:.35,depthWrite:false});for(let i=0;i<6;i++){const p=add(sph,pm,-2.6,2,z,S,false);p.userData.ph=i/6;puffs.push(p)}}
+/* oyster omelettes on a big griddle in front of a shop */
+{const z=FEAT.oyster;sign('蚵仔煎',false,'#f2c14e','#3a1f14',3.2,1.1,-7.48,4.4,z,Math.PI/2,S,1);
+ box(1.6,1,3,M('#8a8f94',{metalness:.5}),-6.3,.5,z);add(new THREE.CylinderGeometry(.95,.95,.08,24),M('#2a2a2e',{metalness:.6,roughness:.4}),-6.3,1.06,z,S,false);
+ for(const dz of[-.4,.4]){add(new THREE.CylinderGeometry(.32,.32,.05,16),M('#e8d6a0'),-6.3+dz*.3,1.12,z+dz,S,false);add(new THREE.CylinderGeometry(.18,.18,.02,12),M('#d9503a'),-6.3+dz*.3,1.15,z+dz,S,false)}}
+/* bubble tea: a counter of cups */
+const teaCup=(p,x,y,z,s=1)=>{const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);p.add(g);add(new THREE.CylinderGeometry(.13,.1,.36,12),new THREE.MeshStandardMaterial({color:lin('#d9b48a'),transparent:true,opacity:.85}),0,.18,0,g,false);for(let i=0;i<5;i++)add(sph,M('#2a1a14'),rr(-.05,.05),.05,rr(-.05,.05),g,false).scale.setScalar(.035);add(new THREE.CylinderGeometry(.02,.02,.5,6),M('#e0a33a'),.03,.4,0,g,false);return g};
+{const z=FEAT.bubble;sign('珍珠奶茶',false,'#ffffff','#c8352e',4,1.1,7.48,4.4,z,-Math.PI/2,S,1);
+ box(1.4,1.1,3.2,new THREE.MeshStandardMaterial({color:lin('#f4ecdc')}),6.5,.55,z);for(let i=0;i<8;i++)teaCup(S,6.2+(i%2)*.35,1.1,z-1.2+Math.floor(i/2)*.6)}
+/* the ring toss: rows of bottles and prizes */
+{const z=stallZ('game');sign('套圈圈',false,'#d94f8a','#ffffff',3,.9,2.42,2.6,z,Math.PI/2,S,1.1);
+ for(let r=0;r<3;r++)for(let i=0;i<5;i++){add(new THREE.CylinderGeometry(.07,.09,.36,8),M(pick(['#3d7a4a','#c8352e','#2f6f8f'])),1.85-r*.35,1.22,z-1+i*.5,S,false)}
+ for(let i=0;i<6;i++){const g=add(sph,M(pick(['#f2a0b8','#ffe08a','#a0d8ff','#c8a0ff'])),.3,1.5+Math.floor(i/3)*.6,z-1+(i%3)*1,S,false);g.scale.setScalar(.28)}}
+
+/* the crowd: simple shoppers in the aisles, away from the story */
+{const spots=[2,-9.6,-43,-78],pts=[];for(let i=0;i<500&&pts.length<170;i++){const z=rr(L0+4,8),side=rnd()<.5?-1:1,x=side*rr(2.6,7);if(z>-1&&Math.abs(x)<8)continue;if(spots.some(sz=>Math.abs(z-sz)<8))continue;pts.push([x,z])}
+ for(let i=0;i<24;i++){const x=rr(-14,30),z=rr(8,26);if(x>9&&x<30)continue;if(Math.hypot(x-1,z-6)<9||(x>-9&&x<4&&z>8))continue;pts.push([x,z])}
+ const n=pts.length,body=new THREE.InstancedMesh(new THREE.CylinderGeometry(.3,.38,1.5,10),new THREE.MeshStandardMaterial({roughness:.8}),n),head=new THREE.InstancedMesh(sph,M('#d9a882'),n),hair=new THREE.InstancedMesh(new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,1.6),M('#1f1a1c'),n),d=new THREE.Object3D(),c=new THREE.Color();
+ pts.forEach(([x,z],i)=>{const s=rr(.95,1.2);d.position.set(x,.75*s,z);d.scale.set(s,s,s);d.rotation.set(0,0,0);d.updateMatrix();body.setMatrixAt(i,d.matrix);body.setColorAt(i,c.set(pick(['#c8352e','#2f6f8f','#3d7a4a','#e0a33a','#f4ecdc','#3a3f46','#d94f8a','#8a6a9a'])).convertSRGBToLinear());
+  d.position.set(x,1.78*s,z);d.scale.setScalar(.32*s);d.updateMatrix();head.setMatrixAt(i,d.matrix);d.position.y+=.04;d.scale.setScalar(.34*s);d.updateMatrix();hair.setMatrixAt(i,d.matrix)});
+ for(const im of[body,head,hair]){im.castShadow=true;S.add(im)}}
+
+/* the Rainbow Bridge: an S-shaped deck over the river under a big red arch */
+const BX=-6,BZ0=33,BZ1=79;
+const bridgeCurve=new THREE.CatmullRomCurve3(Array.from({length:31},(_,i)=>{const t=i/30;return V(BX+4*Math.sin(t*2*Math.PI),.25+6.4*Math.sin(Math.PI*t),BZ0+(BZ1-BZ0)*t)}));
+const ledM=new THREE.MeshStandardMaterial({color:lin('#ffffff'),emissive:lin('#fff1e0'),emissiveIntensity:1.6});
+const archM=new THREE.MeshStandardMaterial({color:lin('#c8352e'),emissive:lin('#ff2a3a'),emissiveIntensity:.9,roughness:.5});
+{const n=160,pos=[],idx=[],p=V(),t=V();for(let i=0;i<=n;i++){bridgeCurve.getPointAt(i/n,p);bridgeCurve.getTangentAt(i/n,t);const l=Math.hypot(t.x,t.z),lx=t.z/l,lz=-t.x/l;for(const s of[-1,1])pos.push(p.x+lx*2.1*s,p.y,p.z+lz*2.1*s);if(i<n){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:lin('#8a7f78'),side:DS,roughness:.8}));o.receiveShadow=true;S.add(o);
+ for(const s of[-1,1]){const pts=[];for(let i=0;i<=n;i++){bridgeCurve.getPointAt(i/n,p);bridgeCurve.getTangentAt(i/n,t);const l=Math.hypot(t.x,t.z);pts.push(V(p.x+t.z/l*2.1*s,p.y+1.05,p.z-t.x/l*2.1*s))}const rail=new THREE.CatmullRomCurve3(pts);add(new THREE.TubeGeometry(rail,200,.06,6,false),ledM,0,0,0,S,false);
+  for(let i=0;i<=n;i+=4)rod(pts[i].clone().setY(pts[i].y-1.05),pts[i],.03,M('#9a9ea4'))}
+ const arch=new THREE.CatmullRomCurve3([V(BX-2.6,.2,BZ0+5),V(BX-1.8,12,BZ0+13),V(BX,19,(BZ0+BZ1)/2),V(BX+1.8,12,BZ1-13),V(BX+2.6,.2,BZ1-5)]);
+ add(new THREE.TubeGeometry(arch,120,.55,10,false),archM,0,0,0);
+ for(let i=1;i<14;i++){const a=arch.getPointAt(i/14);let best=null,bd=1e9;for(let k=0;k<=60;k++){const q=bridgeCurve.getPointAt(k/60);const d=Math.abs(q.z-a.z);if(d<bd){bd=d;best=q}}if(a.y-best.y>1.4)rod(a,best.clone().setY(best.y+1.05),.04,M('#d0d0cc'))}}
+const pointL=[[3,4.5,6],[4.6,4,-9.6],[-4.4,4,-43],[4.4,4,-78],[-4,9,58]].map(([x,y,z])=>{const l=new THREE.PointLight(lin('#ffc88a'),1.3,22,1.6);l.position.set(x,y,z);S.add(l);return l});
+
+/* characters */
+const KD={Mika:{skin:'#f3cfb3',hair:'#4a2f24',shirt:'#f08a3c',pants:'#45598a',style:'bun'},Jun:{skin:'#e9bf98',hair:'#1f1c26',shirt:'#5fb3a1',pants:'#37406a',style:'spiky',stripes:1},Rosa:{skin:'#d9a27c',hair:'#6b3f22',shirt:'#c98ae0',pants:'#5a4a7c',style:'pony',stripes:1},Lola:{skin:'#c99a74',hair:'#d8d4cc',shirt:'#3a78b8',pants:'#5a4a5c',style:'bun'},Vendor:{skin:'#b98a64',hair:'#1f1c26',shirt:'#f4ecdc',pants:'#3a3f46',style:'spiky'}};
+const legG=new THREE.CylinderGeometry(.1,.11,.38,10),bodyG=new THREE.CylinderGeometry(.27,.36,.6,18),armG=new THREE.CylinderGeometry(.075,.085,.4,8),hairG=new THREE.SphereGeometry(.545,26,16,0,Math.PI*2,0,1.95),coneG=new THREE.ConeGeometry(.12,.3,8);
+const ringA=new THREE.TorusGeometry(.336,.03,6,28),ringB=new THREE.TorusGeometry(.316,.03,6,28);
+const P=(geo,m,x,y,z,p,sx,sy,sz)=>{const k=add(geo,m,x,y,z,p);if(sx)k.scale.set(sx,sy??sx,sz??sx);return k};
+const people=[];
+function kid(n,x,y,z,face,parent=S){const o=KD[n],g=new THREE.Group();
+ for(const s of[-1,1]){P(legG,o.pants,s*.13,.2,0,g);P(sph,'#3b3340',s*.13,.05,.05,g,.12,.08,.17)}
+ P(bodyG,o.shirt,0,.68,0,g);
+ if(o.stripes){P(ringA,'#ffffff',0,.56,0,g).rotation.x=Math.PI/2;P(ringB,'#ffffff',0,.7,0,g).rotation.x=Math.PI/2}
+ const arms=[];for(const s of[-1,1]){const a=new THREE.Group();a.position.set(s*.3,.92,0);a.rotation.z=s*.32;g.add(a);P(armG,o.shirt,0,-.2,0,a);P(sph,o.skin,0,-.42,0,a,.095);arms.push(a)}
+ const h=new THREE.Group();h.position.y=1.36;g.add(h);
+ P(sph,o.skin,0,0,0,h,.5,.47,.47);P(hairG,o.hair,0,.03,-.02,h).rotation.x=-.55;
+ for(const s of[-1,1]){P(sph,'#2a2230',s*.17,-.03,.44,h,.07,.095,.05);P(sph,'#ffffff',s*.17+.025,.01,.47,h,.022);P(sph,'#f4a0a6',s*.27,-.15,.39,h,.085,.05,.03)}
+ P(sph,'#9b4a4a',0,-.17,.455,h,.035,.02,.02);
+ if(o.style=='bun')P(sph,o.hair,0,.5,-.14,h,.2);
+ if(o.style=='pony')P(sph,o.hair,0,.02,-.56,h,.16,.3,.16);
+ if(o.style=='spiky')for(let i=0;i<5;i++){const c=P(coneG,o.hair,(i-2)*.13,.5,-.05,h);c.rotation.set(-.3,0,(2-i)*.25)}
+ const an=new THREE.Object3D();an.position.y=2.25;g.add(an);
+ g.userData={h,arms,an,i:people.length};g.position.set(x,y,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
+function bonsai(x,y,z,face,parent=S){const g=new THREE.Group(),bk='#1f1a1c',tn='#b8743a';
+ P(sph,bk,0,.58,0,g,.32,.31,.52);
+ for(const s of[-1,1])P(sph,tn,s*.1,.66,.4,g,.1,.13,.07);
+ for(const [a,b] of[[-.17,.3],[.17,.3],[-.17,-.3],[.17,-.3]]){P(legG,bk,a,.3,b,g,.85,.9,.85);P(legG,tn,a,.1,b,g,.88,.45,.88);P(sph,tn,a,.04,b+.05,g,.1,.06,.13)}
+ const h=new THREE.Group();h.position.set(0,1,.42);g.add(h);
+ P(sph,bk,0,0,0,h,.34,.31,.31);P(sph,tn,0,-.1,.22,h,.18,.13,.17);P(sph,'#141012',0,-.05,.38,h,.075,.055,.05);
+ for(const s of[-1,1]){P(sph,tn,s*.11,.11,.26,h,.045,.035,.03);P(sph,'#3a2418',s*.11,.03,.27,h,.05,.055,.035);P(sph,'#ffffff',s*.11+.015,.05,.3,h,.014);P(sph,tn,s*.16,-.12,.19,h,.08,.07,.06);P(sph,bk,s*.31,-.07,.02,h,.08,.21,.15).rotation.set(0,0,s*.28)}
+ const tail=P(new THREE.CylinderGeometry(.04,.06,.4,8),bk,0,.68,-.56,g);tail.rotation.x=-.9;
+ const an=new THREE.Object3D();an.position.y=1.75;g.add(an);
+ g.userData={h,an,tail,dog:1,i:people.length};g.position.set(x,y,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
+
+const groups=[0,1,2,3,4].map(()=>{const g=new THREE.Group();S.add(g);return g});
+const N=Math.PI,E_=N/2,W_=-N/2;
+const vendor=(x,z,f,p,hat='#ffffff')=>{const g=kid('Vendor',x,0,z,f,p);g.scale.setScalar(1.3);add(new THREE.CylinderGeometry(.42,.38,.32,14),M(hat),0,.5,0,g.userData.h);return g};
+function hold(k,i,obj,lift=1.1){const a=k.userData.arms[i];a.rotation.x=-lift;a.rotation.z=i?.12:-.12;obj.position.set(0,-.5,.02);obj.rotation.x=lift;a.add(obj);return obj}
+const bun=()=>{const g=new THREE.Group();add(sph,M('#d9a560'),0,0,0,g,false).scale.set(.17,.12,.17);for(let i=0;i<5;i++)add(sph,M('#f4ecdc'),rr(-.08,.08),.1,rr(-.08,.08),g,false).scale.setScalar(.018);return g};
+const tofu=()=>{const g=new THREE.Group();rod(V(0,-.1,0),V(0,.45,0),.015,M('#d9c08a'),g);for(let i=0;i<3;i++)box(.13,.13,.13,M('#d99a3a'),0,.05+i*.14,0,g,false);return g};
+const cup=()=>teaCup(new THREE.Group(),0,-.1,0,.9).parent;
+const bowl=()=>{const g=new THREE.Group();add(new THREE.SphereGeometry(.3,16,8,0,Math.PI*2,Math.PI/2,Math.PI/2),M('#f4ecdc'),0,.25,0,g,false);add(sph,M('#f6f8fa'),0,.27,0,g,false).scale.set(.26,.18,.26);for(let i=0;i<9;i++)box(.09,.09,.09,M('#f2a020'),rr(-.15,.15),.4+rr(0,.06),rr(-.15,.15),g,false);return g};
+/* 1. at the gate */
+const k0={Mika:kid('Mika',-1.6,0,5.6,.35,groups[0]),Jun:kid('Jun',.4,0,5,-.25,groups[0]),Rosa:kid('Rosa',2.4,0,5.7,N-.3,groups[0]),Bonsai:bonsai(1,0,7.2,.2,groups[0])};
+k0.Mika.userData.arms[1].rotation.z=2.5;k0.Rosa.userData.arms[0].rotation.z=-2.4;
+/* 2. pepper buns */
+const pepZ=stallZ('pepper');
+const k1={Jun:kid('Jun',3.5,0,pepZ+.5,W_+.2,groups[1]),Rosa:kid('Rosa',4.3,0,pepZ-1.5,W_-.4,groups[1]),Mika:kid('Mika',5.4,0,pepZ+1.4,W_+.6,groups[1]),Bonsai:bonsai(3.9,0,pepZ-.6,W_,groups[1])};
+hold(k1.Jun,1,bun());hold(k1.Rosa,0,bun());vendor(.4,pepZ,E_,groups[1]);
+/* 3. stinky tofu and oyster omelettes */
+const sz=stallZ('stinky'),oz=FEAT.oyster;
+const k2={Jun:kid('Jun',-3.3,0,sz+.6,E_-.5,groups[2]),Mika:kid('Mika',-4.7,0,sz-1.4,E_+.5,groups[2]),Rosa:kid('Rosa',-5.2,0,oz+1.6,faceTo(-5.2,oz+1.6,-6.3,oz),groups[2]),Bonsai:bonsai(-4,0,sz-2.8,E_+.3,groups[2])};
+hold(k2.Jun,0,tofu(),.9);k2.Mika.userData.arms[1].rotation.set(-2.2,0,.5);
+vendor(-.4,sz,W_,groups[2]);vendor(-7.25,oz-.6,E_,groups[2],'#e0a33a');
+/* 4. bubble tea and the ring toss */
+const bz=FEAT.bubble,gz=stallZ('game');
+const k3={Rosa:kid('Rosa',5,0,bz+.4,E_-.2,groups[3]),Mika:kid('Mika',4.5,0,bz-2.2,W_+.9,groups[3]),Jun:kid('Jun',3.4,0,gz+.4,W_,groups[3]),Bonsai:bonsai(4.6,0,gz+1.6,W_+.5,groups[3])};
+hold(k3.Rosa,1,cup());hold(k3.Mika,0,cup());k3.Jun.userData.arms[1].rotation.set(-2.2,0,.2);
+vendor(7.3,bz-.4,W_,groups[3],'#c8352e');vendor(.3,gz,E_,groups[3],'#d94f8a');
+const ring=add(new THREE.TorusGeometry(.2,.035,8,20),M('#ffd27a'),0,0,0,groups[3],false);
+/* 5. mango ice on the Rainbow Bridge */
+const onDeck=(t,off)=>{const p=bridgeCurve.getPointAt(t),tg=bridgeCurve.getTangentAt(t),l=Math.hypot(tg.x,tg.z);return V(p.x+tg.z/l*off,p.y,p.z-tg.x/l*off)};
+const camB=onDeck(.74,0),dk=[onDeck(.47,-.9),onDeck(.5,.6),onDeck(.53,-.4),onDeck(.52,1.4)];
+const fB=p=>faceTo(p.x,p.z,camB.x,camB.z);
+const k4={Mika:kid('Mika',dk[0].x,dk[0].y,dk[0].z,fB(dk[0]),groups[4]),Rosa:kid('Rosa',dk[1].x,dk[1].y,dk[1].z,fB(dk[1]),groups[4]),Jun:kid('Jun',dk[2].x,dk[2].y,dk[2].z,fB(dk[2])+.4,groups[4]),Bonsai:bonsai(dk[3].x,dk[3].y,dk[3].z,fB(dk[3]),groups[4])};
+hold(k4.Rosa,1,bowl(),1);k4.Mika.userData.arms[0].rotation.z=-2.5;k4.Jun.userData.arms[1].rotation.z=2.4;
+
+/* bubbles */
+const B=[[0,0,'Mika',k0.Mika,'So many lights!',.36],[0,.32,'Jun',k0.Jun,'I smell something yummy!',.66],[0,.62,'Bonsai',k0.Bonsai,'Woof!'],
+ [1,0,'Jun',k1.Jun,'Hot, hot, hot!',.36],[1,.32,'Rosa',k1.Rosa,'So juicy inside!',.66],[1,.62,'Bonsai',k1.Bonsai,'Sniff sniff...'],
+ [2,0,'Mika',k2.Mika,"Ew! What's that smell?",.36],[2,.32,'Jun',k2.Jun,"It's stinky tofu! Try it!",.66],[2,.62,'Mika',k2.Mika,"...Hey, it's good!"],
+ [3,0,'Rosa',k3.Rosa,'Chewy pearls!',.36],[3,.32,'Jun',k3.Jun,'One more try!',.66],[3,.62,'Bonsai',k3.Bonsai,'Woof woof!'],
+ [4,0,'Rosa',k4.Rosa,'Mango ice!',.2],[4,.14,'Mika',k4.Mika,'Look, the bridge is glowing!',.34],[4,.28,'Bonsai',k4.Bonsai,'Awoo!',.44]];
+const layer=$('#bubs');
+const bubs=B.map(([ch,from,name,obj,text,to=.96])=>{const d=document.createElement('div');d.className='bub';d.innerHTML='<b></b><i></i>';d.firstChild.textContent=text;d.lastChild.textContent=name;layer.appendChild(d);return{ch,from,to,obj,d,on:false}});
+
+/* camera path */
+const kidsB=dk[0].clone().add(dk[1]).add(dk[2]).multiplyScalar(1/3);
+const C=[
+ v=>({p:V(-3,3.3,18).lerp(V(-2.4,3.1,15.5),sm(v)),t:mult>1?V(.4,2.4,5.4):V(2,4.6,-3)}),
+ v=>({p:V(5.3,3.1,pepZ+7.4).lerp(V(5.3,2.9,pepZ+6),v),t:mult>1?V(4.3,1.7,pepZ-.3):V(2.6,2.2,pepZ-1)}),
+ v=>({p:V(-5.4,3.2,sz+9.5).lerp(V(-5.4,3,sz+7.6),v),t:mult>1?V(-4.6,1.6,sz-2.2):V(-4,2.2,sz-3.4)}),
+ v=>({p:V(5.6,3.3,bz+9.4).lerp(V(5.6,3.1,bz+7.6),v),t:mult>1?V(4.5,1.6,bz-2.4):V(4.2,2.2,bz-3.6)}),
+ v=>{const w=sm(v),a=(1-w)**2,b=2*w*(1-w),c=w*w,p0=V(camB.x,camB.y+2.8,camB.z),p2=V(44,48,122),p1=V(10,20,92);return{p:p0.multiplyScalar(a).addScaledVector(p1,b).addScaledVector(p2,c),t:V(kidsB.x,kidsB.y+(mult>1?.9:1.6),kidsB.z).lerp(V(18,14,-120),w)}}
+];
+const HOP=[0,1,2,2,6];
+const PV=[0,0,V(0,13,-22),V(0,13,-58),V(0,48,-10)];
+function pose(s){const n=C.length,x=Math.min(s*n,n-1e-6),k=Math.floor(x),u=x-k;if(k>0&&u<.25){const a=C[k-1](1),b=C[k](0),w=sm(u/.25);const c=PV[k],p=c?a.p.multiplyScalar((1-w)**2).addScaledVector(c,2*w*(1-w)).addScaledVector(b.p,w*w):a.p.lerp(b.p,w);p.y+=Math.sin(w*Math.PI)*HOP[k];return{p,t:a.t.lerp(b.t,w),k,v:-1}}const v=k?(u-.25)/.75:u,r=C[k](v);r.k=k;r.v=v;return r}
+
+/* a warm Taipei night all the way through */
+skyU.top.value.set('#080c26');skyU.bot.value.set('#3a2850');skyU.glow.value=0;S.fog.color.set('#2a2040').convertSRGBToLinear();S.fog.near=120;S.fog.far=900;
+hemi.color.set('#8a86c0').convertSRGBToLinear();hemi.groundColor.set('#3a2a30').convertSRGBToLinear();hemi.intensity=.62;
+sun.color.set('#9fb0e0').convertSRGBToLinear();sun.intensity=.32;const moonDir=V(-.35,.85,.4).normalize();
+{const g=new THREE.BufferGeometry(),sp=[];for(let i=0;i<260;i++){const a=rnd()*6.283,e=Math.asin(rr(.25,1));sp.push(Math.cos(a)*Math.cos(e)*1800,Math.sin(e)*1800,Math.sin(a)*Math.cos(e)*1800)}g.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));var stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:.5,fog:false,depthWrite:false}));S.add(stars)}
+function light(tgt){sun.target.position.copy(tgt);sun.position.copy(tgt).addScaledVector(moonDir,200)}
+
+/* page wiring */
+const story=$('#story'),secs=[...document.querySelectorAll('.sec')],navA=[...document.querySelectorAll('nav a[data-k]')],dots=[...document.querySelectorAll('#dots button')],bar=$('#bar'),pb=$('#play');
+const span=()=>story.offsetHeight-innerHeight;
+const prog=()=>cl(-story.getBoundingClientRect().top/span());
+const goK=k=>scrollTo({top:story.offsetTop+span()*(k+.32)/5,behavior:reduce?'auto':'smooth'});
+dots.forEach(b=>b.onclick=()=>{stop();goK(+b.dataset.k)});
+navA.forEach(a=>a.onclick=e=>{e.preventDefault();stop();goK(+a.dataset.k);history.replaceState(null,'',a.getAttribute('href'))});
+let auto=false,ay=0;
+function stop(){if(!auto)return;auto=false;pb.setAttribute('aria-pressed','false');pb.lastChild.textContent='Play the day';$('#pi').setAttribute('d','M4 2l10 6-10 6z')}
+pb.onclick=()=>{if(auto)return stop();startMusic();if(prog()>.995)scrollTo({top:story.offsetTop,behavior:'instant'});auto=true;ay=scrollY;pb.setAttribute('aria-pressed','true');pb.lastChild.textContent='Pause';$('#pi').setAttribute('d','M3 2h3.5v12H3zM9.5 2H13v12H9.5z')};
+for(const ev of['wheel','touchstart','keydown'])addEventListener(ev,e=>{if(auto&&!$('#bar').contains(e.target))stop()},{passive:true});
+
+let mult=1,W=1,H_=1;
+function size(){W=innerWidth;H_=innerHeight;R.setSize(W,H_,false);cam.aspect=W/H_;cam.fov=cam.aspect<.9?56:45;mult=cam.aspect<.9?1+(.9-cam.aspect)*.8:1;if(cam.aspect<.9){const d=H_*.14;cam.setViewOffset(W,H_+2*d,0,0,W,H_)}else{const d=Math.min(W*.12,220);cam.setViewOffset(W+2*d,H_,0,0,W,H_)}cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+/* keep the pulled-back portrait camera out of buildings and out of the ground */
+const blockers=[];S.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry.type=='BoxGeometry'){o.geometry.computeBoundingBox();const z=o.geometry.boundingBox.getSize(V());if(Math.max(z.x,z.y,z.z)>2.5&&[z.x,z.y,z.z].filter(n=>n>1).length>1)blockers.push(o)}});
+const ray=new THREE.Raycaster(),rd=V();
+function unblock(from,to){rd.copy(to).sub(from);const L=rd.length();if(L<.01)return;rd.divideScalar(L);ray.set(from,rd);ray.far=L+.6;const h=ray.intersectObjects(blockers,false)[0];if(h)to.copy(from).addScaledVector(rd,Math.max(0,h.distance-.6))}
+const cp=V(),ct=V(),tmp=V(),tp=V(),tt=V();let first=true,last=performance.now(),time=0,curK=-1;
+/* only fixed things block the camera */
+for(let i=blockers.length-1;i>=0;i--)if(blockers[i].parent!==S)blockers.splice(i,1);
+const ringFrom=V(),ringTo=V(2,1.5,gz);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)time+=dt;
+ if(auto){ay+=span()/42*dt;scrollTo({top:ay,behavior:'instant'});if(prog()>=.999)stop()}
+ const s=prog(),pz=pose(s);
+ tp.copy(pz.p).sub(pz.t).multiplyScalar(mult).add(pz.t);tt.copy(pz.t);if(mult>1)unblock(pz.p,tp);
+ if(tp.y<1.3)tp.y=1.3;
+ if(first||reduce){cp.copy(tp);ct.copy(tt);first=false}else{const f=1-Math.exp(-dt*7);cp.lerp(tp,f);ct.lerp(tt,f)}
+ cam.position.copy(cp);cam.lookAt(ct);sky.position.copy(cp);stars.position.copy(cp);
+ const vis=(chs)=>chs.includes(pz.k)||(pz.v<0&&chs.includes(pz.k-1));
+ groups.forEach((g,i)=>g.visible=vis([i]));
+ light(ct);
+ for(const p of puffs){const u=(time*.25+p.userData.ph)%1;p.position.set(-2.6+Math.sin(u*9+p.userData.ph*6)*.3,1.6+u*2.6,stallZ('stinky')+Math.cos(u*7)*.3);p.scale.setScalar(.15+u*.35);p.material.opacity=.35*(1-u)}
+ for(const g of glints){g.material.opacity=.25+.25*Math.sin(time*2.5+g.userData.ph)}
+ {const u=(time*.6)%1;k3.Jun.userData.arms[1].getWorldPosition(ringFrom);ring.position.copy(ringFrom).lerp(ringTo,u);ring.position.y+=Math.sin(u*Math.PI)*1.2;ring.rotation.x=Math.PI/2+u*6;ring.visible=u<.95}
+ for(const [k,b] of[[k0,6],[k1,5],[k3,5]])k.Bonsai.position.y=Math.max(0,Math.sin(time*b))*.12;
+ k4.Bonsai.position.y=dk[3].y+Math.max(0,Math.sin(time*5))*.12;
+ for(const g of people){const u=g.userData;u.h.rotation.z=Math.sin(time*1.8+u.i)*.07;if(u.dog)u.tail.position.x=Math.sin(time*14)*.07}
+ archM.emissiveIntensity=.8+.2*Math.sin(time*1.5);
+ R.render(S,cam);
+ for(const b of bubs){let show=pz.k===b.ch&&pz.v>=b.from&&pz.v<=b.to;if(show){b.obj.userData.an.getWorldPosition(tmp).project(cam);const x=(tmp.x+1)/2*W,y=(1-tmp.y)/2*H_;show=tmp.z<1&&x>30&&x<W-30&&y>60&&y<H_-20;if(show)b.d.style.transform=`translate(${x|0}px,${y|0}px) translate(-50%,-100%)`}if(show!==b.on){b.d.classList.toggle('on',show);b.on=show}}
+ const k=Math.min(Math.floor(s*5+.12),4);if(k!==curK){secs.forEach((e,i)=>e.classList.toggle('on',i===k));navA.forEach((a,i)=>a.classList.toggle('cur',i===k));dots.forEach((d,i)=>d.classList.toggle('cur',i===k));curK=k}
+ bar.classList.toggle('off',story.getBoundingClientRect().bottom<H_*.6);
+ requestAnimationFrame(frame)}
+window.__d={pose,get mult(){return mult},blockers,unblock,H};
+requestAnimationFrame(t=>{frame(t);$('#load').remove()});
+}
+}
+</script>
+</body>
+</html>
