@@ -184,6 +184,7 @@ const STOPS=[
   ['PAX West','Seattle, Washington','Visit','#7a3fd0',0,'../pax-west/'],
   ['PAX Unplugged','Philadelphia, Pennsylvania','Visit','#2f7a5a',0,'../pax-unplugged/'],
   ['Gen Con','Indianapolis, Indiana','Visit','#3a5fae',0,'../gen-con/'],
+  ['CES','Las Vegas, Nevada','Visit','#c8306a',0,'../ces/'],
   ['All landmarks','See the whole collection','Back to home','#1f2a33',0,'../']
 ];
 $('#cards').innerHTML=STOPS.map(([n,p,t,c,h,href])=>`<${href?`a href="${href}"`:'div'} class="card${h?' here':''}" style="background:${c}"><h3>${n}</h3><p>${p}</p><em>${t}</em></${href?'a':'div'}>`).join('');
