@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Up Mount Sinai before dawn · Little Landmarks</title>
+<meta name="description" content="A cozy, scroll-driven 3D climb of Mount Sinai in Egypt: a 2 AM camel ride by starlight with a Bedouin guide, the stone steps from Elijah's Basin, and sunrise at the summit, with Clark and Bonsai the pup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#dfeaf0;--ink:#1f2a33;--deep:#3b2a5a;--moss:#4e7a3a;--teal:#3bb3a6;--gold:#eea33a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#bubs{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:1;font:700 20px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(20,40,60,.4);background:linear-gradient(#7fb0e0,#dfeaf0)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:16px;padding:12px max(16px,4vw)}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px/1 Fredoka,sans-serif;color:#fff;text-decoration:none;text-shadow:0 2px 0 rgba(40,70,100,.35),0 4px 14px rgba(20,40,60,.3)}
+.brand svg{width:28px;height:28px;filter:drop-shadow(0 2px 3px rgba(20,40,60,.35))}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 13px;border-radius:999px;background:rgba(20,45,70,.32);white-space:nowrap}
+nav a:hover,nav a.cur{background:#fff;color:var(--ink)}
+nav a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:900px){nav{display:none}}
+
+#story{position:relative;z-index:3}
+.sec{height:170vh}
+.copy{position:sticky;top:86px;margin:0 max(16px,5vw);max-width:460px;transition:opacity .45s}
+.sec:not(.on) .copy{opacity:0}
+h1,h2{font:700 clamp(38px,6vw,52px)/1.05 Fredoka,sans-serif;margin:0 0 14px}
+.copy h1,.copy h2{color:#fff;text-shadow:0 3px 0 rgba(40,70,100,.35),0 10px 30px rgba(20,40,60,.35)}
+.copy p{background:rgba(255,255,255,.94);border-radius:18px;padding:14px 18px;margin:0;font-size:16.5px;box-shadow:0 10px 30px rgba(20,40,60,.18)}
+.sub{font:600 clamp(18px,2.4vw,22px)/1.3 Fredoka,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(20,40,60,.45);margin:-4px 0 16px}
+.w{display:inline-block;white-space:nowrap}
+.w span{display:inline-block}
+.on .pop .w span{animation:pop .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes pop{from{transform:translateY(.45em) scale(.3);opacity:0}}
+
+.bub{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;transition:opacity .35s}
+.bub.on{opacity:1}
+.bub b{position:relative;background:#fff;color:var(--ink);font:800 15px/1.2 Nunito,sans-serif;padding:9px 15px;border-radius:999px;box-shadow:0 6px 18px rgba(20,40,60,.22);white-space:nowrap}
+.bub b::after{content:"";position:absolute;left:50%;bottom:-5px;width:12px;height:12px;background:#fff;border-radius:2px;transform:translateX(-50%) rotate(45deg)}
+.bub i{font:800 13px Nunito,sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 8px 26px rgba(20,40,60,.25);transition:opacity .3s,transform .3s}
+#bar.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+#play{white-space:nowrap;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--gold);color:#2a1d08;font:800 15px Nunito,sans-serif;cursor:pointer}
+#play svg{width:16px;height:16px}
+#music{width:44px;height:44px;border:0;border-radius:50%;background:#e8eef2;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#music svg{width:20px;height:20px}
+#music[aria-pressed=true]{background:var(--teal);color:#fff}
+#music[aria-pressed=false] .on,#music[aria-pressed=true] .off{display:none}
+.dots{display:flex;gap:2px}
+.dots button{width:28px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#c7d3dc;transition:background .2s,transform .2s}
+.dots button.cur::before{background:var(--teal);transform:scale(1.35)}
+@media(max-width:380px){#bar{gap:4px;padding:5px 6px 5px 5px}#play{padding:0 12px 0 10px;gap:6px}.dots button{width:20px}}
+
+.band{position:relative;z-index:4;padding:clamp(48px,7vw,96px) max(16px,5vw)}
+.wrap{max-width:1240px;margin:0 auto}
+.facts{background:var(--deep);color:#fff}
+.facts h2,.next h2{font-size:clamp(34px,5vw,48px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 32px;margin:28px 0 40px}
+.figs strong{display:block;font:700 clamp(48px,7vw,72px)/1 Fredoka,sans-serif;color:#fff}
+.figs strong::after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--gold);margin-top:12px}
+.figs span{display:block;margin-top:10px;font-weight:700;max-width:30ch}
+.route{display:flex;flex-wrap:wrap;gap:10px;align-items:center;list-style:none;margin:0 0 28px;padding:0}
+.route li{background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800}
+.route li.leg{background:none;color:#bfe6e0;padding:0 4px;font-weight:800}
+.note{max-width:72ch;margin:0 0 14px;font-size:16px}
+.note a{color:#fff}
+.next{background:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:24px}
+.card{text-decoration:none;border-radius:22px;padding:22px 20px 20px;min-height:200px;display:flex;flex-direction:column;color:#fff}
+.card h3{font:700 26px/1.1 Fredoka,sans-serif;margin:0 0 8px}
+.card p{margin:0 0 16px;font-size:16px}
+.card em{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.22)}
+.card.here{outline:4px solid var(--gold);outline-offset:-4px}
+.card.here em{background:var(--gold);color:#2a1d08}
+footer{position:relative;z-index:4;background:#1f2a33;color:#dfe8ee;padding:28px max(16px,5vw) 96px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{font:700 18px Fredoka,sans-serif;color:#fff}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.on .pop .w span{animation:none}.bub,.copy{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D illustration of Mount Sinai at night and at sunrise, with the camel path, the stone steps, St Catherine's Monastery and the summit chapel"></canvas>
+<div id="load">Saddling the camel…</div>
+<div id="bubs" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><ellipse cx="16" cy="11" rx="12" ry="3.2" fill="#eea33a"/><path d="M6 13h20l-3 3H9z" fill="#fff"/><path d="M14 16l-4 14M18 16l4 14M16 16v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Little Landmarks</a>
+  <nav aria-label="Chapters">
+    <a href="#start" data-k="0">2 AM</a><a href="#camel" data-k="1">Camel ride</a><a href="#steps" data-k="2">The steps</a><a href="#sunrise" data-k="3">Sunrise</a><a href="#moses" data-k="4">Moses</a><a href="#facts">Facts</a>
+  </nav>
+</header>
+
+<main id="story">
+  <section class="sec on" id="start">
+    <div class="copy">
+      <h1 class="pop">Up Mount Sinai before dawn</h1>
+      <div class="sub">Clark, Bonsai the pup, a camel, and a long climb to the sunrise</div>
+      <p>Two in the morning in the Sinai desert, Egypt. At the foot of the mountain, near the old walls of St Catherine's Monastery, Clark and Bonsai meet their Bedouin guide and his camel. The plan: reach the top, 2,285 meters up, before the sun does. Scroll, or press play.</p>
+    </div>
+  </section>
+  <section class="sec" id="camel">
+    <div class="copy">
+      <h2 class="pop">Riding by starlight</h2>
+      <p>No flashlights and no moon, only faint stars. The camel climbs the winding path in the dark while the guide walks alongside, calling out commands. The camel understands every one: a big step here, a little left there, right around the rocks. Totally amazing.</p>
+    </div>
+  </section>
+  <section class="sec" id="steps">
+    <div class="copy">
+      <h2 class="pop">The stone steps</h2>
+      <p>The camel path ends at Elijah's Basin, where an old cypress tree grows. The camels stop here. The last part is on foot: about 750 rough stone steps, like a staircase up the mountain. Behind the peaks, the sky is starting to turn blue.</p>
+    </div>
+  </section>
+  <section class="sec" id="sunrise">
+    <div class="copy">
+      <h2 class="pop">Sunrise at the summit</h2>
+      <p>At the top, everyone waits on the rocks, wrapped in blankets against the cold. Then a line of gold breaks over the mountains, and the whole range glows pink and red. It is exhilarating.</p>
+    </div>
+  </section>
+  <section class="sec" id="moses">
+    <div class="copy">
+      <h2 class="pop">The mountain of Moses</h2>
+      <p>By tradition, this is where Moses received the Ten Commandments. A small chapel, built in 1934, stands on the summit. Far below, St Catherine's Monastery, from the 6th century, is one of the oldest working monasteries in the world.</p>
+    </div>
+  </section>
+</main>
+
+<section class="band facts" id="facts">
+  <div class="wrap">
+    <h2>Mount Sinai in numbers</h2>
+    <div class="figs">
+      <div><strong>2,285 m</strong><span>the height of the summit, about 7,500 feet</span></div>
+      <div><strong>2 AM</strong><span>about when many climbers set out, to reach the top by sunrise</span></div>
+      <div><strong>750</strong><span>stone steps from Elijah's Basin to the summit</span></div>
+      <div><strong>3,750</strong><span>steps on the Steps of Repentance, the steeper route with no camel path</span></div>
+    </div>
+    <ol class="route" aria-label="The route in this story">
+      <li>The monastery</li><li class="leg">camel →</li><li>Camel path</li><li class="leg">→</li><li>Elijah's Basin</li><li class="leg">750 steps →</li><li>The summit</li>
+    </ol>
+    <p class="note">St Catherine's Monastery was built in the 6th century, in the time of the emperor Justinian. Since 2002 the monastery and the mountains around it, Mount Sinai included, have been a UNESCO World Heritage Site.</p>
+    <p class="note">Facts are from Wikipedia, UNESCO, Lonely Planet and the monastery's own site. Clark is real, and Bonsai, his childhood dog, comes along in spirit. The guide is made up, and the scene is an illustration, not a map and not to scale.</p>
+  </div>
+</section>
+
+<section class="band next" id="next">
+  <div class="wrap">
+    <h2>More little landmarks</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b><a href="../" style="text-decoration:none">Little Landmarks</a></b><span>Scenes are illustrations, not to scale. Music by <a href="https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=604528">Alexandr Kazantsev</a> from <a href="https://pixabay.com//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=604528">Pixabay</a>.</span></div>
+</footer>
+
+<div id="bar">
+  <button id="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="pi" d="M4 2l10 6-10 6z" fill="currentColor"/></svg><span>Play the day</span></button>
+  <button id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const STOPS=[
+  ['Space Needle','Seattle, Washington','Visit','#2f8f86',0,'../space-needle/'],
+  ['Pike Place Market','Seattle, Washington','Visit','#c8352e',0,'../pike-place/'],
+  ['City University of Seattle','Seattle, Washington','Visit','#002d5c',0,'../cityu-seattle/'],
+  ['Snoqualmie Falls','Snoqualmie, Washington','Visit','#2f7fa8',0,'../snoqualmie-falls/'],
+  ['McCormick Park','Duvall, Washington','Visit','#b8632f',0,'../mccormick-park/'],
+  ['Bonifacio Monument','Caloocan, Philippines','Visit','#0038a8',0,'../bonifacio-monument/'],
+  ['Mount Sinai','South Sinai, Egypt','You are here','#6a4c93',1],
+  ['All landmarks','See the whole collection','Back to home','#1f2a33',0,'../']
+];
+$('#cards').innerHTML=STOPS.map(([n,p,t,c,h,href])=>`<${href?`a href="${href}"`:'div'} class="card${h?' here':''}" style="background:${c}"><h3>${n}</h3><p>${p}</p><em>${t}</em></${href?'a':'div'}>`).join('');
+const CH=['2 AM','Riding by starlight','The stone steps','Sunrise','The mountain of Moses'];
+$('#dots').innerHTML=CH.map((n,i)=>`<button data-k="${i}" aria-label="Go to ${n}"></button>`).join('');
+document.querySelectorAll('.pop').forEach(h=>{const t=h.textContent;let i=0;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ')});
+
+/* music: starts only on a click */
+const mb=$('#music'),au=new Audio('../audio/morning-stroll.mp3');au.loop=true;au.volume=.45;au.preload='none';
+const pref=()=>{try{return localStorage.getItem('ll-music')}catch(e){return null}};
+function music(on){if(on)au.play().then(()=>mb.setAttribute('aria-pressed','true'),()=>mb.setAttribute('aria-pressed','false'));else{au.pause();mb.setAttribute('aria-pressed','false')}try{localStorage.setItem('ll-music',on?'on':'off')}catch(e){}}
+mb.onclick=()=>music(au.paused);
+window.startMusic=()=>{if(au.paused&&pref()!=='off')music(true)};
+
+if(!window.THREE){$('#load').textContent='The 3D scene could not load. The story text still works.'}
+else try{init()}catch(err){$('#load').textContent='The 3D scene hit a problem: '+err.message}
+
+
+function init(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+const sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));
+let seed=7;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rr=(a,b)=>a+rnd()*(b-a),pick=a=>a[Math.floor(rnd()*a.length)];
+const faceTo=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z);
+
+const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();
+S.fog=new THREE.Fog(lin('#dfeaf0'),220,1700);
+const cam=new THREE.PerspectiveCamera(45,1,.2,5000);
+
+const mc={};
+const M=(h,o)=>{const k=h+(o?JSON.stringify(o):'');return mc[k]||(mc[k]=new THREE.MeshStandardMaterial(Object.assign({color:lin(h),roughness:.85},o||{})))};
+function add(g,m,x=0,y=0,z=0,p=S,sh=true){const o=new THREE.Mesh(g,typeof m=='string'?M(m):m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o}
+const box=(w,h,d,m,x,y,z,p,sh)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p,sh);
+const wb=(x0,x1,y0,y1,z0,z1,m,sh,p)=>box(x1-x0,y1-y0,z1-z0,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,p,sh);
+const sph=new THREE.SphereGeometry(1,20,14);
+const DS=THREE.DoubleSide;
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+const plane=(w,h,m,x,y,z,ry=0,p=S)=>{const o=add(new THREE.PlaneGeometry(w,h),m,x,y,z,p,false);o.rotation.y=ry;return o};
+function rod(a,b,r,m,p=S){const d=b.clone().sub(a),len=d.length();const c=add(new THREE.CylinderGeometry(r,r,len,10),m,0,0,0,p);c.position.copy(a).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return c}
+
+/* sky and light */
+const skyU={top:{value:new THREE.Color('#7fb0e0')},bot:{value:new THREE.Color('#dfeaf0')},sun:{value:V(-.5,.75,-.45)},glow:{value:1}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2200,32,16),new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top,bot,sun;uniform float glow;varying vec3 vP;void main(){float h=clamp(vP.y,0.,1.);vec3 c=mix(bot,top,pow(h,.55));float s=max(dot(vP,normalize(sun)),0.);c+=vec3(1.,.8,.55)*(pow(s,10.)*.45+pow(s,500.)*1.3)*glow;gl_FragColor=vec4(c,1.);}'}));
+S.add(sky);
+const hemi=new THREE.HemisphereLight(lin('#e8f1ff'),lin('#6f7a5c'),.7);S.add(hemi);
+const sun=new THREE.DirectionalLight(lin('#fff1dc'),.95);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:700});sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;
+S.add(sun,sun.target);
+
+/* the high mountains of south Sinai: the summit at the centre, the camel path up the north-east flank, the monastery in the valley below */
+const PK=[[0,0,64,70],[-110,-50,50,55],[100,-90,56,60],[-80,120,40,50],[170,30,44,60],[-180,-140,56,70],[30,-190,60,60],[230,-170,50,70],[-230,60,48,70],[140,210,34,60],[-150,240,38,70],[290,10,36,70],[-20,-330,70,90],[360,-80,60,90],[-340,-20,66,90],[60,360,44,90],[300,300,50,90],[-320,300,52,90],[520,120,80,120],[480,-300,90,120],[-500,-300,90,130],[-80,-560,100,140]];
+const A0=1.05;
+function Hraw(x,z){let h=0;for(const [px,pz,ph,w] of PK){const d2=((x-px)**2+(z-pz)**2)/(w*w);if(d2<9)h+=ph*Math.exp(-d2)}
+ const crag=cl(h/30);
+ return h+crag*(1.6*Math.sin(x*.13+Math.sin(z*.09)*2)*Math.cos(z*.11+.5)+.9*Math.sin(x*.29-z*.23+1.3)+.5*Math.sin(x*.61+z*.47))}
+const HS=Hraw(0,0),EBX=Math.cos(A0)*40,EBZ=Math.sin(A0)*40,HE=Hraw(EBX,EBZ);
+function H(x,z){let h=Hraw(x,z);const ds=Math.hypot(x,z);if(ds<11)h+=(HS-h)*sm(cl((11-ds)/5));const de=Math.hypot(x-EBX,z-EBZ);if(de<7)h+=(HE-h)*sm(cl((7-de)/4));return h}
+const tc=new THREE.Color(),tc2=new THREE.Color();
+function terrain(size,seg,cut,shadow){const g=new THREE.PlaneGeometry(size,size,seg,seg);g.rotateX(-Math.PI/2);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);let h=H(x,z);if(cut&&Math.abs(x)<cut&&Math.abs(z)<cut)h-=6;p.setY(i,h)}
+ g.computeVertexNormals();const nr=g.attributes.normal,col=new Float32Array(p.count*3);
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),h=p.getY(i),ny=nr.getY(i),n=.5+.5*Math.sin(x*.37+z*.29)*Math.sin(x*.11-z*.17);
+  tc.set('#d6b083').lerp(tc2.set('#b8673f'),cl(h/10)).lerp(tc2.set('#8e4631'),cl((h-25)/35)*.7);tc.lerp(tc2.set('#6a3428'),cl((.86-ny)*2.2)*.6);tc.multiplyScalar(.9+n*.2).convertSRGBToLinear();col.set([tc.r,tc.g,tc.b],i*3)}
+ g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,flatShading:true}));o.receiveShadow=true;o.castShadow=!!shadow;S.add(o);return o}
+terrain(320,200,0,true);terrain(2600,260,158,false);
+
+/* the camel path: long switchbacks from the valley up to Elijah's Basin */
+const pathPts=[];for(let i=0;i<=200;i++){const t=i/200,r=128-88*t,a=A0+.34*Math.sin(t*7*Math.PI),x=Math.cos(a)*r,z=Math.sin(a)*r;pathPts.push(V(x,H(x,z),z))}
+const camelCurve=new THREE.CatmullRomCurve3(pathPts);
+/* the stone steps: Elijah's Basin to the summit */
+const stepPts=[];for(let i=0;i<=60;i++){const t=i/60,r=40-36*t,a=A0+.45*Math.sin(t*3*Math.PI),x=Math.cos(a)*r,z=Math.sin(a)*r;stepPts.push(V(x,H(x,z),z))}
+const stepCurve=new THREE.CatmullRomCurve3(stepPts);
+function ribbon(curve,n,w,lift,mat){const pos=[],idx=[],t=V(),p=V();for(let i=0;i<=n;i++){curve.getPointAt(i/n,p);curve.getTangentAt(i/n,t);const l=Math.hypot(t.x,t.z)||1,lx=t.z/l,lz=-t.x/l;for(const s of[-1,1]){const x=p.x+lx*w/2*s,z=p.z+lz*w/2*s;pos.push(x,H(x,z)+lift,z)}if(i<n){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const o=new THREE.Mesh(g,mat);o.receiveShadow=true;S.add(o);return o}
+ribbon(camelCurve,900,2.6,.22,new THREE.MeshStandardMaterial({color:lin('#d9bd94'),roughness:1,side:DS,polygonOffset:true,polygonOffsetFactor:-2}));
+ribbon(stepCurve,300,2.4,.08,new THREE.MeshStandardMaterial({color:lin('#b88a68'),roughness:1,side:DS,polygonOffset:true,polygonOffsetFactor:-2}));
+{const n=Math.floor(stepCurve.getLength()/.72),im=new THREE.InstancedMesh(new THREE.BoxGeometry(2.2,.5,.78),new THREE.MeshStandardMaterial({color:lin('#a8735a'),roughness:.9,flatShading:true}),n),d=new THREE.Object3D(),p=V(),t=V();
+ for(let i=0;i<n;i++){stepCurve.getPointAt(i/n,p);stepCurve.getTangentAt(i/n,t);d.position.set(p.x,H(p.x,p.z)-.02,p.z);d.rotation.set(0,Math.atan2(t.x,t.z),0);d.scale.set(rr(.9,1.1),1,1);d.updateMatrix();im.setMatrixAt(i,d.matrix)}im.castShadow=im.receiveShadow=true;S.add(im)}
+
+/* boulders everywhere, but not on the path or the steps */
+{const pp=camelCurve.getSpacedPoints(400),sp=stepCurve.getSpacedPoints(120),n=1400,im=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({roughness:.95,flatShading:true}),n),d=new THREE.Object3D(),c=new THREE.Color();let k=0;
+ for(let tries=0;tries<20000&&k<n;tries++){const r=Math.sqrt(rnd())*260,a=rnd()*6.283,x=Math.cos(a)*r,z=Math.sin(a)*r;
+  if(pp.some(q=>Math.abs(q.x-x)<3.4&&Math.abs(q.z-z)<3.4)||sp.some(q=>Math.abs(q.x-x)<3&&Math.abs(q.z-z)<3)||Math.hypot(x,z)<8||Math.hypot(x-EBX,z-EBZ)<6)continue;
+  const s=rr(.4,2.2)*(r<20?.6:1);d.position.set(x,H(x,z)+s*.25,z);d.rotation.set(rnd()*3,rnd()*3,rnd()*3);d.scale.set(s*rr(.8,1.4),s*rr(.6,1),s*rr(.8,1.3));d.updateMatrix();im.setMatrixAt(k,d.matrix);im.setColorAt(k,c.set(pick(['#a85a3c','#94503a','#b8714a','#7e4533','#c08a62'])).convertSRGBToLinear());k++}
+ im.count=k;im.castShadow=im.receiveShadow=true;S.add(im)}
+
+/* St Catherine's Monastery in the valley: thick granite walls, the basilica, the bell tower, the little mosque, the garden */
+const lampM=new THREE.MeshStandardMaterial({color:lin('#fff4d6'),emissive:lin('#ffc27a'),emissiveIntensity:0});
+const MO=V(Math.cos(A0+.1)*162,0,Math.sin(A0+.1)*162);MO.y=H(MO.x,MO.z);
+const mon=new THREE.Group();mon.position.copy(MO);mon.rotation.y=faceTo(MO.x,MO.z,0,0);S.add(mon);
+{const wall=M('#c39a6e'),warm=M('#b8916a'),roof=M('#7f8a8c');
+ wb(-15,15,-5,9,-11,-9.4,wall,true,mon);wb(-15,15,-5,9,9.4,11,wall,true,mon);wb(-15,-13.4,-5,9,-11,11,wall,true,mon);wb(13.4,15,-5,9,-11,11,wall,true,mon);
+ for(let x=-14;x<=14;x+=2.4)for(const z of[-10.2,10.2])box(1,.8,1.6,wall,x,9.4,z,mon,false);
+ wb(-4,4,-5,7,-6,5,warm,true,mon);for(const s of[-1,1]){const o=box(4.9,.35,11.6,roof,s*2.05,8.25,-.5,mon);o.rotation.z=-s*.55}
+ wb(-1.6,1.6,-5,13,5,8.2,warm,true,mon);box(3.6,.4,3.6,roof,0,13.2,6.6,mon);
+ add(new THREE.CylinderGeometry(.7,.9,12,10),M('#ece5d4'),9,4,-5,mon);add(sph,M('#ece5d4'),9,10.3,-5,mon).scale.setScalar(.8);
+ wb(-13,-6,-5,6,-9,-3,M('#c9a27a'),true,mon);wb(6,13,-5,5,2,9,M('#c9a27a'),true,mon);wb(-13,-8,-5,5,3,9,M('#bd9670'),true,mon);
+ for(const x of[-2.5,2.5]){add(sph,lampM,x,5.2,11.5,mon,false).scale.setScalar(.35)}
+ wb(-1.4,1.4,-1,3.2,10.9,11.2,M('#4a3426'),false,mon);
+ for(let i=0;i<9;i++){const x=-12+i*3,o=box(.7,1,.1,lampM,x,6,11.08,mon,false);if(i%3==1)o.visible=false}}
+const monLight=new THREE.PointLight(lin('#ffc27a'),0,60,1.6);monLight.position.set(0,5,16);mon.add(monLight);
+for(let i=0;i<16;i++){const a=rnd()*6.283,r=rr(18,34),x=MO.x+Math.cos(a)*r,z=MO.z+Math.sin(a)*r;if(Math.hypot(x,z)<150)continue;const y=H(x,z);
+ if(i%2){add(new THREE.ConeGeometry(.9,6.5,9),M('#2f4a2a'),x,y+3.4,z)}else{add(new THREE.CylinderGeometry(.18,.25,1.6,6),M('#6b5a48'),x,y+.8,z);add(new THREE.IcosahedronGeometry(1.4,1),new THREE.MeshStandardMaterial({color:lin('#7d8a5a'),flatShading:true}),x,y+2.2,z).scale.set(1.3,.8,1.3)}}
+
+/* Elijah's Basin: the old cypress where the camels stop */
+{const sd=stepCurve.getTangentAt(0,V()).setY(0).normalize(),pd=V(sd.z,0,-sd.x),x=EBX+pd.x*5.5-sd.x*1.5,z=EBZ+pd.z*5.5-sd.z*1.5,y=H(x,z);add(new THREE.CylinderGeometry(.3,.45,3,8),M('#5a4636'),x,y+1.5,z);add(new THREE.ConeGeometry(2,10,10),M('#2c4628'),x,y+7,z);
+ const x2=EBX-pd.x*6.5+sd.x*.5,z2=EBZ-pd.z*6.5+sd.z*.5;wb(x2-1.6,x2+1.6,H(x2,z2)-1,H(x2,z2)+3,z2-1.6,z2+1.6,M('#b39a82'))}
+
+/* the summit: the little granite chapel and the small mosque */
+{const g=new THREE.Group();g.position.set(-6.5,HS,0);S.add(g);const st=M('#b39a82'),rf=M('#8c7f72');
+ wb(-3.6,3.6,-1,4.4,-2.5,2.5,st,true,g);for(const s of[-1,1]){const o=box(7.8,.3,3.1,rf,0,5.2,s*1.3,g);o.rotation.x=s*.52}
+ wb(3.4,3.7,0,2.6,-.7,.7,M('#4a3426'),false,g);box(.9,1.2,.4,st,3.4,6,0,g);
+ const m=new THREE.Group();m.position.set(-2,HS,-7.5);S.add(m);wb(-2,2,-1,3.6,-1.8,1.8,M('#a88d74'),true,m)}
+
+/* characters */
+const KD={Mika:{skin:'#f3cfb3',hair:'#4a2f24',shirt:'#f08a3c',pants:'#45598a',style:'bun'},Jun:{skin:'#e9bf98',hair:'#1f1c26',shirt:'#5fb3a1',pants:'#37406a',style:'spiky',stripes:1},Rosa:{skin:'#d9a27c',hair:'#6b3f22',shirt:'#c98ae0',pants:'#5a4a7c',style:'pony',stripes:1},Lola:{skin:'#c99a74',hair:'#d8d4cc',shirt:'#3a78b8',pants:'#5a4a5c',style:'bun'},Clark:{skin:'#dcae88',hair:'#1f1c26',shirt:'#2f5d7c',pants:'#3a3f46',style:''},Guide:{skin:'#a8714c',hair:'#efe9dc',shirt:'#e9e2d2',pants:'#e9e2d2',style:''},Hiker1:{skin:'#e3b48c',hair:'#6b3f22',shirt:'#3d7a4a',pants:'#3a3f46',style:''},Hiker2:{skin:'#c98f68',hair:'#1f1c26',shirt:'#c8352e',pants:'#45598a',style:'bun'},Hiker3:{skin:'#f0cfb0',hair:'#d8b070',shirt:'#e0a33a',pants:'#5a4a7c',style:'pony'}};
+const legG=new THREE.CylinderGeometry(.1,.11,.38,10),bodyG=new THREE.CylinderGeometry(.27,.36,.6,18),armG=new THREE.CylinderGeometry(.075,.085,.4,8),hairG=new THREE.SphereGeometry(.545,26,16,0,Math.PI*2,0,1.95),coneG=new THREE.ConeGeometry(.12,.3,8);
+const ringA=new THREE.TorusGeometry(.336,.03,6,28),ringB=new THREE.TorusGeometry(.316,.03,6,28);
+const P=(geo,m,x,y,z,p,sx,sy,sz)=>{const k=add(geo,m,x,y,z,p);if(sx)k.scale.set(sx,sy??sx,sz??sx);return k};
+const people=[];
+function kid(n,x,y,z,face,parent=S){const o=KD[n],g=new THREE.Group();
+ for(const s of[-1,1]){P(legG,o.pants,s*.13,.2,0,g);P(sph,'#3b3340',s*.13,.05,.05,g,.12,.08,.17)}
+ P(bodyG,o.shirt,0,.68,0,g);
+ if(o.stripes){P(ringA,'#ffffff',0,.56,0,g).rotation.x=Math.PI/2;P(ringB,'#ffffff',0,.7,0,g).rotation.x=Math.PI/2}
+ const arms=[];for(const s of[-1,1]){const a=new THREE.Group();a.position.set(s*.3,.92,0);a.rotation.z=s*.32;g.add(a);P(armG,o.shirt,0,-.2,0,a);P(sph,o.skin,0,-.42,0,a,.095);arms.push(a)}
+ const h=new THREE.Group();h.position.y=1.36;g.add(h);
+ P(sph,o.skin,0,0,0,h,.5,.47,.47);P(hairG,o.hair,0,.03,-.02,h).rotation.x=-.55;
+ for(const s of[-1,1]){P(sph,'#2a2230',s*.17,-.03,.44,h,.07,.095,.05);P(sph,'#ffffff',s*.17+.025,.01,.47,h,.022);P(sph,'#f4a0a6',s*.27,-.15,.39,h,.085,.05,.03)}
+ P(sph,'#9b4a4a',0,-.17,.455,h,.035,.02,.02);
+ if(o.style=='bun')P(sph,o.hair,0,.5,-.14,h,.2);
+ if(o.style=='pony')P(sph,o.hair,0,.02,-.56,h,.16,.3,.16);
+ if(o.style=='spiky')for(let i=0;i<5;i++){const c=P(coneG,o.hair,(i-2)*.13,.5,-.05,h);c.rotation.set(-.3,0,(2-i)*.25)}
+ const an=new THREE.Object3D();an.position.y=2.25;g.add(an);
+ g.userData={h,arms,an,i:people.length};g.position.set(x,y,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
+function bonsai(x,y,z,face,parent=S){const g=new THREE.Group(),bk='#1f1a1c',tn='#b8743a';
+ P(sph,bk,0,.58,0,g,.32,.31,.52);
+ for(const s of[-1,1])P(sph,tn,s*.1,.66,.4,g,.1,.13,.07);
+ for(const [a,b] of[[-.17,.3],[.17,.3],[-.17,-.3],[.17,-.3]]){P(legG,bk,a,.3,b,g,.85,.9,.85);P(legG,tn,a,.1,b,g,.88,.45,.88);P(sph,tn,a,.04,b+.05,g,.1,.06,.13)}
+ const h=new THREE.Group();h.position.set(0,1,.42);g.add(h);
+ P(sph,bk,0,0,0,h,.34,.31,.31);P(sph,tn,0,-.1,.22,h,.18,.13,.17);P(sph,'#141012',0,-.05,.38,h,.075,.055,.05);
+ for(const s of[-1,1]){P(sph,tn,s*.11,.11,.26,h,.045,.035,.03);P(sph,'#3a2418',s*.11,.03,.27,h,.05,.055,.035);P(sph,'#ffffff',s*.11+.015,.05,.3,h,.014);P(sph,tn,s*.16,-.12,.19,h,.08,.07,.06);P(sph,bk,s*.31,-.07,.02,h,.08,.21,.15).rotation.set(0,0,s*.28)}
+ const tail=P(new THREE.CylinderGeometry(.04,.06,.4,8),bk,0,.68,-.56,g);tail.rotation.x=-.9;
+ const an=new THREE.Object3D();an.position.y=1.75;g.add(an);
+ g.userData={h,an,tail,dog:1,i:people.length};g.position.set(x,y,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
+
+const groups=[0,1,2,3,4].map(()=>{const g=new THREE.Group();S.add(g);return g});
+const N=Math.PI;
+/* a camel: long legs that can walk, a striped Bedouin blanket and a saddle */
+const camelM=M('#c19a6b'),camelD=M('#8f6a45');
+const blankT=canvasTex(128,128,(x,w,h)=>{const c=['#b8352e','#1f1a1c','#e9e2d0','#b8352e','#e0a33a','#1f1a1c'];for(let i=0;i<16;i++){x.fillStyle=c[i%6];x.fillRect(0,i*8,w,8)}});
+const blankM=new THREE.MeshStandardMaterial({map:blankT,roughness:.9});
+const camels=[];
+function camel(x,z,face,parent=S,kneel=false){const g=new THREE.Group();g.position.set(x,H(x,z),z);g.rotation.y=face;parent.add(g);
+ const b=new THREE.Group();g.add(b);const by=kneel?1.1:2.35;
+ P(sph,camelM,0,by,0,b,.78,.68,1.35);P(sph,camelM,0,by+.5,-.1,b,.55,.55,.62);
+ rod(V(0,by+.05,1.05),V(0,by+.8,1.85),.27,camelM,b);rod(V(0,by+.8,1.85),V(0,by+1.3,2),.22,camelM,b);
+ const hd=new THREE.Group();hd.position.set(0,by+1.35,2.05);b.add(hd);
+ P(sph,camelM,0,0,.2,hd,.25,.24,.46);P(sph,camelD,0,-.05,.58,hd,.19,.16,.15);
+ for(const s of[-1,1]){P(sph,'#1d1612',s*.18,.08,.32,hd,.045);P(sph,camelM,s*.16,.22,.02,hd,.06,.1,.05)}
+ P(new THREE.TorusGeometry(.2,.03,6,16),'#b8352e',0,-.02,.42,hd);
+ box(1.7,.14,1.7,blankM,0,by+.98,-.05,b);for(const s of[-1,1])box(.08,.85,1.6,blankM,s*.84,by+.55,-.05,b);
+ for(const zz of[-.75,.65])rod(V(0,by+1,zz),V(0,by+1.5,zz),.06,M('#6b4a2e'),b);
+ const legs=[];
+ if(!kneel){for(const [lx,lz] of[[-.42,.85],[.42,.85],[-.42,-.8],[.42,-.8]]){const l=new THREE.Group();l.position.set(lx,by-.25,lz);b.add(l);P(new THREE.CylinderGeometry(.16,.12,1.1,8),camelM,0,-.55,0,l);const k=new THREE.Group();k.position.y=-1.1;l.add(k);P(new THREE.CylinderGeometry(.11,.09,1,8),camelM,0,-.5,0,k);P(sph,camelD,0,-1,.05,k,.17,.08,.2);legs.push({l,k})}}
+ else for(const s of[-1,1])for(const zz of[.7,-.6])P(sph,camelM,s*.55,.3,zz,b,.28,.26,.7);
+ rod(V(0,by+.2,-1.3),V(0,by-.6,-1.45),.05,camelD,b);
+ const o={g,b,legs,hd,by,ph:rnd()*6,walk:false};camels.push(o);return o}
+const big=(n,x,y,z,f,p)=>{const g=kid(n,x,y,z,f,p);g.scale.setScalar(1.3);return g};
+const ride=(c,n)=>big(n,0,c.by+.55,-.05,0,c.b);
+function guide(x,z,f,p){const g=big('Guide',x,H(x,z),z,f,p),h=g.userData.h;
+ P(new THREE.CylinderGeometry(.33,.44,.66,14),'#e9e2d2',0,.36,0,g);
+ const r=P(new THREE.TorusGeometry(.4,.05,6,20),'#1f1a1c',0,.32,-.02,h);r.rotation.x=Math.PI/2-.55;
+ box(.72,.62,.06,M('#efe9dc'),0,-.22,-.46,h,false);return g}
+function backpack(g){box(.5,.6,.26,M('#c8352e'),0,.78,-.36,g)}
+function blanket(g){P(new THREE.CylinderGeometry(.43,.62,1.05,16,1,true),blankM,0,.72,0,g).material.side=DS}
+const out=p=>V(p.x,0,p.z).normalize();
+const tanAt=(c,u)=>{const t=c.getTangentAt(u,V());t.y=0;return t.normalize()};
+const Y=(p,y)=>V(p.x,H(p.x,p.z)+y,p.z);
+const at=(p,...pairs)=>{const q=p.clone();for(let i=0;i<pairs.length;i+=2)q.addScaledVector(pairs[i],pairs[i+1]);return q};
+
+/* 1. 2 AM at the foot of the mountain */
+const Q0=camelCurve.getPointAt(0),T0=tanAt(camelCurve,0),O0=out(Q0);
+const c1=camel(Q0.x,Q0.z,Math.atan2(T0.x,T0.z),groups[0]);
+const s1p=at(Q0,O0,2.1,T0,-.4),s1b=at(Q0,O0,2.9,T0,.9),s1g=at(Q0,T0,3,O0,.8);
+const cam1=Y(at(Q0,T0,-13,O0,-6),5);
+const k0={Clark:big('Clark',s1p.x,H(s1p.x,s1p.z),s1p.z,faceTo(s1p.x,s1p.z,cam1.x,cam1.z),groups[0]),Bonsai:bonsai(s1b.x,H(s1b.x,s1b.z),s1b.z,faceTo(s1b.x,s1b.z,cam1.x,cam1.z),groups[0]),Guide:guide(s1g.x,s1g.z,faceTo(s1g.x,s1g.z,s1p.x,s1p.z),groups[0])};
+backpack(k0.Clark);k0.Guide.userData.arms[1].rotation.z=2.4;
+for(const [o,t] of[[6,6],[8,2.5]]){const q=at(Q0,O0,o,T0,t);camel(q.x,q.z,rnd()*6,groups[0],true)}
+/* 2. riding by starlight: the camel walks up the path while the guide calls out */
+const U2=v=>.388+.075*v;
+const c2=camel(0,0,0,groups[1]);c2.walk=true;
+const k1={Clark:ride(c2,'Clark'),Bonsai:bonsai(0,c2.by+1.05,.62,0,c2.b)};backpack(k1.Clark);k1.Bonsai.scale.setScalar(.85);
+const qm=camelCurve.getPointAt(U2(.5)),TF=tanAt(camelCurve,U2(.5)),OF=out(qm),gs=-(Math.sign(V(TF.z,0,-TF.x).dot(OF))||1);
+const g2=guide(0,0,0,c2.g);g2.position.set(1.45*gs,0,2.1);g2.userData.arms[gs>0?0:1].rotation.x=-1.1;k1.Guide=g2;
+const rope=new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(),V()]),new THREE.LineBasicMaterial({color:lin('#c9a27a')}));groups[1].add(rope);
+for(const u of[.53,.565,.29]){const q=camelCurve.getPointAt(u),t=tanAt(camelCurve,u),c=camel(q.x,q.z,Math.atan2(t.x,t.z),groups[1]);c.walk=true;ride(c,pick(['Hiker1','Hiker2','Hiker3']))}
+/* 3. Elijah's Basin and the stone steps */
+const E=camelCurve.getPointAt(1),OE=out(E),TE=tanAt(camelCurve,1),ST0=tanAt(stepCurve,0);
+const ck=at(E,OE,2.2,TE,-2.6);const c3=camel(ck.x,ck.z,Math.atan2(-OE.x,-OE.z)+.8,groups[2],true);
+const sc=stepCurve.getPointAt(.05),sb=stepCurve.getPointAt(.085),sg=at(E,OE,3.2,TE,-.4);
+const k2={Clark:big('Clark',sc.x,H(sc.x,sc.z),sc.z,faceTo(sc.x,sc.z,sg.x,sg.z),groups[2]),Bonsai:bonsai(sb.x,H(sb.x,sb.z),sb.z,Math.atan2(tanAt(stepCurve,.085).x,tanAt(stepCurve,.085).z),groups[2]),Guide:guide(sg.x,sg.z,faceTo(sg.x,sg.z,sc.x,sc.z),groups[2])};
+backpack(k2.Clark);k2.Clark.userData.arms[1].rotation.z=2.5;k2.Guide.userData.arms[0].rotation.z=-2.5;
+const lampHead=P(sph,lampM,0,.2,.47,k2.Clark.userData.h,.08);
+const headLight=new THREE.PointLight(lin('#fff1d0'),0,14,1.5);headLight.position.set(0,2.2,.8);k2.Clark.add(headLight);
+/* 4. sunrise on the summit, everyone in blankets */
+const k3={Clark:big('Clark',4.6,HS-.12,.4,N/2,groups[3]),Bonsai:bonsai(4.9,HS+.05,1.7,N/2-.3,groups[3])};blanket(k3.Clark);
+for(const [x,z,n] of[[3.6,-4.2,'Hiker1'],[1.6,-6,'Hiker2'],[5.4,-6.6,'Hiker3'],[-.4,-3,'Hiker2']]){const g=big(n,x,HS-.12,z,N/2+rr(-.3,.3),groups[3]);blanket(g)}
+for(const [x,z] of[[4.6,.4],[3.6,-4.2],[1.6,-6],[5.4,-6.6],[-.4,-3]])add(new THREE.IcosahedronGeometry(.6,0),new THREE.MeshStandardMaterial({color:lin('#9a5a40'),flatShading:true}),x,HS+.05,z-.05,groups[3]).scale.set(1,.55,1);
+/* 5. morning: the view from the mountain of Moses */
+const k4={Clark:big('Clark',5,HS,1.2,faceTo(5,1.2,13,8),groups[4]),Bonsai:bonsai(5.8,HS,2.6,faceTo(5.8,2.6,13,8),groups[4])};backpack(k4.Clark);k4.Clark.userData.arms[1].rotation.z=2.6;
+
+/* bubbles */
+const B=[[0,0,'Guide',k0.Guide,'Ahlan! Ready to climb?',.36],[0,.32,'Clark',k0.Clark,"It's 2 AM, Bonsai!",.66],[0,.62,'Bonsai',k0.Bonsai,'Woof?'],
+ [1,0,'Guide',k1.Guide,'Yalla. Big step!',.3],[1,.26,'Guide',k1.Guide,'Now left... good.',.54],[1,.5,'Clark',k1.Clark,'How does it know?!',.76],[1,.72,'Clark',k1.Clark,'So many stars...'],
+ [2,0,'Clark',k2.Clark,'Thank you, camel!',.36],[2,.32,'Bonsai',k2.Bonsai,'Woof!',.66],[2,.62,'Clark',k2.Clark,'750 steps to go...'],
+ [3,0,'Clark',k3.Clark,'Here it comes...',.36],[3,.32,'Bonsai',k3.Bonsai,'Awoo!',.66],[3,.62,'Clark',k3.Clark,'Worth every step.'],
+ [4,0,'Clark',k4.Clark,'They say Moses climbed up here.',.2],[4,.14,'Bonsai',k4.Bonsai,'Woof!',.32],[4,.28,'Clark',k4.Clark,'Time to walk down.',.44]];
+const layer=$('#bubs');
+const bubs=B.map(([ch,from,name,obj,text,to=.96])=>{const d=document.createElement('div');d.className='bub';d.innerHTML='<b></b><i></i>';d.firstChild.textContent=text;d.lastChild.textContent=name;layer.appendChild(d);return{ch,from,to,obj,d,on:false}});
+
+/* camera path: one function per chapter, v from 0 to 1 */
+const c1t=Y(at(Q0,T0,1.2,O0,1.6),2.4),cam1b=Y(at(Q0,T0,-11,O0,-5),4.4);
+const sp0=stepCurve.getPointAt(0);
+const cam3=Y(at(E,ST0,-7.5,OE,1),4.2),cam3b=Y(at(E,ST0,-6,OE,.5),3.8);
+const C=[
+ v=>{const w=sm(v);return{p:cam1.clone().lerp(cam1b,w),t:mult>1?Y(at(Q0,O0,1.4,T0,.6),1.3):c1t}},
+ v=>{const q=camelCurve.getPointAt(U2(v)),o=out(q);return{p:Y(at(q,o,7.5,TF,7),3),t:V(q.x,q.y+(mult>1?4.4:2.8),q.z).addScaledVector(o,-.6)}},
+ v=>({p:cam3.clone().lerp(cam3b,v),t:Y(at(sp0,ST0,mult>1?4:5),mult>1?1.6:2.4)}),
+ v=>({p:V(-2.6,HS+3,2.4).lerp(V(-1.6,HS+2.8,2.1),v),t:(mult>1?V(10,HS+.2,1.4):V(14,HS+1.6,-.8)).lerp(mult>1?V(10,HS+.5,1.4):V(14,HS+2.1,-.8),v)}),
+ v=>{const w=sm(v),a=(1-w)**2,b=2*w*(1-w),c=w*w;return{p:V(13*a+60*b+175*c,(HS+3.2)*a+(HS+45)*b+(HS+95)*c,8*a+110*b+265*c),t:V(5,HS+(mult>1?-1.2:1.8),1.8).lerp(V(35,22,70),w).add(V(0,Math.sin(w*Math.PI)*16,0))}}
+];
+const HOP=[0,3,5,4,0];
+const PV=[0,0,0,V(22,HS+16,30),0];
+function pose(s){const n=C.length,x=Math.min(s*n,n-1e-6),k=Math.floor(x),u=x-k;if(k>0&&u<.25){const a=C[k-1](1),b=C[k](0),w=sm(u/.25);const c=PV[k],p=c?a.p.multiplyScalar((1-w)**2).addScaledVector(c,2*w*(1-w)).addScaledVector(b.p,w*w):a.p.lerp(b.p,w);p.y+=Math.sin(w*Math.PI)*HOP[k];return{p,t:a.t.lerp(b.t,w),k,v:-1}}const v=k?(u-.25)/.75:u,r=C[k](v);r.k=k;r.v=v;return r}
+
+/* night under the stars, blue hour, sunrise, then a clear desert morning */
+const K=[{t:'#04071a',b:'#0f1736',s:'#8fa0d8',h:'#4a5c98',g:'#1e1a2a'},{t:'#0c1636',b:'#3b4a86',s:'#8f9fd8',h:'#5a6a9a',g:'#3a3040'},{t:'#33407a',b:'#ff9a5a',s:'#ff9050',h:'#ffc8a8',g:'#7a4a3a'},{t:'#5a80c0',b:'#ffd2a0',s:'#ffc07a',h:'#ffe0c8',g:'#9a6a4a'},{t:'#4a8fd6',b:'#f2e2c8',s:'#fff4e0',h:'#eef3ff',g:'#a07a5a'}];
+const KS=[0,.3,.55,.75,1];
+const c1c=new THREE.Color(),c2c=new THREE.Color();
+function mix(key,g){let i=0;while(i<3&&g>KS[i+1])i++;const f=cl((g-KS[i])/(KS[i+1]-KS[i]));return c1c.set(K[i][key]).lerp(c2c.set(K[i+1][key]),f)}
+const Dn=V(.25,.9,.35).normalize(),Dr=V(1,.035,-.12).normalize(),Dg=V(1,.16,-.15).normalize(),Dm=V(.75,.55,-.35).normalize(),dir=V();
+const mkStars=(n,size,op,band)=>{const g=new THREE.BufferGeometry(),sp=[],ax=V(1,0,.3).normalize();for(let i=0;i<n;i++){let v;if(band){const a=rnd()*6.283;v=V(Math.cos(a),(rnd()+rnd()+rnd()-1.5)*.16,Math.sin(a)).normalize().applyAxisAngle(ax,1.1);if(v.y<.03)v.y=.03+rnd()*.1}else{const a=rnd()*6.283,e=Math.asin(rr(.03,1));v=V(Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e))}sp.push(v.x*1800,v.y*1800,v.z*1800)}
+ g.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));const m=new THREE.PointsMaterial({color:0xffffff,size,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false});const o=new THREE.Points(g,m);o.userData.op=op;S.add(o);return o};
+const starSets=[mkStars(900,2.2,1),mkStars(1600,1.2,.55,true),mkStars(500,1.5,.8)];
+function light(g,tgt){skyU.top.value.copy(mix('t',g));skyU.bot.value.copy(mix('b',g));skyU.glow.value=g<.3?0:g<.55?(g-.3)/.25*1.3:1.3-(g-.55)*1.6;S.fog.color.copy(skyU.bot.value).convertSRGBToLinear();
+ if(g<.3)dir.copy(Dn);else if(g<.55)dir.copy(Dn).lerp(Dr,sm((g-.3)/.25));else if(g<.75)dir.copy(Dr).lerp(Dg,(g-.55)/.2);else dir.copy(Dg).lerp(Dm,sm((g-.75)/.25));dir.normalize();skyU.sun.value.copy(g<.3?Dr:dir);
+ sun.target.position.copy(tgt);sun.position.copy(tgt).addScaledVector(dir,300);
+ const nf=1-cl((g-.25)/.3),day=cl((g-.3)/.25);
+ sun.color.copy(mix('s',g)).convertSRGBToLinear();sun.intensity=.22+.78*day;hemi.color.copy(mix('h',g)).convertSRGBToLinear();hemi.groundColor.copy(mix('g',g)).convertSRGBToLinear();hemi.intensity=.36+.4*day;
+ lampM.emissiveIntensity=2.2*nf;monLight.intensity=1.6*nf;headLight.intensity=1.4*nf;
+ for(const st of starSets)st.material.opacity=st.userData.op*cl(1-g/.42)}
+const KEYS=[[0,0],[.42,0],[.58,.3],[.62,.36],[.72,.6],[.8,.75],[.9,1],[1,1]];
+const day=s=>{for(let i=1;i<KEYS.length;i++)if(s<=KEYS[i][0]){const [s0,g0]=KEYS[i-1],[s1,g1]=KEYS[i];return g0+(g1-g0)*sm((s-s0)/(s1-s0))}return 1};
+
+/* page wiring */
+const story=$('#story'),secs=[...document.querySelectorAll('.sec')],navA=[...document.querySelectorAll('nav a[data-k]')],dots=[...document.querySelectorAll('#dots button')],bar=$('#bar'),pb=$('#play');
+const span=()=>story.offsetHeight-innerHeight;
+const prog=()=>cl(-story.getBoundingClientRect().top/span());
+const goK=k=>scrollTo({top:story.offsetTop+span()*(k+.32)/5,behavior:reduce?'auto':'smooth'});
+dots.forEach(b=>b.onclick=()=>{stop();goK(+b.dataset.k)});
+navA.forEach(a=>a.onclick=e=>{e.preventDefault();stop();goK(+a.dataset.k);history.replaceState(null,'',a.getAttribute('href'))});
+let auto=false,ay=0;
+function stop(){if(!auto)return;auto=false;pb.setAttribute('aria-pressed','false');pb.lastChild.textContent='Play the day';$('#pi').setAttribute('d','M4 2l10 6-10 6z')}
+pb.onclick=()=>{if(auto)return stop();startMusic();if(prog()>.995)scrollTo({top:story.offsetTop,behavior:'instant'});auto=true;ay=scrollY;pb.setAttribute('aria-pressed','true');pb.lastChild.textContent='Pause';$('#pi').setAttribute('d','M3 2h3.5v12H3zM9.5 2H13v12H9.5z')};
+for(const ev of['wheel','touchstart','keydown'])addEventListener(ev,e=>{if(auto&&!$('#bar').contains(e.target))stop()},{passive:true});
+
+let mult=1,W=1,H_=1;
+function size(){W=innerWidth;H_=innerHeight;R.setSize(W,H_,false);cam.aspect=W/H_;cam.fov=cam.aspect<.9?56:45;mult=cam.aspect<.9?1+(.9-cam.aspect)*.8:1;if(cam.aspect<.9){const d=H_*.14;cam.setViewOffset(W,H_+2*d,0,0,W,H_)}else{const d=Math.min(W*.12,220);cam.setViewOffset(W+2*d,H_,0,0,W,H_)}cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+/* keep the pulled-back portrait camera out of buildings and out of the ground */
+const blockers=[];S.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry.type=='BoxGeometry'){o.geometry.computeBoundingBox();const z=o.geometry.boundingBox.getSize(V());if(Math.max(z.x,z.y,z.z)>2.5&&[z.x,z.y,z.z].filter(n=>n>1).length>1)blockers.push(o)}});
+const ray=new THREE.Raycaster(),rd=V();
+function unblock(from,to){rd.copy(to).sub(from);const L=rd.length();if(L<.01)return;rd.divideScalar(L);ray.set(from,rd);ray.far=L+.6;const h=ray.intersectObjects(blockers,false)[0];if(h)to.copy(from).addScaledVector(rd,Math.max(0,h.distance-.6))}
+const cp=V(),ct=V(),tmp=V(),tp=V(),tt=V();let first=true,last=performance.now(),time=0,curK=-1;
+const wp=V(),wq=V(),wt=V();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)time+=dt;
+ if(auto){ay+=span()/42*dt;scrollTo({top:ay,behavior:'instant'});if(prog()>=.999)stop()}
+ const s=prog(),pz=pose(s);
+ tp.copy(pz.p).sub(pz.t).multiplyScalar(mult).add(pz.t);tt.copy(pz.t);if(mult>1)unblock(pz.p,tp);
+ {const gh=H(tp.x,tp.z)+1.6;if(tp.y<gh)tp.y=gh}
+ if(first||reduce){cp.copy(tp);ct.copy(tt);first=false}else{const f=1-Math.exp(-dt*7);cp.lerp(tp,f);ct.lerp(tt,f)}
+ {const gh=H(cp.x,cp.z)+1.2;if(cp.y<gh)cp.y=gh}
+ cam.position.copy(cp);cam.lookAt(ct);sky.position.copy(cp);for(const st of starSets)st.position.copy(cp);
+ const vis=(chs)=>chs.includes(pz.k)||(pz.v<0&&chs.includes(pz.k-1));
+ groups.forEach((g,i)=>g.visible=vis([i]));
+ light(day(s),ct);
+ /* the ride: the camel walks up the path as you scroll */
+ {const v=pz.k===1?Math.max(0,pz.v):pz.k>1?1:0,u=U2(v);camelCurve.getPointAt(u,wp);camelCurve.getTangentAt(u,wt);c2.g.position.set(wp.x,H(wp.x,wp.z),wp.z);c2.g.rotation.y=Math.atan2(wt.x,wt.z);
+  c2.g.updateMatrixWorld();g2.getWorldPosition(wq);g2.position.y=H(wq.x,wq.z)-c2.g.position.y;
+  g2.updateMatrixWorld();g2.localToWorld(wq.set(-.35*gs,1.15,.55));c2.hd.getWorldPosition(wt);rope.geometry.attributes.position.setXYZ(0,wq.x,wq.y,wq.z);rope.geometry.attributes.position.setXYZ(1,wt.x,wt.y-.05,wt.z);rope.geometry.attributes.position.needsUpdate=true}
+ for(const c of camels){if(!c.legs.length)continue;const ph=time*(c.walk?3.4:0)+c.ph;c.legs.forEach((L,i)=>{const p=ph+(i==0||i==3?0:Math.PI);L.l.rotation.x=c.walk?Math.sin(p)*.3:0;L.k.rotation.x=c.walk?-Math.max(0,Math.sin(p+.7))*.5:0});c.b.position.y=c.walk?Math.abs(Math.sin(ph))*.07:Math.sin(time*1.2+c.ph)*.02;c.hd.rotation.x=Math.sin(ph*2)*.05+(c.walk?0:Math.sin(time*.7+c.ph)*.15)}
+ k0.Bonsai.position.y=H(k0.Bonsai.position.x,k0.Bonsai.position.z)+Math.max(0,Math.sin(time*5))*.1;
+ k2.Bonsai.position.y=H(k2.Bonsai.position.x,k2.Bonsai.position.z)+Math.max(0,Math.sin(time*6))*.14;
+ k4.Bonsai.position.y=HS+Math.max(0,Math.sin(time*5))*.12;
+ for(const g of people){const u=g.userData;u.h.rotation.z=Math.sin(time*1.8+u.i)*.07;if(u.dog)u.tail.position.x=Math.sin(time*14)*.07}
+ R.render(S,cam);
+ for(const b of bubs){let show=pz.k===b.ch&&pz.v>=b.from&&pz.v<=b.to;if(show){b.obj.userData.an.getWorldPosition(tmp).project(cam);const x=(tmp.x+1)/2*W,y=(1-tmp.y)/2*H_;show=tmp.z<1&&x>30&&x<W-30&&y>60&&y<H_-20;if(show)b.d.style.transform=`translate(${x|0}px,${y|0}px) translate(-50%,-100%)`}if(show!==b.on){b.d.classList.toggle('on',show);b.on=show}}
+ const k=Math.min(Math.floor(s*5+.12),4);if(k!==curK){secs.forEach((e,i)=>e.classList.toggle('on',i===k));navA.forEach((a,i)=>a.classList.toggle('cur',i===k));dots.forEach((d,i)=>d.classList.toggle('cur',i===k));curK=k}
+ bar.classList.toggle('off',story.getBoundingClientRect().bottom<H_*.6);
+ requestAnimationFrame(frame)}
+window.__d={pose,get mult(){return mult},blockers,unblock,H};
+requestAnimationFrame(t=>{frame(t);$('#load').remove()});
+}
+}
+</script>
+</body>
+</html>

@@ -178,6 +178,7 @@ const STOPS=[
   ['Snoqualmie Falls','Snoqualmie, Washington','You are here','#2f7fa8',1],
   ['McCormick Park','Duvall, Washington','Visit','#b8632f',0,'../mccormick-park/'],
   ['Bonifacio Monument','Caloocan, Philippines','Visit','#0038a8',0,'../bonifacio-monument/'],
+  ['Mount Sinai','South Sinai, Egypt','Visit','#6a4c93',0,'../mount-sinai/'],
   ['All landmarks','See the whole collection','Back to home','#1f2a33',0,'../']
 ];
 $('#cards').innerHTML=STOPS.map(([n,p,t,c,h,href])=>`<${href?`a href="${href}"`:'div'} class="card${h?' here':''}" style="background:${c}"><h3>${n}</h3><p>${p}</p><em>${t}</em></${href?'a':'div'}>`).join('');
