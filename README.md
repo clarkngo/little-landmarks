@@ -17,6 +17,7 @@ Live site: https://clarkngo.github.io/little-landmarks/
 | Mount Sinai, Egypt | [`mount-sinai/`](mount-sinai/) | Live |
 | Raohe Street Night Market, Taipei | [`raohe-night-market/`](raohe-night-market/) | Live |
 | Akihabara, Tokyo | [`akihabara/`](akihabara/) | Live |
+| Canton Fair, Guangzhou | [`canton-fair/`](canton-fair/) | Live |
 | Fremont Troll, Seattle | | Planned |
 | Leavenworth | | Planned |
 | Bellevue Downtown Park | | Planned |
@@ -40,6 +41,7 @@ Each landmark page has its own track in `audio/`. It plays only after a visitor 
 | Mount Sinai | `audio/the-egypt.mp3` | Music by [Aleksandar Curcic](https://pixabay.com/users/echobrainz-55095840/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=637064) from [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=637064) |
 | Raohe Night Market | `audio/chinese-holidays.mp3` | Music by [JonasBlakewood](https://pixabay.com/users/jonasblakewood-48502311/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=649435) from [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=649435) |
 | Akihabara | `audio/japan-international.mp3` | Music by [Patrick Evans](https://pixabay.com/users/croxroc-31683855/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=376426) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=376426) |
+| Canton Fair | `audio/chinese-holidays.mp3` (shared with Raohe Night Market for now) | Music by [JonasBlakewood](https://pixabay.com/users/jonasblakewood-48502311/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=649435) from [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=649435) |
 | Snoqualmie Falls | `audio/weekend-at-the-beach.mp3` | Music by [EVGENY](https://pixabay.com/users/crab_audio-47493304/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=278154) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=278154) |
 
 ## Run locally
