@@ -23,7 +23,7 @@ Live site: https://clarkngo.github.io/little-landmarks/
 | Gen Con, Indianapolis | [`gen-con/`](gen-con/) | Live |
 | CES, Las Vegas | [`ces/`](ces/) | Live |
 | Fremont Troll, Seattle | | Planned |
-| Leavenworth | | Planned |
+| Leavenworth | [low-poly preview](https://clarkngo.github.io/animation-styles/polygon-pop/) | Planned |
 | Bellevue Downtown Park | | Planned |
 
 ## Adding a landmark
