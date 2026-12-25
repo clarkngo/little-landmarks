@@ -104,7 +104,7 @@ footer a{color:#fff}
     <div class="copy">
       <h1 class="pop">A day at PAX West</h1>
       <div class="sub">Clark, Justine, and a building full of games</div>
-      <p>Seattle, Washington. Every Labor Day weekend, tens of thousands of players fill the Seattle Convention Center for PAX West: four days of new video games, fighting games, board games, merch and freebies. It began in 2004 as a small show at the Meydenbauer Center in Bellevue, then moved to Seattle in 2007. Clark and Justine get in line early. Scroll, or press play.</p>
+      <p>Seattle, Washington. Every Labor Day weekend, tens of thousands of players fill the Seattle Convention Center for PAX West: four days of new video games, fighting games, board games, cosplay, merch and freebies. It began in 2004 as a small show at the Meydenbauer Center in Bellevue, then moved to Seattle in 2007. Clark and Justine get in line early. Scroll, or press play.</p>
     </div>
   </section>
   <section class="sec" id="expo">
@@ -122,7 +122,7 @@ footer a{color:#fff}
   <section class="sec" id="fighting">
     <div class="copy">
       <h2 class="pop">Fighting games</h2>
-      <p>In one corner, a fighting game plays on a giant screen, two players at a time on arcade sticks. Anyone can grab a stick, and a crowd, cosplayers included, cheers every combo. Clark and Justine face off: best two out of three.</p>
+      <p>In one corner, a fighting game plays on a giant screen, two players at a time on arcade sticks. Some years Clark and Justine come in cosplay, and today they dressed as the game's two fighters, blue and orange. The other cosplayers in the crowd cheer every combo. Best two out of three.</p>
     </div>
   </section>
   <section class="sec" id="terrace">
@@ -146,7 +146,7 @@ footer a{color:#fff}
       <li>The line</li><li class="leg">→</li><li>Expo Hall</li><li class="leg">→</li><li>Tabletop</li><li class="leg">→</li><li>Fighting games</li><li class="leg">→</li><li>Garden terrace</li>
     </ol>
     <p class="note">PAX started as the Penny Arcade Expo, named after the Penny Arcade web comic. It later grew into a family of shows, including PAX Unplugged for board games.</p>
-    <p class="note">Facts are from Wikipedia, PAX's own site, KUOW and Visit Seattle. Clark and Justine are real, and Bonsai, Clark's childhood dog, comes along in spirit. The cosplayers are made up, the games, booths and merch are invented, and the scene is an illustration, not a map and not to scale.</p>
+    <p class="note">Facts are from Wikipedia, PAX's own site, KUOW and Visit Seattle. Clark and Justine are real, and Bonsai, Clark's childhood dog, comes along in spirit. The other cosplayers are made up, the games, booths, costumes and merch are invented, and the scene is an illustration, not a map and not to scale.</p>
   </div>
 </section>
 
@@ -508,6 +508,13 @@ const k3={Justine:big('Justine',-3.4,0,CZ+1.5,0,groups[3]),Clark:big('Clark',-.6
 for(const k of[kn,rb,wz])face(k,-2,-27);face(k3.Justine,-3.2,-27);face(k3.Clark,-.8,-27);
 for(const k of[k3.Justine,k3.Clark])for(const a of k.userData.arms){a.rotation.x=-1.25;a.rotation.z*=.3}
 rb.userData.arms[1].rotation.z=2.6;wz.rotation.y+=.3;
+/* Clark and Justine in cosplay, as the game's two fighters: Justine as BOLT in blue, Clark as MOCHI in orange */
+function fightFit(k,body,trim){const bm=M(body),tm=M(trim),gl=M('#f4f4f2');
+ k.children.forEach(o=>{if(!o.isMesh)return;const t=o.geometry.type;if(o.geometry===bodyG)o.material=bm;else if(o.geometry===legG)o.material=tm;else if(t=='PlaneGeometry'||t=='TorusGeometry')o.visible=false});
+ for(const a of k.userData.arms){a.children[0].material=bm;a.children[1].material=gl;if(a.children[2])a.children[2].material=tm}
+ P(new THREE.TorusGeometry(.33,.05,6,24),tm,0,.46,0,k).rotation.x=Math.PI/2;
+ const h=k.userData.h;P(new THREE.TorusGeometry(.5,.05,6,28),M('#e8303a'),0,.2,0,h).rotation.x=Math.PI/2-.2;for(const s of[-1,1]){const t=P(new THREE.BoxGeometry(.06,.3,.02),M('#e8303a'),s*.07,.05,-.5,h);t.rotation.z=s*.3}}
+fightFit(k3.Justine,'#2f7fe0','#1f2a5a');fightFit(k3.Clark,'#ff8a1a','#7a2a1a');
 /* 5. the garden terrace at sunset, and a cameo */
 const k4={Clark:big('Clark',27,TY,-3.4,0,groups[4]),Justine:big('Justine',26,TY,-4.7,0,groups[4]),Bonsai:bonsai(26.6,TY,-1.2,0,groups[4])};
 face(k4.Justine,35.4,-9.6,.3);face(k4.Bonsai,36,-10);face(k4.Clark,36,-10,.3);
@@ -524,7 +531,7 @@ for(const k of[k4.Clark,k4.Justine])['#e8303a','#ffd21f','#18a058','#1f6fd0','#e
 const B=[[0,0,'Justine',k0.Justine,'Is that the line?!',.36],[0,.32,'Clark',k0.Clark,'It goes around the corner!',.66],[0,.62,'Justine',k0.Justine,'Badges on. Let\'s go!'],
  [1,0,'Justine',k1.Justine,'This game isn\'t even out yet!',.36],[1,.32,'Clark',k1.Clark,'And we get free pins for playing!',.66],[1,.62,'Justine',k1.Justine,'One more race, then board games.'],
  [2,0,'Justine',k2.Justine,'Come on, sixes!',.36],[2,.32,'Clark',k2.Clark,'My castle is almost done!',.66],[2,.62,'Justine',k2.Justine,'Your turn, Clark!'],
- [3,0,'Justine',k3.Justine,'Watch this combo!',.36],[3,.32,'Clark',k3.Clark,'No fair, you\'ve been practicing!',.66],[3,.62,'Knight',kn,'One more round!'],
+ [3,0,'Justine',k3.Justine,'Watch this combo!',.36],[3,.32,'Clark',k3.Clark,'No fair, you\'ve been practicing!',.66],[3,.62,'Knight',kn,'Love the cosplay!'],
  [4,0,'Clark',k4.Clark,'Pins, a poster, and a bag of freebies!',.18],[4,.14,'Justine',k4.Justine,'And this plushie is coming home.',.32],[4,.28,'Bonsai',k4.Bonsai,'Awoo!',.42]];
 const layer=$('#bubs');
 const bubs=B.map(([ch,from,name,obj,text,to=.96])=>{const d=document.createElement('div');d.className='bub';d.innerHTML='<b></b><i></i>';d.firstChild.textContent=text;d.lastChild.textContent=name;layer.appendChild(d);return{ch,from,to,obj,d,on:false}});
