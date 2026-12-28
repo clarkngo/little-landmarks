@@ -23,7 +23,7 @@ Live site: https://clarkngo.github.io/little-landmarks/
 | Gen Con, Indianapolis | [`gen-con/`](gen-con/) | Live |
 | CES, Las Vegas | [`ces/`](ces/) | Live |
 | Leavenworth, Washington | [`leavenworth/`](leavenworth/) | Live |
-| Fremont Troll, Seattle | | Planned |
+| Fremont Troll, Seattle | [`fremont-troll/`](fremont-troll/) | Live |
 | Bellevue Downtown Park | | Planned |
 
 ## Adding a landmark
@@ -51,6 +51,7 @@ Each landmark page has its own track in `audio/`. It plays only after a visitor 
 | Gen Con | `audio/weekend-at-the-beach.mp3` (shared with Snoqualmie Falls for now) | Music by [EVGENY](https://pixabay.com/users/crab_audio-47493304/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=278154) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=278154) |
 | CES | `audio/japan-international.mp3` (shared with Akihabara for now) | Music by [Patrick Evans](https://pixabay.com/users/croxroc-31683855/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=376426) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=376426) |
 | Leavenworth | `audio/village-market.mp3` (shared with Pike Place for now) | Music by [Omar Faruque](https://pixabay.com/users/desifreemusic-28163210/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) from [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=608552) |
+| Fremont Troll | `audio/morning-stroll.mp3` (shared with Space Needle for now) | Music by [Alexandr Kazantsev](https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=604528) |
 | Snoqualmie Falls | `audio/weekend-at-the-beach.mp3` | Music by [EVGENY](https://pixabay.com/users/crab_audio-47493304/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=278154) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=278154) |
 
 ## Run locally

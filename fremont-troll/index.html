@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A night with the Fremont Troll · Little Landmarks</title>
+<meta name="description" content="A cozy, scroll-driven 3D night in Fremont, Seattle: walking up Troll Avenue under the Aurora Bridge, a giant troll crushing a car, a photo on its hand, the Center of the Universe signpost and rocket, and city lights on the ship canal, with Clark showing two visitors around.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#dfeaf0;--ink:#1f2a33;--deep:#101a36;--moss:#4e7a3a;--teal:#3bb3a6;--gold:#eea33a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#bubs{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:1;font:700 20px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(20,40,60,.4);background:linear-gradient(#7fb0e0,#dfeaf0)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:16px;padding:12px max(16px,4vw)}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px/1 Fredoka,sans-serif;color:#fff;text-decoration:none;text-shadow:0 2px 0 rgba(40,70,100,.35),0 4px 14px rgba(20,40,60,.3)}
+.brand svg{width:28px;height:28px;filter:drop-shadow(0 2px 3px rgba(20,40,60,.35))}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 13px;border-radius:999px;background:rgba(20,45,70,.32);white-space:nowrap}
+nav a:hover,nav a.cur{background:#fff;color:var(--ink)}
+nav a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:900px){nav{display:none}}
+
+#story{position:relative;z-index:3}
+.sec{height:170vh}
+.copy{position:sticky;top:86px;margin:0 max(16px,5vw);max-width:460px;transition:opacity .45s}
+.sec:not(.on) .copy{opacity:0}
+h1,h2{font:700 clamp(38px,6vw,52px)/1.05 Fredoka,sans-serif;margin:0 0 14px}
+.copy h1,.copy h2{color:#fff;text-shadow:0 3px 0 rgba(40,70,100,.35),0 10px 30px rgba(20,40,60,.35)}
+.copy p{background:rgba(255,255,255,.94);border-radius:18px;padding:14px 18px;margin:0;font-size:16.5px;box-shadow:0 10px 30px rgba(20,40,60,.18)}
+.sub{font:600 clamp(18px,2.4vw,22px)/1.3 Fredoka,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(20,40,60,.45);margin:-4px 0 16px}
+.w{display:inline-block;white-space:nowrap}
+.w span{display:inline-block}
+.on .pop .w span{animation:pop .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes pop{from{transform:translateY(.45em) scale(.3);opacity:0}}
+
+.bub{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;transition:opacity .35s}
+.bub.on{opacity:1}
+.bub b{position:relative;background:#fff;color:var(--ink);font:800 15px/1.2 Nunito,sans-serif;padding:9px 15px;border-radius:999px;box-shadow:0 6px 18px rgba(20,40,60,.22);white-space:nowrap}
+.bub b::after{content:"";position:absolute;left:50%;bottom:-5px;width:12px;height:12px;background:#fff;border-radius:2px;transform:translateX(-50%) rotate(45deg)}
+.bub i{font:800 13px Nunito,sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 8px 26px rgba(20,40,60,.25);transition:opacity .3s,transform .3s}
+#bar.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+#play{white-space:nowrap;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--gold);color:#2a1d08;font:800 15px Nunito,sans-serif;cursor:pointer}
+#play svg{width:16px;height:16px}
+#music{width:44px;height:44px;border:0;border-radius:50%;background:#e8eef2;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#music svg{width:20px;height:20px}
+#music[aria-pressed=true]{background:var(--teal);color:#fff}
+#music[aria-pressed=false] .on,#music[aria-pressed=true] .off{display:none}
+.dots{display:flex;gap:2px}
+.dots button{width:28px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#c7d3dc;transition:background .2s,transform .2s}
+.dots button.cur::before{background:var(--teal);transform:scale(1.35)}
+@media(max-width:380px){#bar{gap:4px;padding:5px 6px 5px 5px}#play{padding:0 12px 0 10px;gap:6px}.dots button{width:20px}}
+
+.band{position:relative;z-index:4;padding:clamp(48px,7vw,96px) max(16px,5vw)}
+.wrap{max-width:1240px;margin:0 auto}
+.facts{background:var(--deep);color:#fff}
+.facts h2,.next h2{font-size:clamp(34px,5vw,48px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 32px;margin:28px 0 40px}
+.figs strong{display:block;font:700 clamp(48px,7vw,72px)/1 Fredoka,sans-serif;color:#fff}
+.figs strong::after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--gold);margin-top:12px}
+.figs span{display:block;margin-top:10px;font-weight:700;max-width:30ch}
+.route{display:flex;flex-wrap:wrap;gap:10px;align-items:center;list-style:none;margin:0 0 28px;padding:0}
+.route li{background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800}
+.route li.leg{background:none;color:#bfe6e0;padding:0 4px;font-weight:800}
+.note{max-width:72ch;margin:0 0 14px;font-size:16px}
+.note a{color:#fff}
+.next{background:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:24px}
+.card{text-decoration:none;border-radius:22px;padding:22px 20px 20px;min-height:200px;display:flex;flex-direction:column;color:#fff}
+.card h3{font:700 26px/1.1 Fredoka,sans-serif;margin:0 0 8px}
+.card p{margin:0 0 16px;font-size:16px}
+.card em{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.22)}
+.card.here{outline:4px solid var(--gold);outline-offset:-4px}
+.card.here em{background:var(--gold);color:#2a1d08}
+footer{position:relative;z-index:4;background:#1f2a33;color:#dfe8ee;padding:28px max(16px,5vw) 96px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{font:700 18px Fredoka,sans-serif;color:#fff}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.on .pop .w span{animation:none}.bub,.copy{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D illustration of Fremont, Seattle, at night: Troll Avenue climbing under the Aurora Bridge, a huge concrete troll with a hubcap eye crushing a car, visitors climbing it for a photo, the Center of the Universe signpost and a rocket on a building, and city lights across the Lake Washington Ship Canal"></canvas>
+<div id="load">Tiptoeing under the bridge…</div>
+<div id="bubs" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><ellipse cx="16" cy="11" rx="12" ry="3.2" fill="#eea33a"/><path d="M6 13h20l-3 3H9z" fill="#fff"/><path d="M14 16l-4 14M18 16l4 14M16 16v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Little Landmarks</a>
+  <nav aria-label="Chapters">
+    <a href="#troll-avenue" data-k="0">Troll Avenue</a><a href="#the-troll" data-k="1">The troll</a><a href="#photo" data-k="2">Photo time</a><a href="#universe" data-k="3">The universe</a><a href="#canal" data-k="4">The canal</a><a href="#facts">Facts</a>
+  </nav>
+</header>
+
+<main id="story">
+  <section class="sec on" id="troll-avenue">
+    <div class="copy">
+      <h1 class="pop">A night with the Fremont Troll</h1>
+      <div class="sub">Seattle's favorite surprise, best seen after dark</div>
+      <p>When friends visit Seattle, Clark saves one stop for after dark. They park in Fremont and walk up Troll Avenue, into the shadows under the Aurora Bridge. Cars rumble far overhead. The visitors have no idea what is waiting at the top. Scroll, or press play.</p>
+    </div>
+  </section>
+  <section class="sec" id="the-troll">
+    <div class="copy">
+      <h2 class="pop">Under the bridge</h2>
+      <p>Out of the dark, a giant troll climbs from the ground, one shiny eye glaring down the street. Its left hand is crushing a real car. Every time, the visitors jump, and every time, Clark laughs. That is why Clark brings them at night.</p>
+    </div>
+  </section>
+  <section class="sec" id="photo">
+    <div class="copy">
+      <h2 class="pop">Photo time</h2>
+      <p>Visitors are allowed to climb the troll, so up they go. One sits on its hand, one leans on its hair, and Clark backs up for the picture. The flash lights up the troll's hubcap eye for a split second.</p>
+    </div>
+  </section>
+  <section class="sec" id="universe">
+    <div class="copy">
+      <h2 class="pop">The center of the universe</h2>
+      <p>A few blocks down, Fremont calls itself the Center of the Universe, and a signpost says so, with arrows pointing to the troll, the rocket and the moon. Across the street, a rocket stands on the corner of a building, as if it is about to lift off.</p>
+    </div>
+  </section>
+  <section class="sec" id="canal">
+    <div class="copy">
+      <h2 class="pop">Lights on the canal</h2>
+      <p>The walk ends by the ship canal. Queen Anne Hill twinkles across the water, the Space Needle glows in the distance, and headlights stream across the Aurora Bridge high above. Bonsai the pup, Clark's childhood dog, comes along in spirit.</p>
+    </div>
+  </section>
+</main>
+
+<section class="band facts" id="facts">
+  <div class="wrap">
+    <h2>The Fremont Troll in numbers</h2>
+    <div class="figs">
+      <div><strong>1990</strong><span>the year four local artists built the troll for the Fremont Arts Council</span></div>
+      <div><strong>18 feet</strong><span>tall, made of steel rebar, wire and concrete</span></div>
+      <div><strong>1 hubcap</strong><span>for an eye, from a Volkswagen Beetle, and a real Beetle in its hand</span></div>
+      <div><strong>167 feet</strong><span>from the Aurora Bridge deck down to the water, a commonly cited figure</span></div>
+    </div>
+    <ol class="route" aria-label="The route in this story">
+      <li>Troll Avenue</li><li class="leg">→</li><li>The Fremont Troll</li><li class="leg">→</li><li>Photo time</li><li class="leg">→</li><li>Center of the Universe</li><li class="leg">→</li><li>The ship canal</li>
+    </ol>
+    <p class="note">The troll was made by Steve Badanes, Will Martin, Donna Walter and Ross Whitehead. The street below it was renamed Troll Avenue in 2005. The Aurora Bridge, officially the George Washington Memorial Bridge, opened in 1932.</p>
+    <p class="note">Facts are from Wikipedia, HistoryLink, Atlas Obscura and Roadside America. The visitors are made up, and the scene is an illustration, not a map and not to scale.</p>
+  </div>
+</section>
+
+<section class="band next" id="next">
+  <div class="wrap">
+    <h2>More little landmarks</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b><a href="../" style="text-decoration:none">Little Landmarks</a></b><span>Characters are made up; scenes are illustrations, not to scale. Music by <a href="https://pixabay.com/users/greenrocketaudio-57483102/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=604528">Alexandr Kazantsev</a> from <a href="https://pixabay.com//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=604528">Pixabay</a>.</span></div>
+</footer>
+<div id="bar">
+  <button id="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="pi" d="M4 2l10 6-10 6z" fill="currentColor"/></svg><span>Play the day</span></button>
+  <button id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const STOPS=[
+  ['Space Needle','Seattle, Washington','Visit','#2f8f86',0,'../space-needle/'],
+  ['Pike Place Market','Seattle, Washington','Visit','#c8352e',0,'../pike-place/'],
+  ['City University of Seattle','Seattle, Washington','Visit','#002d5c',0,'../cityu-seattle/'],
+  ['Snoqualmie Falls','Snoqualmie, Washington','Visit','#2f7fa8',0,'../snoqualmie-falls/'],
+  ['McCormick Park','Duvall, Washington','Visit','#b8632f',0,'../mccormick-park/'],
+  ['Bonifacio Monument','Caloocan, Philippines','Visit','#0038a8',0,'../bonifacio-monument/'],
+  ['Mount Sinai','South Sinai, Egypt','Visit','#6a4c93',0,'../mount-sinai/'],
+  ['Raohe Night Market','Taipei, Taiwan','Visit','#c2417a',0,'../raohe-night-market/'],
+  ['Akihabara','Tokyo, Japan','Visit','#c4470a',0,'../akihabara/'],
+  ['Canton Fair','Guangzhou, China','Visit','#2a7a8c',0,'../canton-fair/'],
+  ['PAX West','Seattle, Washington','Visit','#7a3fd0',0,'../pax-west/'],
+  ['PAX Unplugged','Philadelphia, Pennsylvania','Visit','#2f7a5a',0,'../pax-unplugged/'],
+  ['Gen Con','Indianapolis, Indiana','Visit','#3a5fae',0,'../gen-con/'],
+  ['CES','Las Vegas, Nevada','Visit','#c8306a',0,'../ces/'],
+  ['Leavenworth','Leavenworth, Washington','Visit','#8a5a3c',0,'../leavenworth/'],
+  ['Fremont Troll','Seattle, Washington','You are here','#5f6f62',1],
+  ['All landmarks','See the whole collection','Back to home','#1f2a33',0,'../']
+];
+$('#cards').innerHTML=STOPS.map(([n,p,t,c,h,href])=>`<${href?`a href="${href}"`:'div'} class="card${h?' here':''}" style="background:${c}"><h3>${n}</h3><p>${p}</p><em>${t}</em></${href?'a':'div'}>`).join('');
+const CH=['Troll Avenue','The troll','Photo time','The universe','The canal'];
+$('#dots').innerHTML=CH.map((n,i)=>`<button data-k="${i}" aria-label="Go to ${n}"></button>`).join('');
+document.querySelectorAll('.pop').forEach(h=>{const t=h.textContent;let i=0;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ')});
+
+/* music: starts only on a click */
+const mb=$('#music'),au=new Audio('../audio/morning-stroll.mp3');au.loop=true;au.volume=.45;au.preload='none';
+const pref=()=>{try{return localStorage.getItem('ll-music')}catch(e){return null}};
+function music(on){if(on)au.play().then(()=>mb.setAttribute('aria-pressed','true'),()=>mb.setAttribute('aria-pressed','false'));else{au.pause();mb.setAttribute('aria-pressed','false')}try{localStorage.setItem('ll-music',on?'on':'off')}catch(e){}}
+mb.onclick=()=>music(au.paused);
+window.startMusic=()=>{if(au.paused&&pref()!=='off')music(true)};
+
+if(!window.THREE){$('#load').textContent='The 3D scene could not load. The story text still works.'}
+else try{init()}catch(err){$('#load').textContent='The 3D scene hit a problem: '+err.message}
+
+
+function init(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+const sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));
+let seed=88;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rr=(a,b)=>a+rnd()*(b-a),pick=a=>a[Math.floor(rnd()*a.length)];
+const faceTo=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z);
+
+const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();
+S.fog=new THREE.Fog(lin('#dfeaf0'),140,900);
+const cam=new THREE.PerspectiveCamera(45,1,.2,5000);
+
+const mc={};
+const M=(h,o)=>{const k=h+(o?JSON.stringify(o):'');return mc[k]||(mc[k]=new THREE.MeshStandardMaterial(Object.assign({color:lin(h),roughness:.85},o||{})))};
+function add(g,m,x=0,y=0,z=0,p=S,sh=true){const o=new THREE.Mesh(g,typeof m=='string'?M(m):m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o}
+const box=(w,h,d,m,x,y,z,p,sh)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p,sh);
+const wb=(x0,x1,y0,y1,z0,z1,m,sh,p)=>box(x1-x0,y1-y0,z1-z0,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,p,sh);
+const sph=new THREE.SphereGeometry(1,20,14);
+const DS=THREE.DoubleSide;
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+const plane=(w,h,m,x,y,z,ry=0,p=S)=>{const o=add(new THREE.PlaneGeometry(w,h),m,x,y,z,p,false);o.rotation.y=ry;return o};
+function rod(a,b,r,m,p=S){const d=b.clone().sub(a),len=d.length();const c=add(new THREE.CylinderGeometry(r,r,len,10),m,0,0,0,p);c.position.copy(a).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return c}
+
+/* sky and light */
+const skyU={top:{value:new THREE.Color('#7fb0e0')},bot:{value:new THREE.Color('#dfeaf0')},sun:{value:V(-.5,.75,-.45)},glow:{value:1}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2200,32,16),new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top,bot,sun;uniform float glow;varying vec3 vP;void main(){float h=clamp(vP.y,0.,1.);vec3 c=mix(bot,top,pow(h,.55));float s=max(dot(vP,normalize(sun)),0.);c+=vec3(1.,.8,.55)*(pow(s,10.)*.45+pow(s,500.)*1.3)*glow;gl_FragColor=vec4(c,1.);}'}));
+S.add(sky);
+const hemi=new THREE.HemisphereLight(lin('#e8f1ff'),lin('#6f7a5c'),.7);S.add(hemi);
+const sun=new THREE.DirectionalLight(lin('#fff1dc'),.95);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:600});sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;
+S.add(sun,sun.target);
+
+const H=(x,z)=>0;
+const flat=(w,d,m,x,y,z)=>{const o=add(new THREE.PlaneGeometry(w,d),m,x,y,z,S,false);o.rotation.x=-Math.PI/2;return o};
+const FONT='"Fredoka","Nunito","Arial Rounded MT Bold",sans-serif';
+const glowMs=[];
+const gmC={};function glowMat(t,g){const key=t.uuid+g;if(gmC[key])return gmC[key];const m=new THREE.MeshStandardMaterial({map:t,emissive:lin('#ffffff'),emissiveMap:t,emissiveIntensity:g,side:DS,roughness:.6});m.userData.g=g;glowMs.push(m);return gmC[key]=m}
+const stC={};function signTex(text,bg,fg,sub){const key=[text,bg,fg,sub].join('|');if(stC[key])return stC[key];const w=Math.max(40*text.length+40,sub?sub.length*20+28:0),h=sub?112:84;return stC[key]=canvasTex(w,h,(x,W,Hh)=>{x.fillStyle=bg;x.fillRect(0,0,W,Hh);x.fillStyle=fg;x.font='800 54px '+FONT;x.textAlign='center';x.textBaseline='middle';x.fillText(text,W/2,sub?42:Hh/2+3);if(sub){x.font='700 22px '+FONT;x.fillText(sub,W/2,90)}})}
+function sign(text,bg,fg,w,h,x,y,z,ry=0,p=S,glow=1,sub){const o=add(new THREE.PlaneGeometry(w,h),glowMat(signTex(text,bg,fg,sub),glow),x,y,z,p,false);o.rotation.y=ry;return o}
+const glassT=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#8fb8cc';x.fillRect(0,0,w,h);x.fillStyle='#b0d4e4';x.fillRect(4,4,58,120);x.fillStyle='#7ea8c0';x.fillRect(66,4,58,120);x.fillStyle='#e8eef2';x.fillRect(0,0,w,3);x.fillRect(0,0,3,h);x.fillRect(62,0,4,h)});
+const wallM=new THREE.MeshStandardMaterial({color:lin('#ffffff'),map:glassT,emissive:lin('#ffe2b0'),emissiveMap:glassT,emissiveIntensity:0,roughness:.25,metalness:.25});
+function gwall(x0,x1,y0,y1,z0,z1,m=wallM,sx=6,sy=8){const w=x1-x0,d=z1-z0,hh=y1-y0,g=new THREE.BoxGeometry(w,hh,d),uv=g.attributes.uv,D=[[d,hh],[d,hh],[w,d],[w,d],[w,hh],[w,hh]];for(let f=0;f<6;f++)for(let k=0;k<4;k++){const i=f*4+k;uv.setXY(i,uv.getX(i)*D[f][0]/sx,uv.getY(i)*D[f][1]/sy)}const o=add(g,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=false;return o}
+/* the street in front: a road from x -400 to 400, sidewalks on both sides */
+function street(){flat(4000,4000,M('#8c8a84'),0,-.02,0);flat(800,14,M('#4a4c52'),0,.01,15);flat(800,8,M('#c9c4ba'),0,.012,4);flat(800,8,M('#c9c4ba'),0,.012,26);
+ for(let x=-396;x<400;x+=8)box(4,.02,.25,M('#e8c04a'),x,.02,15,S,false);
+ for(const cx of[-90,90])for(let i=0;i<7;i++)box(1.2,.02,10,M('#f4f4f2'),cx-6+i*2,.02,15,S,false)}
+/* an instanced crowd */
+function crowd(pts,shirts=['#1f2a33','#3a3f46','#7a3fd0','#2f5d7c','#c8352e','#3d7a4a','#e0a33a','#1f1a1c','#e8409a','#18a058']){
+ const n=pts.length,body=new THREE.InstancedMesh(new THREE.CylinderGeometry(.34,.42,1.75,10),new THREE.MeshStandardMaterial({roughness:.8}),n),head=new THREE.InstancedMesh(sph,M('#e0b090'),n),hair=new THREE.InstancedMesh(new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,1.6),new THREE.MeshStandardMaterial({roughness:.8}),n),d=new THREE.Object3D(),c=new THREE.Color();
+ pts.forEach(([x,z,y=0],i)=>{const s=rr(.95,1.25);d.position.set(x,y+.875*s,z);d.scale.set(s,s,s);d.rotation.set(0,0,0);d.updateMatrix();body.setMatrixAt(i,d.matrix);body.setColorAt(i,c.set(pick(shirts)).convertSRGBToLinear());
+  d.position.set(x,y+2.05*s,z);d.scale.setScalar(.34*s);d.updateMatrix();head.setMatrixAt(i,d.matrix);d.position.y+=.04;d.scale.setScalar(.36*s);d.updateMatrix();hair.setMatrixAt(i,d.matrix);head.setColorAt(i,c.set(pick(['#e0b090','#c98e6a','#f0cfb0','#a8714c','#8a5a3a'])).convertSRGBToLinear());hair.setColorAt(i,c.set(pick(['#1f1a1c','#3a2418','#6b3f22','#d8b070','#8a8f94'])).convertSRGBToLinear())});
+ for(const im of[body,head,hair]){im.castShadow=true;S.add(im)}}
+/* the city */
+const winT=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.fillStyle='#5a6a78';for(let r=0;r<2;r++)for(let c=0;c<4;c++)x.fillRect(c*32+4,r*64+8,24,48)});
+const winE=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);for(let r=0;r<2;r++)for(let c=0;c<4;c++)if(rnd()<.55){x.fillStyle=pick(['#ffd9a0','#ffe8c8','#bfe0ff','#ffffff']);x.fillRect(c*32+4,r*64+8,24,48)}});
+let bMats=[];
+function bld(x0,x1,z0,z1,h){const w=x1-x0,d=z1-z0,g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv,D=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let k=0;k<4;k++){const i=f*4+k;uv.setXY(i,uv.getX(i)*D[f][0]/4,uv.getY(i)*D[f][1]/4)}return add(g,pick(bMats),(x0+x1)/2,h/2,(z0+z1)/2)}
+function city(cols,KO,hf,skip,X=700,Z0=-700,Z1=800,step=28){bMats=cols.map(c=>new THREE.MeshStandardMaterial({color:lin(c),map:winT,emissive:lin('#ffffff'),emissiveMap:winE,emissiveIntensity:.05,roughness:.5,metalness:.2}));
+ for(let gx=-X;gx<=X;gx+=step)for(let gz=Z0;gz<=Z1;gz+=step){const x=gx+rr(-3,3),z=gz+rr(-3,3),hw=rr(7,11),hd=rr(7,11);if(KO.some(([a,b,c,d])=>x+hw>a&&x-hw<b&&z+hd>c&&z-hd<d))continue;if(skip&&skip(x,z))continue;bld(x-hw,x+hw,z-hd,z+hd,hf(x,z))}}
+const lampM=new THREE.MeshStandardMaterial({color:lin('#fff4dc'),emissive:lin('#ffe0a8'),emissiveIntensity:.2});
+function trees(pts,leaf='#4f7a3a'){const tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.3,3,8),M('#6a4a32'),pts.length),cn=new THREE.InstancedMesh(sph,M(leaf),pts.length),d=new THREE.Object3D();
+ pts.forEach(([x,z],i)=>{d.position.set(x,1.5,z);d.scale.setScalar(1);d.updateMatrix();tr.setMatrixAt(i,d.matrix);d.position.set(x,4,z);d.scale.set(2.2,2,2.2);d.updateMatrix();cn.setMatrixAt(i,d.matrix)});for(const im of[tr,cn]){im.castShadow=true;S.add(im)}}
+function lamp(x,z){rod(V(x,0,z),V(x,5,z),.07,M('#5a5e64'));add(sph,lampM,x,5.1,z,S,false).scale.set(.3,.2,.3)}
+let CAR0=-400,CAR1=400;const cars=[];function makeCars(n){for(let i=0;i<n;i++){const g=new THREE.Group(),c=pick(['#c8352e','#f4f4f2','#2f5d7c','#3a3f46','#e0a33a','#18a058']);box(4,1,1.9,M(c,{metalness:.3,roughness:.4}),0,.8,0,g);box(2.2,.8,1.7,M('#2a3440',{roughness:.2}),-.2,1.6,0,g,false);
+ for(const a of[-1.3,1.3])for(const b of[-.95,.95])add(new THREE.CylinderGeometry(.36,.36,.25,12),M('#1f1a1c'),a,.36,b,g,false).rotation.x=Math.PI/2;
+ const hl=new THREE.MeshStandardMaterial({color:lin('#fff4d0'),emissive:lin('#fff0c0'),emissiveIntensity:.2});for(const b of[-.6,.6])box(.05,.2,.35,hl,2.02,.9,b,g,false);g.userData={hl,dir:i%2?1:-1,o:i*90};S.add(g);cars.push(g)}}
+const ceilM=new THREE.MeshStandardMaterial({color:lin('#ffffff'),emissive:lin('#fff8ec'),emissiveIntensity:.8});
+function ceilLights(x0,x1,z0,z1,y){for(let x=x0;x<=x1;x+=15)for(let z=z0;z<=z1;z+=16){const o=add(new THREE.PlaneGeometry(6,1.2),ceilM,x,y-.05,z,S,false);o.rotation.x=Math.PI/2}}
+function hangSign(t,w,x,z,y=16,top=30){sign(t,'#1f2a33','#ffffff',w,2,x,y,z,0,S,.8);for(const s of[-1,1])rod(V(x+s*w/3,y+1,z),V(x+s*w/3,top,z),.03,M('#8a8f94'))}
+/* Fremont at night: Troll Avenue under the Aurora Bridge, the troll at its top, the Center of the Universe signpost, and the ship canal */
+const TRX=0,TRZ=-40;/* the troll */
+const CX=86,CZ=28.6;/* the signpost */
+const RX=100.6;/* the rocket, on a building corner */
+const deckY=z=>15+45*sm(cl((z+40)/260));
+street();
+{const g=add(new THREE.PlaneGeometry(4000,4000),M('#26301f'),0,.004,0,S,false);g.rotation.x=-Math.PI/2}
+flat(12,190,M('#3a3c42',{roughness:.5}),0,.011,55);for(const x of[-8.5,8.5])flat(5,180,M('#8a867c'),x,.012,60);
+/* the Aurora Bridge: a long deck on concrete piers, then a steel truss over the canal */
+const conM=M('#9a968c'),stlM=M('#5a7468',{metalness:.4,roughness:.5}),deckM=M('#8a867e');
+for(let z=-110;z<480;z+=20){const zc=z+10,y=deckY(zc),a=Math.atan2(deckY(z+20)-deckY(z),20);const d=box(24,1.4,20.6,deckM,0,y,zc);d.rotation.x=-a;
+ for(const s of[-1,1])box(.5,1.1,20.4,conM,s*11.8,y+1.2,zc,S,false).rotation.x=-a;
+ for(const s of[-1,1])add(sph,lampM,s*11.4,y+3,zc,S,false).scale.setScalar(.28);for(const s of[-1,1])rod(V(s*11.4,y+.7,zc),V(s*11.4,y+2.9,zc),.06,M('#4a4e54'));
+ for(let k=0;k<2;k++)box(24,.7,.5,conM,0,deckY(z+k*10)-1.05,z+k*10,S,false)}
+for(let z=20;z<480;z+=40){if(z>160&&z<310)continue;const h=deckY(z)-.7;for(const s of[-1,1])box(1.8,h,1.8,conM,s*11,h/2,z);box(23.8,1.2,1.2,conM,0,h-1.2,z,S,false);if(h>24)box(23.8,1,1,conM,0,h*.5,z,S,false)}
+for(const z of[176,294]){const h=deckY(z)-14;box(26,h,5,conM,0,h/2,z)}
+for(const s of[-1,1]){const x=s*10;let prev=null;for(let z=176;z<=294;z+=7.375){const top=deckY(z)-.8,dep=5+11*((Math.abs(z-235)/59)**2),bot=deckY(z)-dep,pt=V(x,top,z),pb=V(x,bot,z);rod(pt,pb,.22,stlM);if(prev){rod(prev[0],pt,.3,stlM);rod(prev[1],pb,.32,stlM);rod(prev[0],pb,.18,stlM)}prev=[pt,pb]}}
+/* the hill the troll climbs out of */
+const dirtM=M('#3a3226',{roughness:1}),ivyM=M('#24331f',{roughness:1});
+add(sph,dirtM,0,-4,-70,S,false).scale.set(60,15,34);add(sph,dirtM,TRX,0,TRZ-3,S,false).scale.set(16,3.4,9);
+for(let i=0;i<50;i++){const x=rr(-40,40),z=rr(-80,-52),y=-4+15*Math.sqrt(Math.max(0,1-(x/60)**2-((z+70)/34)**2));add(sph,ivyM,x,y,z,S,false).scale.set(rr(2,4),rr(.6,1.2),rr(2,4))}
+/* the troll: shaggy hair, one hubcap eye, and a car crushed in its left hand */
+const trM=M('#7c7a72',{roughness:.95}),trD=M('#5e5c56',{roughness:1});
+const troll=new THREE.Group();troll.position.set(TRX,0,TRZ);troll.scale.setScalar(1.35);S.add(troll);
+add(sph,trM,-.4,4.4,0,troll).scale.set(3.4,3.1,2.9);
+add(sph,trM,-.4,1.4,-.6,troll).scale.set(4.6,2.4,3.4);
+for(let i=0;i<46;i++){const a=rr(-2.6,2.6),b=rr(.15,1.3),x=-.4+Math.sin(a)*3.3*Math.cos(b*.6),y=4.4+Math.cos(a)*1.4+b*1.3,z=-Math.abs(Math.cos(a))*1.4-b*.6;const c=add(new THREE.ConeGeometry(.55,rr(3,5),5),trD,x,y,z,troll,false);c.rotation.set(-1.2-rnd()*.6,0,a*.5);}
+for(let i=0;i<18;i++){const x=-3.6+rr(-.8,.5),y=rr(1.2,5.2),z=rr(-.6,1.8);const c=add(new THREE.ConeGeometry(.5,rr(2.4,3.6),5),trD,x,y,z,troll,false);c.rotation.set(rr(-.4,.4),0,2.6+rr(-.3,.3))}
+for(let i=0;i<9;i++){const c=add(new THREE.ConeGeometry(.45,rr(2.2,3),5),trD,-1.6+i*.34,6.4-i*.18,2.2,troll,false);c.rotation.set(2.5,0,.4-i*.06)}
+box(3.6,.5,.9,trD,.4,5.5,2.3,troll,false);
+const hub=add(new THREE.CylinderGeometry(.62,.62,.2,24),M('#c8ccd0',{metalness:.9,roughness:.2}),1,4.9,2.55,troll,false);hub.rotation.x=Math.PI/2;add(sph,M('#e8ecf0',{metalness:.9,roughness:.15}),1,4.9,2.66,troll,false).scale.set(.24,.24,.08);
+add(sph,trM,.3,3.9,2.9,troll).scale.set(.9,1,1.3);add(sph,trM,.3,3.3,3.5,troll,false).scale.set(.7,.6,.6);
+box(2,.18,.3,M('#2a2826'),.2,2.5,2.6,troll,false);
+/* the arm and hand, squeezing the car */
+rod(V(3.4,1.2,-.4),V(6,2.4,3.4),1.1,trM,troll);add(sph,trM,6.2,2.6,3.6,troll).scale.set(1.5,1.1,1.4);
+const carG=new THREE.Group();carG.position.set(6.8,1.05,5.2);carG.rotation.set(.18,-.5,-.12);troll.add(carG);
+{const cm=M('#6c7278',{roughness:.7}),wm=M('#2a3038',{roughness:.3});add(sph,cm,0,.75,0,carG).scale.set(1.15,.9,2);add(sph,wm,0,1.15,.1,carG,false).scale.set(.95,.55,1.1);
+ for(const s of[-1,1])for(const t of[-1,1]){add(sph,cm,s*1.05,.45,t*1.25,carG,false).scale.set(.38,.5,.62);add(new THREE.CylinderGeometry(.42,.42,.3,14),M('#2a2826'),s*1.1,.35,t*1.25,carG,false).rotation.z=Math.PI/2}
+ for(const s of[-1,1])add(sph,M('#d8d4c8'),s*.6,.7,1.95,carG,false).scale.set(.22,.22,.08)}
+for(let i=0;i<4;i++){const a=-.45+i*.3;rod(V(6.6+i*.1,3.2,3.6+i*.5),V(7+Math.sin(a)*.6,2.6,5.4+i*.4),.36,trM,troll);rod(V(7+Math.sin(a)*.6,2.6,5.4+i*.4),V(7.4+Math.sin(a)*.8,1.4,5.6+i*.45),.3,trM,troll)}
+/* the street signs and a few lamps */
+sign('TROLL AVE N','#18603a','#ffffff',4.4,.8,10.6,4.2,24,0,S,.7);rod(V(10.6,0,24),V(10.6,4.6,24),.06,M('#5a5e64'));
+for(const z of[40,80,120,160])for(const s of[-1,1])lamp(s*10.4,z);for(let x=-200;x<=260;x+=26){if(Math.abs(x)<14)continue;lamp(x,3.6);lamp(x+13,26.4)}
+/* the Center of the Universe signpost */
+rod(V(CX,0,CZ),V(CX,6.6,CZ),.12,M('#2a2a2e'));
+sign('CENTER OF THE UNIVERSE','#1f2a5a','#ffd21f',4.6,.9,CX,6.6,CZ+.15,0,S,1);
+[['TROLL',.5,-2.6],['ROCKET',2.6,-1.6],['SPACE NEEDLE',-2.2,-.6],['THE CANAL',-.9,.4],['THE MOON',1.2,1.4]].forEach(([t,ry,dy])=>{const g=new THREE.Group();g.position.set(CX,5.2+dy*.55,CZ);g.rotation.y=ry;S.add(g);const w=t.length*.28+.9;sign(t,'#f4ecd8','#2a2a2e',w,.55,w/2+.15,0,.012,0,g,.8);sign(t,'#f4ecd8','#2a2a2e',w,.55,w/2+.15,0,-.012,Math.PI,g,.8)});
+/* the rocket on the building corner */
+const rocket=new THREE.Group();rocket.position.set(RX,0,1.4);S.add(rocket);
+{const rm=new THREE.MeshStandardMaterial({color:lin('#e8e4dc'),emissive:lin('#8a8a96'),emissiveIntensity:.35,roughness:.5}),rk=M('#1f1f24');add(new THREE.CylinderGeometry(.9,.9,12,20),rm,0,8,0,rocket);add(new THREE.ConeGeometry(.9,3.2,20),rk,0,15.6,0,rocket);
+ for(const y of[4.2,10])add(new THREE.CylinderGeometry(.92,.92,.5,20),rk,0,y,0,rocket,false);for(let i=0;i<4;i++){const f=box(.12,2.6,1.4,rk,0,2.8,0,rocket,false);f.rotation.y=i*Math.PI/2;f.translateZ(1.2)}
+ for(const y of[5,9])rod(V(-1.5,y,-1.4),V(0,y,0),.08,M('#5a5e64'),rocket)}
+const rocketGlow=new THREE.MeshBasicMaterial({color:lin('#ffb060'),transparent:true,opacity:.6,depthWrite:false});add(new THREE.ConeGeometry(.7,2.2,16),rocketGlow,0,1,0,rocket,false).rotation.x=Math.PI;
+/* the canal, its banks and the trail */
+const waterM=new THREE.MeshStandardMaterial({color:lin('#0c1630'),roughness:.12,metalness:.6});
+flat(4000,92,waterM,0,.03,235);for(const z of[189,281])box(4000,.5,1,M('#6a665c'),0,.25,z,S,false);flat(4000,5,M('#4a4a4e'),0,.02,184);
+const glints=[];for(let i=0;i<40;i++){const x=rr(-300,300),o=flat(rr(.4,1),rr(8,24),new THREE.MeshBasicMaterial({color:lin(pick(['#ffd890','#ffe8c0','#a8c8ff','#ff9a70'])),transparent:true,opacity:.5,depthWrite:false}),x,.05,rr(200,270));glints.push(o)}
+/* Fremont: houses and shops, a wide street, and the bridge corridor */
+city(['#c8b8a0','#a8b0b8','#d8c8a8','#9aa08c','#c0a890','#b8b0c8','#a89888','#d0c0b0'],[[-26,26,-120,200],[-400,400,-2,32],[-60,70,30,190],[-1e4,1e4,176,1e4],[-60,60,-100,-46],[60,112,-30,0],[70,130,30,60]],(x,z)=>rr(6,13),null,420,-360,176,22);
+bld(68,99,-18,-1,11);
+/* Queen Anne hill across the water, with its lights */
+const QA=(x,z)=>-80+200*Math.sqrt(Math.max(0,1-(x/720)**2-((z-640)/360)**2));
+add(sph,M('#141a22',{roughness:1}),0,-80,640,S,false).scale.set(720,200,360);
+{const pts=[];for(let i=0;i<4000&&pts.length<700;i++){const x=rr(-600,600),z=rr(300,640),y=QA(x,z);if(y<2)continue;pts.push([x,y,z])}
+ const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1.6,1.2,.4),new THREE.MeshBasicMaterial({color:0xffffff}),pts.length),d=new THREE.Object3D(),c=new THREE.Color();pts.forEach(([x,y,z],i)=>{d.position.set(x,y+.8,z);d.updateMatrix();im.setMatrixAt(i,d.matrix);im.setColorAt(i,c.set(pick(['#ffcf80','#ffe0a8','#ffd890','#dfe8ff'])).convertSRGBToLinear())});S.add(im)}
+/* downtown beyond, and the Space Needle */
+for(let i=0;i<34;i++){const x=rr(-160,380),z=rr(1250,1520),w=rr(16,30),h=rr(60,230);bld(x-w/2,x+w/2,z-w/2,z+w/2,h)}
+{const nx=-240,nz=980,nm=M('#e8e4dc'),glowR=new THREE.MeshBasicMaterial({color:lin('#ffe8c0')});for(let i=0;i<3;i++){const a=i/3*Math.PI*2;rod(V(nx+Math.cos(a)*14,0,nz+Math.sin(a)*14),V(nx+Math.cos(a)*3,150,nz+Math.sin(a)*3),2,nm)}
+ add(new THREE.CylinderGeometry(22,14,8,28),nm,nx,152,nz,S,false);add(new THREE.CylinderGeometry(22.4,22.4,1.6,28),glowR,nx,154,nz,S,false);add(new THREE.CylinderGeometry(9,12,5,20),nm,nx,159,nz,S,false);rod(V(nx,160,nz),V(nx,190,nz),.8,nm);add(sph,new THREE.MeshBasicMaterial({color:lin('#ff4040')}),nx,191,nz,S,false).scale.setScalar(1.4)}
+/* cars on the bridge deck, headlights and taillights */
+const deckCars=[];{const hl=new THREE.MeshBasicMaterial({color:lin('#fff4d0')}),tl=new THREE.MeshBasicMaterial({color:lin('#ff3030')});
+ for(let i=0;i<16;i++){const g=new THREE.Group(),dir=i%2?1:-1;box(1.8,.9,3.8,M(pick(['#2a3038','#5a6068','#7a2a2a','#d8d4cc','#2a3a5a'])),0,.45,0,g,false);box(1.6,.6,2,M('#1a1e24'),0,1.1,-.2,g,false);
+  for(const s of[-1,1]){add(sph,hl,s*.6,.55,dir*1.92,g,false).scale.setScalar(.16);add(sph,tl,s*.65,.55,-dir*1.92,g,false).scale.setScalar(.13)}g.userData={dir,o:i*61};S.add(g);deckCars.push(g)}}
+/* a few other night visitors */
+{const pts=[];for(const [x,z] of[[-10,-26],[-12,-22],[13,-24],[15,-20],[-7,-14]])pts.push([x,z]);for(let i=0;i<200&&pts.length<60;i++){const x=rr(-260,300),z=rr(1.4,6.4);if(Math.abs(x-CX)<14)continue;pts.push([x,z])}for(let i=0;i<120&&pts.length<90;i++){const x=rr(-200,200),z=rr(182,186);if(x>14&&x<54)continue;pts.push([x,z])}
+ crowd(pts,['#1f2a33','#3a3f46','#2f4a72','#5a2a2a','#2f5a3a','#1f1a1c','#6a5a4a'])}
+makeCars(6);
+/* warm lights where the story stops */
+const LTS=[[4,7,38,'#ffcf90',1,30],[2,11,-22,'#ffd8a0',1.8,44],[14,6,-30,'#a8c0ff',.9,30],[CX-2,8,CZ+4,'#ffd8a0',1.3,26],[RX-5,9,9,'#ffd8a0',1.6,26],[34,7,176,'#ffd8a0',1.2,26]].map(([x,y,z,c,i,d])=>{const l=new THREE.PointLight(lin(c),i,d,1.4);l.position.set(x,y,z);S.add(l);return l});
+const flashL=new THREE.PointLight(lin('#ffffff'),0,30,1.2);S.add(flashL);
+
+/* characters */
+const KD={Mika:{skin:'#f3cfb3',hair:'#4a2f24',shirt:'#f08a3c',pants:'#45598a',style:'bun'},Jun:{skin:'#e9bf98',hair:'#1f1c26',shirt:'#5fb3a1',pants:'#37406a',style:'spiky',stripes:1},Rosa:{skin:'#d9a27c',hair:'#6b3f22',shirt:'#c98ae0',pants:'#5a4a7c',style:'pony',stripes:1},Lola:{skin:'#c99a74',hair:'#d8d4cc',shirt:'#3a78b8',pants:'#5a4a5c',style:'bun'},Vendor:{skin:'#b98a64',hair:'#1f1c26',shirt:'#f4ecdc',pants:'#3a3f46',style:'spiky'}};
+const legG=new THREE.CylinderGeometry(.1,.11,.38,10),bodyG=new THREE.CylinderGeometry(.27,.36,.6,18),armG=new THREE.CylinderGeometry(.075,.085,.4,8),hairG=new THREE.SphereGeometry(.545,26,16,0,Math.PI*2,0,1.95),coneG=new THREE.ConeGeometry(.12,.3,8);
+const ringA=new THREE.TorusGeometry(.336,.03,6,28),ringB=new THREE.TorusGeometry(.316,.03,6,28);
+const P=(geo,m,x,y,z,p,sx,sy,sz)=>{const k=add(geo,m,x,y,z,p);if(sx)k.scale.set(sx,sy??sx,sz??sx);return k};
+const people=[];
+function kid(n,x,y,z,face,parent=S){const o=KD[n],g=new THREE.Group();
+ for(const s of[-1,1]){P(legG,o.pants,s*.13,.2,0,g);P(sph,'#3b3340',s*.13,.05,.05,g,.12,.08,.17)}
+ P(bodyG,o.shirt,0,.68,0,g);
+ if(o.stripes){P(ringA,'#ffffff',0,.56,0,g).rotation.x=Math.PI/2;P(ringB,'#ffffff',0,.7,0,g).rotation.x=Math.PI/2}
+ const arms=[];for(const s of[-1,1]){const a=new THREE.Group();a.position.set(s*.3,.92,0);a.rotation.z=s*.32;g.add(a);P(armG,o.shirt,0,-.2,0,a);P(sph,o.skin,0,-.42,0,a,.095);arms.push(a)}
+ const h=new THREE.Group();h.position.y=1.36;g.add(h);
+ P(sph,o.skin,0,0,0,h,.5,.47,.47);P(hairG,o.hair,0,.03,-.02,h).rotation.x=-.55;
+ for(const s of[-1,1]){P(sph,'#2a2230',s*.17,-.03,.44,h,.07,.095,.05);P(sph,'#ffffff',s*.17+.025,.01,.47,h,.022);P(sph,'#f4a0a6',s*.27,-.15,.39,h,.085,.05,.03)}
+ P(sph,'#9b4a4a',0,-.17,.455,h,.035,.02,.02);
+ if(o.style=='bun')P(sph,o.hair,0,.5,-.14,h,.2);
+ if(o.style=='pony')P(sph,o.hair,0,.02,-.56,h,.16,.3,.16);
+ if(o.style=='spiky')for(let i=0;i<5;i++){const c=P(coneG,o.hair,(i-2)*.13,.5,-.05,h);c.rotation.set(-.3,0,(2-i)*.25)}
+ const an=new THREE.Object3D();an.position.y=2.25;g.add(an);
+ g.userData={h,arms,an,i:people.length};g.position.set(x,y,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
+function bonsai(x,y,z,face,parent=S){const g=new THREE.Group(),bk='#1f1a1c',tn='#b8743a';
+ P(sph,bk,0,.58,0,g,.32,.31,.52);
+ for(const s of[-1,1])P(sph,tn,s*.1,.66,.4,g,.1,.13,.07);
+ for(const [a,b] of[[-.17,.3],[.17,.3],[-.17,-.3],[.17,-.3]]){P(legG,bk,a,.3,b,g,.85,.9,.85);P(legG,tn,a,.1,b,g,.88,.45,.88);P(sph,tn,a,.04,b+.05,g,.1,.06,.13)}
+ const h=new THREE.Group();h.position.set(0,1,.42);g.add(h);
+ P(sph,bk,0,0,0,h,.34,.31,.31);P(sph,tn,0,-.1,.22,h,.18,.13,.17);P(sph,'#141012',0,-.05,.38,h,.075,.055,.05);
+ for(const s of[-1,1]){P(sph,tn,s*.11,.11,.26,h,.045,.035,.03);P(sph,'#3a2418',s*.11,.03,.27,h,.05,.055,.035);P(sph,'#ffffff',s*.11+.015,.05,.3,h,.014);P(sph,tn,s*.16,-.12,.19,h,.08,.07,.06);P(sph,bk,s*.31,-.07,.02,h,.08,.21,.15).rotation.set(0,0,s*.28)}
+ const tail=P(new THREE.CylinderGeometry(.04,.06,.4,8),bk,0,.68,-.56,g);tail.rotation.x=-.9;
+ const an=new THREE.Object3D();an.position.y=1.75;g.add(an);
+ g.userData={h,an,tail,dog:1,i:people.length};g.position.set(x,y,z);g.rotation.y=face;parent.add(g);people.push(g);return g}
+
+Object.assign(KD,{Clark:{skin:'#dcae88',hair:'#1f1c26',shirt:'#2f5d7c',pants:'#3a3f46',style:''},Justine:{skin:'#f2d2bc',hair:'#1a1416',shirt:'#1f1a1c',pants:'#26242a',style:''}});
+const groups=[0,1,2,3,4].map(()=>{const g=new THREE.Group();S.add(g);return g});
+/* Justine: long dark hair worn down, a black varsity jacket with light blue sleeves over a mustard top */
+function justineLook(g){const hair=KD.Justine.hair,h=g.userData.h,cyan=M('#4cc4e8'),blk=M('#1f1a1c');
+ P(sph,hair,0,-.36,-.2,h,.5,.72,.3);for(const s of[-1,1])P(sph,hair,s*.4,-.42,.04,h,.13,.42,.13);P(sph,hair,-.16,.3,.3,h,.26,.15,.2).rotation.z=.5;
+ for(const a of g.userData.arms){a.children[0].material=cyan;P(new THREE.CylinderGeometry(.09,.09,.07,10),blk,0,-.35,0,a)}
+ const top=P(new THREE.PlaneGeometry(.15,.5),M('#e0a838'),0,.69,.322,g);top.rotation.x=-.15;
+ for(const s of[-1,1]){const e=P(new THREE.PlaneGeometry(.035,.52),cyan,s*.1,.69,.324,g);e.rotation.x=-.15}
+ P(new THREE.TorusGeometry(.29,.04,6,24),cyan,0,.98,0,g).rotation.x=Math.PI/2}
+/* Clark: short, messy black hair and a round face; a mustard jacket with a cream lining over a yellow tee, or a navy shirt over a white tee */
+function clarkLook(g,fit){const h=g.userData.h,hair=M('#16141a'),tu=new THREE.Group();h.add(tu);g.userData.tufts=tu;h.children[0].scale.set(.53,.49,.49);
+ for(let r=0;r<2;r++)for(let i=0;i<7;i++){const a=(i-3)*.26,c=P(new THREE.ConeGeometry(.12,.34,7),hair,Math.sin(a)*.38,.5-Math.abs(a)*.16,(r?-.22:.06),tu);c.rotation.set(r?-.7:-.2,0,-a*1.2)}
+ for(let i=0;i<4;i++){const c=P(new THREE.ConeGeometry(.09,.26,7),hair,-.24+i*.15,.33,.42,tu);c.rotation.set(2.1,0,.45)}
+ const pal=fit=='mustard'?{coat:'#b8892e',edge:'#efe6d4',tee:'#f2c230'}:{coat:'#2f4a72',edge:'#2f4a72',tee:'#f4f4f2'},coat=M(pal.coat);
+ g.children.forEach(o=>{if(o.isMesh&&o.geometry===bodyG)o.material=coat});for(const a of g.userData.arms)a.children[0].material=coat;
+ const tee=P(new THREE.PlaneGeometry(.17,.5),M(pal.tee),0,.69,.322,g);tee.rotation.x=-.15;
+ for(const s of[-1,1]){const e=P(new THREE.PlaneGeometry(fit=='mustard'?.06:.03,.52),M(pal.edge),s*.11,.69,.324,g);e.rotation.x=-.15}
+ P(new THREE.TorusGeometry(.29,fit=='mustard'?.07:.04,6,24),M(pal.edge),0,.98,0,g).rotation.x=Math.PI/2}
+const big=(n,x,y,z,f,p)=>{const g=kid(n,x,y,z,f,p);if(n=='Justine')justineLook(g);if(n=='Clark')clarkLook(g,'mustard');g.scale.setScalar(1.3);return g};
+function hold(k,i,obj,lift=1.1){const a=k.userData.arms[i];a.rotation.x=-lift;a.rotation.z=i?.12:-.12;obj.position.set(0,-.5,.02);obj.rotation.x=lift;a.add(obj);return obj}
+const both=(k,lift)=>{const a=k.userData.arms[0];a.rotation.x=-lift;a.rotation.z=-.12};
+const face=(k,x,z,d=0)=>{k.rotation.y=faceTo(k.position.x,k.position.z,x,z)+d};
+function badge(k,c){box(.17,.22,.02,M('#ffffff'),0,.7,.335,k,false);box(.17,.06,.021,M(c),0,.79,.336,k,false);for(const s of[-1,1])rod(V(s*.07,.81,.33),V(s*.14,1.02,.16),.012,M(c),k)}
+const phone=()=>{const g=new THREE.Group();box(.13,.24,.02,M('#1f1a1c'),0,0,0,g,false);return g};
+const layer=$('#bubs');
+function makeBubbles(B){return B.map(([ch,from,name,obj,text,to=.96])=>{const d=document.createElement('div');d.className='bub';d.innerHTML='<b></b><i></i>';d.firstChild.textContent=text;d.lastChild.textContent=name;layer.appendChild(d);return{ch,from,to,obj,d,on:false}})}
+function pose(s){const n=C.length,x=Math.min(s*n,n-1e-6),k=Math.floor(x),u=x-k;if(k>0&&u<.25){const a=C[k-1](1),b=C[k](0),w=sm(u/.25);const c=PV[k],p=c?a.p.clone().multiplyScalar((1-w)**2).addScaledVector(c,2*w*(1-w)).addScaledVector(b.p,w*w):a.p.clone().lerp(b.p,w);p.y+=Math.sin(w*Math.PI)*HOP[k];
+ let t;if(DIRT[k]){const da=a.t.clone().sub(a.p),db=b.t.clone().sub(b.p),L=da.length()*(1-w)+db.length()*w,d=da.normalize().lerp(db.normalize(),w);d.y-=Math.sin(w*Math.PI)*.45;t=p.clone().addScaledVector(d.normalize(),L)}else t=a.t.lerp(b.t,w);
+ return{p,t,k,v:-1}}const v=k?(u-.25)/.75:u,r=C[k](v);r.k=k;r.v=v;return r}
+const sunDir=V();
+function palette(L){return L.map(p=>({top:new THREE.Color(p.top),bot:new THREE.Color(p.bot),fog:lin(p.fog),hs:lin(p.hs),hg:lin(p.hg),hi:p.hi,sc:lin(p.sc),si:p.si,sd:V(...p.sd).normalize(),gl:p.gl,sg:p.sg,win:p.win}))}
+/* blend three skies: A to B starting at s0, B to C starting at s1; returns how dark it is */
+function sky3(P,s,s0,d0,s1,d1){const a=sm(cl((s-s0)/d0)),b=sm(cl((s-s1)/d1)),[A,Bp,w]=b>0?[P[1],P[2],b]:[P[0],P[1],a],f=(x,y)=>x+(y-x)*w;
+ skyU.top.value.copy(A.top).lerp(Bp.top,w);skyU.bot.value.copy(A.bot).lerp(Bp.bot,w);S.fog.color.copy(A.fog).lerp(Bp.fog,w);
+ hemi.color.copy(A.hs).lerp(Bp.hs,w);hemi.groundColor.copy(A.hg).lerp(Bp.hg,w);hemi.intensity=f(A.hi,Bp.hi);
+ sun.color.copy(A.sc).lerp(Bp.sc,w);sun.intensity=f(A.si,Bp.si);sunDir.copy(A.sd).lerp(Bp.sd,w).normalize();skyU.sun.value.copy(sunDir);skyU.glow.value=f(A.gl,Bp.gl);
+ const sg=f(A.sg,Bp.sg);for(const m of glowMs)m.emissiveIntensity=m.userData.g*sg;for(const m of bMats)m.emissiveIntensity=f(A.win,Bp.win);
+ const night=Math.max(a*.3,b);lampM.emissiveIntensity=.2+1.8*night;wallM.emissiveIntensity=.6*b;for(const c of cars)c.userData.hl.emissiveIntensity=.2+2*night;return{night,b}}
+{const g=new THREE.BufferGeometry(),sp=[];for(let i=0;i<220;i++){const a=rnd()*6.283,e=Math.asin(rr(.3,1));sp.push(Math.cos(a)*Math.cos(e)*1800,Math.sin(e)*1800,Math.sin(a)*Math.cos(e)*1800)}g.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));var stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:1.5,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));S.add(stars)}
+function light(tgt){sun.target.position.copy(tgt);sun.position.copy(tgt).addScaledVector(sunDir,200)}
+/* Clark shows two visitors around; Ana and Ben are made up */
+Object.assign(KD,{Ana:{skin:'#c99a74',hair:'#2a1a14',shirt:'#c8352e',pants:'#2a2f3a',style:'pony'},Ben:{skin:'#f0cfb0',hair:'#c8a060',shirt:'#2f6a4a',pants:'#3a3f46',style:'spiky'}});
+const adult=big;
+const beamM=new THREE.MeshBasicMaterial({color:lin('#fff4d0'),transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending});
+function torch(k){hold(k,1,phone(),1.2);const c=add(new THREE.ConeGeometry(.9,5,18,1,true),beamM,.3,.95,2.9,k,false);c.rotation.x=-Math.PI/2+.12;return c}
+/* 1. up Troll Avenue in the dark */
+const k0={Clark:adult('Clark',1.4,0,30.6,0,groups[0]),Ana:adult('Ana',-1,0,32.6,0,groups[0]),Ben:adult('Ben',3.4,0,33.8,0,groups[0])};
+face(k0.Clark,0,-40);face(k0.Ana,6,18);face(k0.Ben,-4,16);torch(k0.Clark);k0.Ana.userData.arms[0].rotation.z=-.7;
+/* 2. the troll appears */
+const k1={Ben:adult('Ben',-1.8,0,-24.6,0,groups[1]),Ana:adult('Ana',.8,0,-25.6,0,groups[1]),Clark:adult('Clark',5.8,0,-24,0,groups[1])};
+face(k1.Ben,0,-40);face(k1.Ana,5,-36);face(k1.Clark,-1,-14);torch(k1.Clark);for(const a of k1.Ben.userData.arms)a.rotation.z*=6;k1.Ana.userData.arms[1].rotation.z=2.4;
+/* 3. climbing for a photo */
+const k2={Ana:adult('Ana',TRX+8.4,4.9,TRZ+4.9,0,groups[2]),Ben:adult('Ben',TRX-3.4,0,TRZ+6.6,0,groups[2]),Clark:adult('Clark',TRX+3.4,0,TRZ+17,0,groups[2])};
+face(k2.Ana,TRX+5,TRZ+17);face(k2.Ben,TRX+4,TRZ+17);face(k2.Clark,TRX+2,TRZ+4);hold(k2.Clark,1,phone(),1.5);k2.Ana.userData.arms[1].rotation.z=2.6;k2.Ben.userData.arms[0].rotation.z=-2.3;
+/* 4. the Center of the Universe */
+const k3={Ben:adult('Ben',CX-2.4,0,CZ+1.6,0,groups[3]),Clark:adult('Clark',CX+.2,0,CZ+2.6,0,groups[3]),Ana:adult('Ana',CX+2.6,0,CZ+1.2,0,groups[3])};
+face(k3.Ben,CX,CZ);face(k3.Clark,CX-2,CZ+13);face(k3.Ana,RX,1);k3.Ana.userData.arms[1].rotation.z=2.5;k3.Clark.userData.arms[0].rotation.z=-2.3;
+/* 5. lights on the canal, and a cameo */
+const k4={Ana:adult('Ana',30.6,0,184.2,0,groups[4]),Clark:adult('Clark',33,0,184.8,0,groups[4]),Ben:adult('Ben',35.4,0,184,0,groups[4]),Bonsai:bonsai(28.4,0,185.4,0,groups[4])};
+for(const n of['Ana','Clark','Ben'])face(k4[n],20,260);face(k4.Bonsai,40,173);face(k4.Clark,46,172,.6);k4.Ben.userData.arms[1].rotation.z=2.5;
+
+const B=[[0,0,'Ana',k0.Ana,'Why is it so dark under here?',.36],[0,.32,'Clark',k0.Clark,'Trust me. Stay close.',.66],[0,.62,'Ben',k0.Ben,'I heard something...'],
+ [1,0,'Ben',k1.Ben,'WHOA!',.36],[1,.32,'Ana',k1.Ana,'Is that a real car?!',.66],[1,.62,'Clark',k1.Clark,'Meet the Fremont Troll.'],
+ [2,0,'Ana',k2.Ana,'Take our picture!',.36],[2,.32,'Ben',k2.Ben,'Its eye is a hubcap!',.66],[2,.62,'Clark',k2.Clark,'Smile... got it!'],
+ [3,0,'Ben',k3.Ben,'The center of the universe?',.36],[3,.32,'Clark',k3.Clark,'Fremont says so.',.66],[3,.62,'Ana',k3.Ana,'There\'s a rocket on that building!'],
+ [4,0,'Ana',k4.Ana,'Seattle is so pretty at night.',.18],[4,.14,'Ben',k4.Ben,'Best tour guide ever.',.32],[4,.28,'Bonsai',k4.Bonsai,'Woof!',.42]];
+const bubs=makeBubbles(B);
+
+const C=[
+ v=>({p:V(-5,3.2,21.4).lerp(V(-4.6,3.1,22.4),sm(v)),t:mult>1?V(1.4,2.6,32.6):V(7,4.4,40)}),
+ v=>({p:V(6.8,2.6,-14.6).lerp(V(6.4,2.7,-15.6),v),t:mult>1?V(-.4,3.6,-29):V(-2,5.8,-40)}),
+ v=>({p:V(13.6,3.8,-16.6).lerp(V(13,3.8,-17.8),v),t:mult>1?V(6.4,4.2,-33):V(-1,5,-38)}),
+ v=>({p:V(CX-2.6,3.4,CZ+13.8).lerp(V(CX-2,3.3,CZ+13),v),t:mult>1?V(CX+1,3.8,CZ):V(CX+8,7,CZ-16)}),
+ v=>{const w=sm(cl((v-.3)/.7)),a=(1-w)**2,b=2*w*(1-w),c=w*w,p0=V(40.6,3.6,173).lerp(V(40.2,3.6,173.8),cl(v/.3)),p1=V(80,50,130),p2=V(140,120,80);
+  return{p:p0.multiplyScalar(a).addScaledVector(p1,b).addScaledVector(p2,c),t:(mult>1?V(32,1.4,189):V(28,4.6,200)).lerp(V(-60,mult>1?70:40,560),w)}}
+];
+const HOP=[0,0,0,0,0];
+const PV=[0,0,0,V(0,4,44),V(20,6,60)];
+const DIRT=[0,0,0,1,1];
+
+/* a clear Seattle night, getting later */
+const PAL=palette([
+ {top:'#1a2a5a',bot:'#3a4a7a',fog:'#2a3458',hs:'#8a9ad0',hg:'#2a2a3a',hi:.55,sc:'#a8b8ff',si:.25,sd:[.3,.7,.5],gl:.3,sg:1.4,win:1},
+ {top:'#1a2a5a',bot:'#3a4a7a',fog:'#2a3458',hs:'#8a9ad0',hg:'#2a2a3a',hi:.55,sc:'#a8b8ff',si:.25,sd:[.3,.7,.5],gl:.3,sg:1.4,win:1},
+ {top:'#0a1030',bot:'#22305a',fog:'#1a2240',hs:'#7a88c0',hg:'#24242e',hi:.5,sc:'#9ab0ff',si:.2,sd:[.3,.7,.5],gl:.25,sg:1.5,win:1}]);
+S.fog.near=200;S.fog.far=2600;
+function timeOfDay(s){sky3(PAL,s,-2,1,0,1);lampM.emissiveIntensity=2;for(const c of cars)c.userData.hl.emissiveIntensity=2.2;return 1}
+let flashT=0;
+function tick(dt,pz,vis){
+ for(const g of deckCars){const u=g.userData,L=600,z=((time*13*u.dir+u.o)%L+L)%L-110;g.position.set(u.dir>0?-5:5,deckY(z)+.75,z);g.rotation.set(-Math.atan((deckY(z+1)-deckY(z-1))/2),0,0)}
+ for(const [i,o] of glints.entries())o.material.opacity=.25+.25*Math.sin(time*2+i*1.7);
+ rocketGlow.opacity=.45+.25*Math.sin(time*9);
+ if(vis([2])){const f=(time%3.2);flashL.position.set(TRX+3.4,4,TRZ+16);flashL.intensity=f<.12?6:0}else flashL.intensity=0;
+ if(vis([4]))k4.Bonsai.position.y=Math.max(0,Math.sin(time*5))*.12}
+
+/* page wiring */
+const story=$('#story'),secs=[...document.querySelectorAll('.sec')],navA=[...document.querySelectorAll('nav a[data-k]')],dots=[...document.querySelectorAll('#dots button')],bar=$('#bar'),pb=$('#play');
+const span=()=>story.offsetHeight-innerHeight;
+const prog=()=>cl(-story.getBoundingClientRect().top/span());
+const goK=k=>scrollTo({top:story.offsetTop+span()*(k+.32)/5,behavior:reduce?'auto':'smooth'});
+dots.forEach(b=>b.onclick=()=>{stop();goK(+b.dataset.k)});
+navA.forEach(a=>a.onclick=e=>{e.preventDefault();stop();goK(+a.dataset.k);history.replaceState(null,'',a.getAttribute('href'))});
+let auto=false,ay=0;
+function stop(){if(!auto)return;auto=false;pb.setAttribute('aria-pressed','false');pb.lastChild.textContent='Play the day';$('#pi').setAttribute('d','M4 2l10 6-10 6z')}
+pb.onclick=()=>{if(auto)return stop();startMusic();if(prog()>.995)scrollTo({top:story.offsetTop,behavior:'instant'});auto=true;ay=scrollY;pb.setAttribute('aria-pressed','true');pb.lastChild.textContent='Pause';$('#pi').setAttribute('d','M3 2h3.5v12H3zM9.5 2H13v12H9.5z')};
+for(const ev of['wheel','touchstart','keydown'])addEventListener(ev,e=>{if(auto&&!$('#bar').contains(e.target))stop()},{passive:true});
+
+let mult=1,W=1,H_=1;
+function size(){W=innerWidth;H_=innerHeight;R.setSize(W,H_,false);cam.aspect=W/H_;cam.fov=cam.aspect<.9?56:45;mult=cam.aspect<.9?1+(.9-cam.aspect)*.8:1;if(cam.aspect<.9){const d=H_*.14;cam.setViewOffset(W,H_+2*d,0,0,W,H_)}else{const d=Math.min(W*.12,220);cam.setViewOffset(W+2*d,H_,0,0,W,H_)}cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+/* keep the pulled-back portrait camera out of buildings and out of the ground */
+const blockers=[];S.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry.type=='BoxGeometry'){o.geometry.computeBoundingBox();const z=o.geometry.boundingBox.getSize(V());if(Math.max(z.x,z.y,z.z)>2.5&&[z.x,z.y,z.z].filter(n=>n>1).length>1)blockers.push(o)}});
+const ray=new THREE.Raycaster(),rd=V();
+function unblock(from,to){rd.copy(to).sub(from);const L=rd.length();if(L<.01)return;rd.divideScalar(L);ray.set(from,rd);ray.far=L+.6;const h=ray.intersectObjects(blockers,false)[0];if(h)to.copy(from).addScaledVector(rd,Math.max(0,h.distance-.6))}
+const cp=V(),ct=V(),tmp=V(),tp=V(),tt=V();let first=true,last=performance.now(),time=0,curK=-1;
+/* only fixed things block the camera */
+for(let i=blockers.length-1;i>=0;i--)if(blockers[i].parent!==S)blockers.splice(i,1);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)time+=dt;
+ if(auto){ay+=span()/42*dt;scrollTo({top:ay,behavior:'instant'});if(prog()>=.999)stop()}
+ const s=prog(),pz=pose(s);
+ tp.copy(pz.p).sub(pz.t).multiplyScalar(mult).add(pz.t);tt.copy(pz.t);if(mult>1)unblock(pz.p,tp);
+ const floor=H(tp.x,tp.z)+1.3;if(tp.y<floor)tp.y=floor;
+ if(first||reduce){cp.copy(tp);ct.copy(tt);first=false}else{const f=1-Math.exp(-dt*7);cp.lerp(tp,f);ct.lerp(tt,f)}
+ cam.position.copy(cp);cam.lookAt(ct);sky.position.copy(cp);stars.position.copy(cp);
+ const vis=(chs)=>chs.includes(pz.k)||(pz.v<0&&chs.includes(pz.k-1));
+ groups.forEach((g,i)=>g.visible=vis([i]));
+ stars.material.opacity=.4*timeOfDay(s);light(ct);
+ for(const c of cars){const u=c.userData,L=CAR1-CAR0,x=CAR0+((time*9*u.dir+u.o)%L+L)%L;c.position.set(x,0,u.dir>0?12:18);c.rotation.y=u.dir>0?0:Math.PI}
+ tick(dt,pz,vis);
+ for(const g of people){const u=g.userData;u.h.rotation.z=Math.sin(time*1.8+u.i)*.07;if(u.dog)u.tail.position.x=Math.sin(time*14)*.07}
+ R.render(S,cam);
+ for(const b of bubs){let show=pz.k===b.ch&&pz.v>=b.from&&pz.v<=b.to;if(show){b.obj.userData.an.getWorldPosition(tmp).project(cam);const x=(tmp.x+1)/2*W,y=(1-tmp.y)/2*H_;show=tmp.z<1&&x>30&&x<W-30&&y>60&&y<H_-20;if(show)b.d.style.transform=`translate(${x|0}px,${y|0}px) translate(-50%,-100%)`}if(show!==b.on){b.d.classList.toggle('on',show);b.on=show}}
+ const k=Math.min(Math.floor(s*5+.12),4);if(k!==curK){secs.forEach((e,i)=>e.classList.toggle('on',i===k));navA.forEach((a,i)=>a.classList.toggle('cur',i===k));dots.forEach((d,i)=>d.classList.toggle('cur',i===k));curK=k}
+ bar.classList.toggle('off',story.getBoundingClientRect().bottom<H_*.6);
+ requestAnimationFrame(frame)}
+window.__d={pose,get mult(){return mult},blockers,unblock,H};
+requestAnimationFrame(t=>{frame(t);$('#load').remove()});
+}
+}
+</script>
+</body>
+</html>
