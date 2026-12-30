@@ -26,6 +26,10 @@ Live site: https://clarkngo.github.io/little-landmarks/
 | Fremont Troll, Seattle | [`fremont-troll/`](fremont-troll/) | Live |
 | Bellevue Downtown Park | [`bellevue-downtown-park/`](bellevue-downtown-park/) | Live |
 
+## Animated prototype
+
+[Troll Sketchbook](https://clarkngo.github.io/animation-styles/pencil-troll/) redraws the Fremont Troll story as a pencil sketchbook: construction lines, contours, hatching, smudges, eraser highlights and margin notes, page by page.
+
 ## Adding a landmark
 
 1. Copy `space-needle/` to a new folder, such as `golden-gate/`, and change the scene and chapter text.
